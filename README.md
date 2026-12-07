@@ -2,11 +2,11 @@
 
 **Value-Conditioned Iterative Sparse Attention: Theory, From-Scratch Multi-Hop Proof-of-Concept, and Full Causal Dissection on a Pretrained Hybrid LLM (`Qwen3.5-4B`)**
 
-> **Research Status (2026-12-07 — `HARD PIVOT` & Option A Headroom-First Gate in Progress)**
+> **Research Status (2026-12-08 — Option A + `Exp-E` Complete — Pivoting to Precision Denoising & Hybrid Physics)**
 > - **Proven from scratch (P1, 282 runs)**: Under depth starvation ($G=1$ global layer, $k=2$ hops), intra-layer value-conditioned re-routing achieves **`99.95%`** on anti-shortcut `Shuffled-D4` vs **`≤ 2.56%`** for single-round, locked-index, and parallel baselines (`hops ≤ G·T` law).
-> - **Falsified on pretrained `Qwen/Qwen3.5-4B` × 16K natural multi-hop (P2 + full causal audit)**: After fixing `2 P0 + 14 P1` code/data bugs, building a zero-leak `81.99M`-shingle dataset (`v2`), and running an `~12.8 GPU-h` paired causal audit (`ZO1`, `SHUF`, `ORACLE`, `T1_0`, budget curve, 8-layer leave-one-out census, 7 depth-starved pre-gates), **the intra-layer `M2-d` loop line is formally frozen**.
-> - **Why**: (1) the learned bridge's use of $o_1$ is **distributional, not contentful** (shuffled-donor `SHUF` matches true $o_1$ everywhere, including the sole in-distribution VT-v2 gain); (2) the **8 full-attention layers across depth already act as an 8-round serial cross-layer retriever** (`T1_0 = 10.10%`, sum of 8 leave-one-out drops `68.1 pp > 51.1 pp` all-off); and (3) **no 16K arena has positive routing headroom** (`ORACLE_64 − T1_64 = −3.60 pp`, `ORACLE_112 = −2.22 pp`, `Code = 97%` ceiling, `VT-v2 ORACLE_256 = +0.50 pp`).
-> - **Active next step (Option A, zero-training headroom-first)**: Running `Exp-D` (cross-layer locked-index control), `Exp-C` (gold-paragraph-only dense ceiling), and `Exp-A` (zero-leak 64K headroom census). No further training GPUs will be spent unless an arena passes the pre-registered headroom gate (`T1_64 − T1_0 ≥ +10 pp` AND `max(ORACLE, DENSE) − T1_64 ≥ +8 pp`).
+> - **Falsified on pretrained `Qwen/Qwen3.5-4B` × 16K–64K (P2 + Opus Causal Audit + Option A `41,600` predictions)**: Intra-layer `M2-d` looping (`o_1` content causally inert under `ZO1`/`SHUF`), CLSA-style cross-layer index locking (`Exp-D`: **`−13.1 to −14.5 pp`, `p=0.0000`**), and recall-only 64K routing (`Exp-A`: fine-tuned `MuSiQue-64K T1_256 > 64K DENSE`, `ORACLE_64 −2.6 to −5.2 pp`) are **formally closed**.
+> - **Breakthrough Discovery (`Exp-C + Exp-E`, two-stage verified on `MuSiQue-800, C=327`)**: Long-context error is **NOT** a compositional ceiling (`Exp-C` gold-only jumps **`+13.56 to +13.79 pp`** to **`74.77%`**, `+27.79 pp` on `base`, `p=0.0000`). Keeping the **16K prefill KV & 24-layer GDN cache untouched** while masking only query-time FA attention to gold paragraphs (`QUERYMASK_GOLD_PARA`) yields a sharp **2:1 decomposition across all 3 models**: **`63.9%–67.5%` Query-Time FA Softmax Distractor Exclusion (`+8.90 / +9.35 / +18.09 pp`)** + **`32.5%–36.1%` Prefill/GDN State Pollution (`+4.55 / +5.04 / +8.72 pp`, rising to `47.8%` at `k=4`)**. Zero-training self-attention denoising (`REPREFILL_TOP6/8`) already beats `16K T1_64` on all 3 models (`+2.82 / +3.20 / +9.24 pp`, `p ≤ 0.036`).
+> - **Next Phase (Gate-First Ideation Audit, [`agent_notes/ideation/divergent_novelty_candidates_20261208.md`](agent_notes/ideation/divergent_novelty_candidates_20261208.md))**: Pivoting to **Precision Denoising & Hybrid Physics** via 3 surviving high-novelty minimalist candidates (`≤ 9 GPU-h` falsification gates): **`P0: Sink-PMI + Sink-Tail`** (zero-training FA hub debiasing + partition-preserving tail sink), **`P1: CPSS + QPR/WY-Purify`** (control-preserving non-contiguous GDN state purification, gated by `ORACLE_GDN_STATE`), and **`P2: ConjAttn`** (zero-extra-KV Soft-Min `AND-Gate` attention targeting the `59.2 pp` `Code vs VT-v2` conjunctive cliff).
 
 ---
 
@@ -70,6 +70,16 @@ Implemented in [`src/models/loop_attention.py`](src/models/loop_attention.py) (o
 | **`12-hop VT-v2` (`M2-c`, ID / OOD)** | `2.0 / 1.3%` | `26.8 / 25.5%` | ID `NAT 31.25% (+4.50)` vs **`SHUF 30.25% (+3.50, p=0.025)`**, `ORACLE_64 +0.00`; OOD `NAT 25.00% (−0.50)` | ID readout capacity; compositional ceiling |
 | **8L Leave-One-Out + 7 DS Pre-Gates** | `10.10%` | `61.17%` | Sum of 8 LOO drops **`68.1 pp > 51.1 pp`**; early-half only `10.17%`; all 7 DS `ORACLE − T1 ≤ +1.37 pp` | 8 FA layers = serial retriever; DS pre-gate failed |
 
+### D. Option A Headroom Census (`Exp-D / C / A`) & `Exp-E` Precision Denoising (`41,600` Predictions, Two-Stage Verified)
+| Probe (`Qwen3.5-4B`) | `M2-a_v2` | `M2-d_acc_v2` | `base` | Key Scientific Conclusion |
+|---|---:|---:|---:|---|
+| **`Exp-D` (`MuSiQue-16K`)**: `INDEP_64` vs `LOCKED_L11_64` | `60.21 → 45.69` (**`−14.52 pp`**) | `61.17 → 48.06` (**`−13.11 pp`**) | — | Cross-layer re-routing is essential (`p=0.0000`); iso-budget `48+16` restores `100%` |
+| **`Exp-C` (`Gold-Only`)**: `GOLD_DENSE` vs `16K T1_64` | `73.76` (**`+13.56 pp`**) | `74.77` (**`+13.79 pp`**) | `60.53` (**`+27.79 pp`**) | **PASS (`≥ +10 pp`)** — 16K error is distractor pollution, NOT composition ceiling |
+| **`Exp-A` (`MuSiQue-64K`)**: `T1_64` → `T1_256` / `ORACLE_PARA` / `DENSE` | `56.9 → 60.8 / 61.7 / 58.5` | `59.0 → 62.4 / 62.1 / 58.6` | `22.8 → 26.6 / 36.0 / 35.0` | Fine-tuned **FAIL** (`< +8 pp`, `T1_256 > DENSE`); `base` **PASS** (`+13.15 pp`) |
+| **`Exp-A` (`2Wiki-64K` / `Hotpot-64K`)**: `T1_64` → best (`DENSE` / `O_256`) | `51.8→61.4 (+9.6)` / `54.5→61.5 (+7.0)` | `52.8→61.4 (+8.6)` / `54.2→61.3 (+7.1)` | — | `2Wiki-64K` **PASS** via `DENSE`; `Hotpot-64K` `ORACLE_256 > DENSE` (`+3–4 pp`) |
+| **`Exp-E` (`QUERYMASK_GOLD_PARA`, untouched 16K cache)** | `69.21` (**`+9.35 pp`, `67.2%` FA**) | `69.74` (**`+8.90 pp`, `63.9%` FA**) | `51.81` (**`+18.09 pp`, `67.5%` FA**) | **2:1 decomposition**: `64–68%` FA distractor exclusion + `33–36%` Prefill/GDN |
+| **`Exp-E` (Zero-Training Self-Denoise `REPREFILL_TOP6/8`)** | `62.68` (**`+2.82 pp`**, `p=.035`) | **`64.04`** (**`+3.20 pp`**, `p=.015`) | `42.96` (**`+9.24 pp`**, `p=.000`) | Zero external retriever; `base` `ITER2_TOP8→4` beats `TOP4` `+3.02 pp (p=.0095)` |
+
 ---
 
 ## 4. Repository Structure
@@ -93,10 +103,11 @@ LoopedSparseAttention/
 │   ├── probe_loop_query_mechanics.py # Mechanistic probes 1–6 (Hop-0 blinding, SVD, T=3, Decoupled)
 │   ├── run_m1_budget_sweep.py        # Tight-budget sweep & A5/A6 graft verification
 │   ├── causal_audit/                 # Portable Opus 5.5 causal & headroom probing suite (T1_0/ORACLE/ZO1/SHUF/LOO)
-│   └── data/                         # Cleanroom 16K dataset builders (A1 v2 Latin-Square, Natural v2)
-├── tests/                            # Full CPU/GPU unit & gate regression tests (55/55 operator+v4 CPU pass)
-├── results/                          # Curated lightweight JSON summaries (< 2 MB total; see results/README.md)
-├── agent_notes/                      # Living research knowledge base (specs, decision log, experiment log, reviews)
+│   ├── option_a_headroom/            # Portable Option A (Exp-D/C/A 64K) & Exp-E self-denoising probes
+│   └── data/                         # Cleanroom 16K/64K dataset builders (A1 v2, Natural v2, Option A)
+├── tests/                            # Full CPU/GPU unit & gate regression tests (99 passed on CPU)
+├── results/                          # Curated sanitized JSON summaries (~2 MB total; see results/README.md)
+├── agent_notes/                      # Living research knowledge base (specs, logs, reviews, ideation)
 └── related_work/                     # 51+ structured literature notes (PDFs excluded via .gitignore)
 ```
 
@@ -155,9 +166,10 @@ conda run -n loopattn python scripts/causal_audit/probe_causal_suite.py \
 
 ## 6. Key Documentation Index
 
+- **Divergent Ideation & Next-Phase Audit (`P0: Sink-PMI+Tail`, `P1: CPSS+QPR`, `P2: ConjAttn`)**: [`agent_notes/ideation/divergent_novelty_candidates_20261208.md`](agent_notes/ideation/divergent_novelty_candidates_20261208.md)
 - **Strategic Causal Audit & Pivot Verdict**: [`agent_notes/reviews/claude_opus55_xhigh_v2_strategy_review.md`](agent_notes/reviews/claude_opus55_xhigh_v2_strategy_review.md)
-- **Full Experiment Ledger (`P0`, `P1`, `P2-0`, `M1`, `Probe 1A/1B`, `Wave 1`, `Clean v2`, `Opus Audit`)**: [`agent_notes/07_experiment_log.md`](agent_notes/07_experiment_log.md)
-- **Decision Log (incl. 5 Mandatory Scientific Corrections)**: [`agent_notes/00_decision_log.md`](agent_notes/00_decision_log.md)
+- **Full Experiment Ledger (`P0`, `P1`, `P2-0`, `M1`, `Wave 1`, `Clean v2`, `Opus Audit`, `Option A + Exp-E`)**: [`agent_notes/07_experiment_log.md`](agent_notes/07_experiment_log.md)
+- **Decision Log (incl. 5 Mandatory Corrections & Top-3 Pivot)**: [`agent_notes/00_decision_log.md`](agent_notes/00_decision_log.md)
 - **Method & Systems Specs**: [`agent_notes/01_method_spec.md`](agent_notes/01_method_spec.md), [`agent_notes/06_systems_and_kernels_spec.md`](agent_notes/06_systems_and_kernels_spec.md), [`agent_notes/05_theory_blueprint.md`](agent_notes/05_theory_blueprint.md)
 - **Headroom-First Validation Protocol**: [`agent_notes/04_validation_plan.md`](agent_notes/04_validation_plan.md)
-- **Archived JSON Results Index**: [`results/README.md`](results/README.md)
+- **Option A / `Exp-E` Reusable Probes & Archived JSON Index**: [`scripts/option_a_headroom/README.md`](scripts/option_a_headroom/README.md), [`results/README.md`](results/README.md)

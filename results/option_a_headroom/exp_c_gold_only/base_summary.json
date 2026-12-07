@@ -1,0 +1,105 @@
+{
+  "per_mode": {
+    "GOLD_DENSE": {
+      "n_items": 800,
+      "n_clusters": 327,
+      "mean_prompt_len": 413.1,
+      "em": 0.48375,
+      "f1": 0.6053,
+      "per_hop": {
+        "2": {
+          "n": 414,
+          "em": 0.492754,
+          "f1": 0.626929
+        },
+        "3": {
+          "n": 251,
+          "em": 0.498008,
+          "f1": 0.611682
+        },
+        "4": {
+          "n": 135,
+          "em": 0.42963,
+          "f1": 0.527107
+        }
+      }
+    }
+  },
+  "bootstraps": {
+    "GOLD_DENSE_minus_16K_T1_64": {
+      "ref_path": "runs/m2_natural_v2_suite/base_eval/musique_16k_800_preds.jsonl",
+      "f1": {
+        "n_items": 800,
+        "n_clusters": 327,
+        "n_resamples": 4000,
+        "mean_a": 0.6053,
+        "mean_b": 0.327407,
+        "delta": 0.277893,
+        "se": 0.021972,
+        "ci_low": 0.2355,
+        "ci_high": 0.322906,
+        "mde_80": 0.06152,
+        "p_value_one_sided_gt": 0.0,
+        "p_value_two_sided": 0.0
+      },
+      "em": {
+        "n_items": 800,
+        "n_clusters": 327,
+        "n_resamples": 4000,
+        "mean_a": 0.48375,
+        "mean_b": 0.2375,
+        "delta": 0.24625,
+        "se": 0.023218,
+        "ci_low": 0.201034,
+        "ci_high": 0.292432,
+        "mde_80": 0.06501,
+        "p_value_one_sided_gt": 0.0,
+        "p_value_two_sided": 0.0
+      },
+      "per_hop_f1": {
+        "2": {
+          "n_items": 414,
+          "n_clusters": 265,
+          "n_resamples": 4000,
+          "mean_a": 0.626929,
+          "mean_b": 0.330998,
+          "delta": 0.295931,
+          "se": 0.024739,
+          "ci_low": 0.248438,
+          "ci_high": 0.345017,
+          "mde_80": 0.069269,
+          "p_value_one_sided_gt": 0.0,
+          "p_value_two_sided": 0.0
+        },
+        "3": {
+          "n_items": 251,
+          "n_clusters": 52,
+          "n_resamples": 4000,
+          "mean_a": 0.611682,
+          "mean_b": 0.298058,
+          "delta": 0.313623,
+          "se": 0.04899,
+          "ci_low": 0.219451,
+          "ci_high": 0.409887,
+          "mde_80": 0.137172,
+          "p_value_one_sided_gt": 0.0,
+          "p_value_two_sided": 0.0
+        },
+        "4": {
+          "n_items": 135,
+          "n_clusters": 27,
+          "n_resamples": 4000,
+          "mean_a": 0.527107,
+          "mean_b": 0.370962,
+          "delta": 0.156145,
+          "se": 0.035455,
+          "ci_low": 0.084013,
+          "ci_high": 0.223115,
+          "mde_80": 0.099275,
+          "p_value_one_sided_gt": 0.0,
+          "p_value_two_sided": 0.0
+        }
+      }
+    }
+  }
+}

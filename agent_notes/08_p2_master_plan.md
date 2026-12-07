@@ -2,7 +2,7 @@
 
 > [!CAUTION]
 > **`Gate P2-0`（`v3.2`）诚实因果复盘与 `Phase 1` 冻结决议（2026-12-06）**：
-> `Code Gate 0.5` 与 `Gate P2-0` Wave 1+2 全部 `9/9` 运行（`gpu-node-A`, `GPUs 3–7`）已完成并通过双阶段复核及独立非只读 **`claude-opus-5-5 (xhigh)` 真机因果审计**（完整报告见 [claude_opus55_xhigh_p20_results_and_plan_review.md](file://<REPO_ROOT>/agent_notes/reviews/claude_opus55_xhigh_p20_results_and_plan_review.md)，产物 `runs/opus55_273_verify/summary.json`，实验账本见 [07_experiment_log.md](file://<REPO_ROOT>/agent_notes/07_experiment_log.md) §6）：
+> `Code Gate 0.5` 与 `Gate P2-0` Wave 1+2 全部 `9/9` 运行（`gpu-node-A`, `GPUs 3–7`）已完成并通过双阶段复核及独立非只读 **`claude-opus-5-5 (xhigh)` 真机因果审计**（完整报告见 [claude_opus55_xhigh_p20_results_and_plan_review.md](reviews/claude_opus55_xhigh_p20_results_and_plan_review.md)，产物 `runs/opus55_273_verify/summary.json`，实验账本见 [07_experiment_log.md](07_experiment_log.md) §6）：
 > 1. **推理时多轮重路由在 `16K, B=512` CE-only 下净贡献为 `0.0%`**：虽然 `P2-0a` 相对 `P2-0d` 在 `vt_final` 领先 `+9.12 pp`（`k>=3`）/ `+15.02 pp`（`k=5..8`），但同权重断环 `Δ(T=2 - T=1 Top-512) = -0.11 pp [-1.4, +1.3]`（`k=5..8`，`0.00 pp` on `k>=3`），`B_q=0` 同为 `0.00 pp`，`cos(q̃_1, q̃_2) ≥ 0.990`，分区恒等 `399/400` 一致（算子零实现 bug），union 金标跳召回无提升（`s42: .625 vs .630`, `s43: .649 vs .648`）；
 > 2. **`A6` `q_proj` 嫁接与 `A5` 紧预算揭示双根因**：① **路由梯度真空（`R25`）**（Top-k 离散不可导 + `1e6` 替换注入取代了路由）；② **工作点非检索受限（`R26`）**（`16K, B=512` 一次性全跳覆盖 `92%`，`MuSiQue` 达 `97%`；降到 `B=128` 才降至 `59.5%`）。且 `P2-0d` 的 `q-LoRA` 反而是最锐利的 `q_proj`（嫁接到 `P2-0a` 上单轮 `Top-512` 达 **`58.5%`**，`+4.75 / k=5..8 +7.6 pp`；`B=128` 下 `P2-0d` 反超 `P2-0a` `53.5% vs 48.5%`）；
 > 3. **其余关键证伪**：`P2-0c Folded-R` 因 `σ_max(W_Qq)=4.4–6.3` 谱放大退化（`loss=0.771`, `CLEAN k=5..8 = 44.8%`）；`IdxKL` 16K 端到端掉 `-11.5 pp`、非平铺 128K 崩至 `ρ1=0.449 / ρ2=0.226`；旧判据 ①（`mean(1-ω) >= 0.15`）失真且 `|b_h| <= 0.22`；同种子复制 `P2-0f` 与 `P2-0a_s42` 仅 `435/800` 一致（噪声底 `±4 pp`）。
@@ -44,7 +44,7 @@ flowchart LR
 ### 1.3 保留生效的底层工程铁律（`Code Gate 0.5` + `M0` 已全量验证）
 1. **`64` 对齐纯函数式状态分叉（BF16 误差 `0.0`）**：`s_fork = align64_floor(min_k s_k)`，GDN 显式拼接前缀卷积前 `mixed_qkv[..., -3:]` 与 `final_state.expand(K, ...)`，严禁借道 HF `DynamicCache`；统一 `1024` 盲尾窗。
 2. **因果 `prob_max` 与分区恒等零 bug 核验**：强制 `k_pos <= q_pos`（`0.0%` 未来篡改翻转），32L 模型实测 `(ii-b)` vs `(iii)` `399/400` 逐预测一致。
-3. **零 `1e6` 替换注入 → 零泄漏可导路由监督（`M2` 新增）**：金标微块不再通过 `+1e6` 强制替换进 $S_t$，而是作为分离桥接路由损失 `L_route(X) + L_score-KL + L_shift` 的监督标签（详见 [01_method_spec.md](file://<REPO_ROOT>/agent_notes/01_method_spec.md) §4，`0` 非桥接参数梯度泄漏）。
+3. **零 `1e6` 替换注入 → 零泄漏可导路由监督（`M2` 新增）**：金标微块不再通过 `+1e6` 强制替换进 $S_t$，而是作为分离桥接路由损失 `L_route(X) + L_score-KL + L_shift` 的监督标签（详见 [01_method_spec.md](01_method_spec.md) §4，`0` 非桥接参数梯度泄漏）。
 4. **分组梯度裁剪与工程卫生（`M0` 新增）**：启用 `--per-group-grad-clip` 解耦 `backbone`（24 层 GDN 占 `70–80%` `‖g‖_2^2`，中位 `111–137`）与 `loop_bridge`；`LayerTelemetryBuffer.record_lse` 使用奇数步长 `stride | 1` 消除 Head-0 混叠；全部脚本接入 `src/utils/repro_meta.py`（`conda_env=loopattn`, `code_sha256`）；128K 探针强制 `assert_no_duplicate_windows`。
 
 ---
@@ -124,7 +124,7 @@ flowchart LR
    - **`A4`（`~15%`）** + **`R1`（`6.25%`）** + **`R2`（`6.25%`，无截断 `≤768` tok，严排 `GSM8K/IFEval` 原题）**。
 3. **训练与系统升级**：
    - 核心 3–4 臂 × **3 种子** 逐字节同序训练（`Stage 1a 32K + Stage 1b 128K` 连续 WSD，采用 `M2` 胜出路由配方 + `--per-group-grad-clip`，无 `1e6` 替换注入）；
-   - `union_attn_fwd/bwd`（反向 CSR 写回）与单流 CUDA-Graph 多轮解码器随 `M4` 落地（详见 [06_systems_and_kernels_spec.md](file://<REPO_ROOT>/agent_notes/06_systems_and_kernels_spec.md) §2.2–2.3）。
+   - `union_attn_fwd/bwd`（反向 CSR 写回）与单流 CUDA-Graph 多轮解码器随 `M4` 落地（详见 [06_systems_and_kernels_spec.md](06_systems_and_kernels_spec.md) §2.2–2.3）。
 
 ---
 

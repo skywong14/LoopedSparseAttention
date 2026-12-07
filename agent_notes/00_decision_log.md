@@ -178,3 +178,22 @@
    - **`Exp-D`**（`MuSiQue-16K` 跨层锁死索引对照：`INDEP_64` vs `LOCKED_L11_64` / `+16` / `+32`）直接量化跨层迭代检索机制；
    - **`Exp-C`**（`MuSiQue-800` Gold-Paragraph-Only 稠密天花板）区分 16K 干扰与组合推理上限；
    - **`Exp-A`**（全新零泄漏 `64K` `MuSiQue / 2Wiki / Hotpot` 普查，`T1_0..T1_256 / ORACLE_256 / ORACLE_PARA / DENSE`）按硬门 `T1_64 - T1_0 >= +10 pp` 且 `max(ORACLE, DENSE) - T1_64 >= +8 pp` 裁决 `Qwen3.5-4B` 在 `≤ 64K` 上是否存在合法路由竞技场；若全未过门则正式转入 **Path 4（诚实机制/分析论文收尾）**。
+
+---
+
+## 2026-12-08 Option A + `Exp-E` 全部收官、路线正式淘汰清单与分歧式创新 Top-3 转向决议
+
+基于两阶段独立核验全绿的 `41,600` 条零训练实证（`Exp-D` / `Exp-C` / `Exp-A 64K` / `Exp-E`，详见 [`07_experiment_log.md`](07_experiment_log.md) §13 与 [`results/option_a_headroom/`](../results/option_a_headroom/)）以及 Stage-2 残酷毙稿文献审计报告（[`ideation/divergent_novelty_candidates_20261208.md`](ideation/divergent_novelty_candidates_20261208.md)），正式确立以下战略裁决：
+
+1. **Option A 全部收官与三条老/近邻路线正式淘汰**：
+   - **彻底关闭“层内 LoopAttention 补召回”与“Looped-LM 跨轮补跳数”在 `Qwen3.5-4B` 16K–64K 上的立项**：`Exp-D` 证实 8 个 FA 层本身已是高效串行跨层检索器，`Exp-A` 证实即便在 `64K` 微调 `MuSiQue-64K` 仍未过 `+8 pp` 召回 headroom 门（`T1_256 > DENSE`，`ORACLE_64` 反跌 `-2.6..-5.2 pp`），核心矛盾不是“召回不够”，而是“稠密太脏”；
+   - **正式证伪并淘汰 CLSA 式跨层索引共享**：`Exp-D` 实测将 `L11` 所选块锁死复用到 `L15..L31` 令 `MuSiQue-800` 暴跌 **`-14.52 pp`（`M2-a_v2`） / `-13.11 pp`（`M2-d_acc_v2`, `p2=0.0000`)**，而等预算放开每层仅 4 块新重路由（`LOCKED_48+16`）即 100% 恢复；
+   - **拒绝将“文本级 Top-P 段落硬截断重预填充”作为主方法（仅作 `Exp-E` 基线）**：既极度拥挤（`AttentionRAG / InfiniRetri / SAGE / NoteBank`），又被 `Exp-E` 证实卡死在精度-召回悬崖（`QUERYMASK_TOP6` 命中的 80% 达 `67.8%`，漏检 20% 崩至 `34.9%`）。
+2. **确立新主战场的黄金实证锚点（`Exp-C + Exp-E` 2:1 精确分解）**：
+   - `Exp-C`（`+13.79 pp` on `M2-d_acc_v2`, `+13.56 pp` on `M2-a_v2`, `+27.79 pp` on `base`, 全部 `p2=0.0000`）击穿 `+10 pp` 门禁，证明长上下文干扰污染而非组合能力上限主导了 16K 误差；
+   - `Exp-E` 的 `QUERYMASK_GOLD_PARA` 在不动 16K 预填充缓存与 GDN 状态的前提下，在全部三模型上复现惊人一致的 **2:1 黄金分解**：**`63.9%–67.5%` 来自查询期 FA Softmax 干扰排除（`+8.90 / +9.35 / +18.09 pp`）** + **`32.5%–36.1%` 来自预填充/GDN 状态污染（`+4.55 / +5.04 / +8.72 pp`，且 `k=4` 升至 `47.8%`）**。
+3. **跨镜头去重毙稿后，锁定三大高 Novelty 极简候选方向（严格 Gate-First，总计 `≤ 9 GPU-h` 48h 内先证伪后立项）**：
+   - **毙稿清单（6 个独立家族立即淘汰）**：`F2: C3-Route`（与 `OPSDL/SecOPD/RAISED/LongReD` 5 篇严重撞车）、`FA→GDN Woodbury Compilation`（冻结分布崩溃 + 7× 显存悖论 + 违背 `T1_0` 实证）、`Hybrid-CAD`（撞车 `DeCoRe/ICR` + 2× 解码开销 + 解决错问题）、`FCSA`（撞车 `HOLA/DeltaS`）、`MVDR-Attn`（协方差白化看不见 `<2%` 方差硬干扰 + 破坏 massive value 锚点）、`F3: KV-Compile`（脱离预训练主干、复蹈 R5 风险）。
+   - **🥇 `P0` 首选主线 — `Sink-PMI + Sink-Tail`（零训练 FA Hub 去偏 + 配分守恒 Sink 尾部分流）**：零参数、零训练、零额外前向、Hybrid 与纯 Transformer 通用，直打最大 `64–68%` FA 排噪阵地；3 GPU-h 证伪门（`base ≥ +4.0 pp` 且 `M2-d ≥ +2.5 pp` vs `T1_64` / `≥ +3.5 pp` vs `DENSE`）。
+   - **🥈 `P1` 条件主线 / 双通道合体 — `CPSS + QPR / WY-Purify`（控制保持 + FA 引导非连续 GDN 仿射状态净化）**：攻打 `33–36%`（`k=4` 达 `48%`）预填充/GDN 阵地，并与 MIT `Spool (2611.23228)` 拉开查询条件非连续语义净化代差；**必须先过 `2.5 GPU-h` `ORACLE_GDN_STATE` 归因生死门（`≥ +3.5 pp @ 16K` 或 `≥ +6.0 pp @ 64K`）并规避全层 `3.6 GB` 存储显存炸弹**。
+   - **🥉 `P2` 高上限独立 Track B — `ConjAttn`（零额外 KV 头内因子化 Soft-Min `AND-Gate` 注意力）**：直击 `Code-200 (D=1: 97.5%)` vs `VT-v2 (D=4: 37.5%)` 的 **`59.2 pp` 组合悬崖**；先过 `3.5 GPU-h` `Degree-Sweep D∈{1,2,4,8}` + `Qwen3.5 VT-v2 OOD ≥ +10 pp` 迁移硬门。若三者皆未过门则立刻转 **Path 4（诚实诊断/分析论文收尾）**。

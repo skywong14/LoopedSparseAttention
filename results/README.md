@@ -1,6 +1,6 @@
 # Archived Experimental Summaries (`results/`)
 
-Lightweight, Git-tracked JSON summaries (`< 500 KB` each, `< 2 MB` total) from all verified LoopAttention (`P2 v4.0`) sweeps, causal audits, and mechanistic probes on `Qwen/Qwen3.5-4B` (`gpu-node-A`, `GPUs 3–7`). Large checkpoints (`*.pt`), raw per-item prediction logs (`*_preds.jsonl`, `shard*_records.jsonl`), and 16K datasets (`data/`) are intentionally excluded via `.gitignore`.
+Lightweight, Git-tracked JSON summaries (`< 500 KB` each, `~2 MB` total) from all verified LoopAttention (`P2 v4.0`) sweeps, causal audits, mechanistic probes, and Option A / `Exp-E` zero-training probes on `Qwen/Qwen3.5-4B` (`gpu-node-A`, `GPUs 3–7`). Large checkpoints (`*.pt`), raw per-item prediction logs (`*_preds.jsonl`, `shard*_records.jsonl`), and 16K/64K datasets (`data/`) are intentionally excluded via `.gitignore`.
 
 ## Directory Index
 
@@ -47,3 +47,13 @@ Full narrative report: [`agent_notes/reviews/claude_opus55_xhigh_v2_strategy_rev
 | `musique800_ds_l19l27_s180_summary.json` | 2-layer depth-starved (`L19, L27`) pre-gate: `DST1_64=13.43%`, `DSORACLE_64=13.52% (+0.09pp)`. |
 | `existing_preds_analysis.json`, `existing_ood_loop_vs_off.json`, `harness_vs_official.json` | CPU-only paired `C=327` bootstraps on `v2` predictions + harness-vs-official parity (`97.5%` / `98.5%` exact text match). |
 | `oracle_forensic.json`, `oracle_forensic2.json`, `churn_*_vs_T1_64.json` | Error forensics on `ORACLE_64`-broken items (32/44 distractor entities, only 1 intermediate hop) and rescue/break churn counts. |
+
+### 5. `option_a_headroom/` — Option A (`Exp-D`, `Exp-C`, `Exp-A 64K`) & Direction 1 (`Exp-E`) Zero-Training Probes
+Reusable scripts: [`scripts/option_a_headroom/`](../scripts/option_a_headroom/). Full ledger: [`agent_notes/07_experiment_log.md`](../agent_notes/07_experiment_log.md) (§13). All `41,600` predictions passed two-stage raw-text verification (`0` mismatches).
+
+| File | Provenance & Key Finding |
+|---|---|
+| `exp_d_cross_layer_lock/{m2a_v2,m2d_acc_v2}_summary.json` | **`Exp-D` (`MuSiQue-16K n=800, C=327`)**: Locking `L11` indices across `L15..L31` drops F1 **`-14.52 pp` (`M2-a_v2`) / `-13.11 pp` (`M2-d_acc_v2`, `p2=0.0000`)**; iso-budget `LOCKED_48+16` recovers `100%` (`60.34%` / `60.85%`). |
+| `exp_c_gold_only/{m2a_v2,m2d_acc_v2,base}_summary.json` | **`Exp-C` (`MuSiQue Gold-Only n=800, C=327`)**: `GOLD_DENSE` reaches **`74.77%` (`+13.79 pp`, `M2-d_acc_v2`)**, **`73.76%` (`+13.56 pp`, `M2-a_v2`)**, and **`60.53%` (`+27.79 pp`, `base`)** over `16K T1_64` (smashing the `+10 pp` gate!). |
+| `exp_a_64k/{musique_m2a_v2,musique_m2d_acc_v2,musique_base,2wiki_m2a_v2,2wiki_m2d_acc_v2,hotpot_m2a_v2,hotpot_m2d_acc_v2}_summary.json` | **`Exp-A` (`64K`, `65,536` tok, 7/7 runs)**: Fine-tuned `MuSiQue-64K` FAILS `+8 pp` gate (`ORACLE_PARA +4.83 / +3.11 pp`, `T1_256 > DENSE`); `base MuSiQue-64K` PASSES (`+13.15 pp`); OOD `2Wiki-64K` PASSES via `DENSE` (`+9.55 / +8.58 pp`); `Hotpot-64K` `ORACLE_256` (`+7.04 / +7.09 pp`) beats 64K `DENSE` (`+3.12 / +4.16 pp`). |
+| `exp_e_denoise/{m2a_v2,m2d_acc_v2,base}_summary.json` | **`Exp-E` (`MuSiQue-16K n=800, C=327`)**: Smoking-gun `63.9%–67.5%` Query-Time FA Exclusion (`QUERYMASK_GOLD_PARA: +8.90 / +9.35 / +18.09 pp`, `p2=0.0000`) + `32.5%–36.1%` Prefill/GDN decomposition; zero-training `REPREFILL_TOP6/8` wins on all 3 models (`+2.82 / +3.20 / +9.24 pp`, `p2 <= 0.036`); `base` 2-round `ITER2_TOP8→4` beats 1-round `TOP4` by `+3.02 pp (p2=0.0095)`. |
