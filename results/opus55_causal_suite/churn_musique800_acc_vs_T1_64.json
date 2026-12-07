@@ -1,0 +1,122 @@
+{
+  "DEC_32_32": {
+    "n": 800,
+    "rescued(T1<0.5->>=0.5)": 16,
+    "broken(T1>=0.5-><0.5)": 16,
+    "item_up": 17,
+    "item_down": 24,
+    "t1_fail_n": 290,
+    "rescue_rate_of_t1_fail": 0.0552,
+    "break_rate_of_t1_success": 0.0314
+  },
+  "DEC_32_32_SHUF": {
+    "n": 799,
+    "rescued(T1<0.5->>=0.5)": 20,
+    "broken(T1>=0.5-><0.5)": 18,
+    "item_up": 22,
+    "item_down": 28,
+    "t1_fail_n": 290,
+    "rescue_rate_of_t1_fail": 0.069,
+    "break_rate_of_t1_success": 0.0354
+  },
+  "DEC_32_32_ZO1": {
+    "n": 800,
+    "rescued(T1<0.5->>=0.5)": 13,
+    "broken(T1>=0.5-><0.5)": 14,
+    "item_up": 15,
+    "item_down": 22,
+    "t1_fail_n": 290,
+    "rescue_rate_of_t1_fail": 0.0448,
+    "break_rate_of_t1_success": 0.0275
+  },
+  "DEC_48_16": {
+    "n": 800,
+    "rescued(T1<0.5->>=0.5)": 10,
+    "broken(T1>=0.5-><0.5)": 10,
+    "item_up": 12,
+    "item_down": 13,
+    "t1_fail_n": 290,
+    "rescue_rate_of_t1_fail": 0.0345,
+    "break_rate_of_t1_success": 0.0196
+  },
+  "DEC_48_16_ZO1": {
+    "n": 800,
+    "rescued(T1<0.5->>=0.5)": 10,
+    "broken(T1>=0.5-><0.5)": 10,
+    "item_up": 11,
+    "item_down": 16,
+    "t1_fail_n": 290,
+    "rescue_rate_of_t1_fail": 0.0345,
+    "break_rate_of_t1_success": 0.0196
+  },
+  "DENSE": {
+    "n": 800,
+    "rescued(T1<0.5->>=0.5)": 39,
+    "broken(T1>=0.5-><0.5)": 54,
+    "item_up": 63,
+    "item_down": 75,
+    "t1_fail_n": 290,
+    "rescue_rate_of_t1_fail": 0.1345,
+    "break_rate_of_t1_success": 0.1059
+  },
+  "NAT_32_32": {
+    "n": 800,
+    "rescued(T1<0.5->>=0.5)": 29,
+    "broken(T1>=0.5-><0.5)": 49,
+    "item_up": 43,
+    "item_down": 66,
+    "t1_fail_n": 290,
+    "rescue_rate_of_t1_fail": 0.1,
+    "break_rate_of_t1_success": 0.0961
+  },
+  "NAT_32_32_ZO1": {
+    "n": 800,
+    "rescued(T1<0.5->>=0.5)": 24,
+    "broken(T1>=0.5-><0.5)": 31,
+    "item_up": 30,
+    "item_down": 49,
+    "t1_fail_n": 290,
+    "rescue_rate_of_t1_fail": 0.0828,
+    "break_rate_of_t1_success": 0.0608
+  },
+  "NAT_48_16": {
+    "n": 800,
+    "rescued(T1<0.5->>=0.5)": 28,
+    "broken(T1>=0.5-><0.5)": 38,
+    "item_up": 42,
+    "item_down": 52,
+    "t1_fail_n": 290,
+    "rescue_rate_of_t1_fail": 0.0966,
+    "break_rate_of_t1_success": 0.0745
+  },
+  "ORACLE_64": {
+    "n": 800,
+    "rescued(T1<0.5->>=0.5)": 16,
+    "broken(T1>=0.5-><0.5)": 44,
+    "item_up": 29,
+    "item_down": 69,
+    "t1_fail_n": 290,
+    "rescue_rate_of_t1_fail": 0.0552,
+    "break_rate_of_t1_success": 0.0863
+  },
+  "T1_128": {
+    "n": 800,
+    "rescued(T1<0.5->>=0.5)": 20,
+    "broken(T1>=0.5-><0.5)": 19,
+    "item_up": 32,
+    "item_down": 30,
+    "t1_fail_n": 290,
+    "rescue_rate_of_t1_fail": 0.069,
+    "break_rate_of_t1_success": 0.0373
+  },
+  "T1_32": {
+    "n": 800,
+    "rescued(T1<0.5->>=0.5)": 26,
+    "broken(T1>=0.5-><0.5)": 32,
+    "item_up": 35,
+    "item_down": 43,
+    "t1_fail_n": 290,
+    "rescue_rate_of_t1_fail": 0.0897,
+    "break_rate_of_t1_success": 0.0627
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "T1_64_vs_official_loop_off": {
+    "n": 800,
+    "same_pred": 0.975,
+    "harness_f1": 61.17382749904034,
+    "official_f1": 60.98367598388883
+  },
+  "NAT_32_32_vs_official_T2": {
+    "n": 800,
+    "same_pred": 0.92375,
+    "harness_f1": 58.81550135880631,
+    "official_f1": 59.12222935303431
+  }
+}

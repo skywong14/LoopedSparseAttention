@@ -1,0 +1,151 @@
+{
+  "schema_version": "loopattn.m2_natural_16k_manifest.v2",
+  "created_utc": "2026-12-07T04:03:14.935549+00:00",
+  "training_ready": true,
+  "command": "<CONDA_ENV>/bin/python scripts/data/build_m2_natural_dataset.py --out-dir data/m2_natural_16k_v2 --v2 --seed 202620 --num-workers 16",
+  "cwd": "<REPO_ROOT>",
+  "git_commit": "unknown",
+  "code_sha256": "cdf8687531e4957bab922f3918b7c8182249e1924745c8a3549536e2c545d781",
+  "conda_env": "loopattn",
+  "python_executable": "<CONDA_ENV>/bin/python",
+  "package_versions": {
+    "python": "3.11.15",
+    "numpy": "2.4.4",
+    "transformers": "5.9.0"
+  },
+  "hostname": "<GPU_NODE>",
+  "slurm_job_id": "<SLURM_JOB_ID>",
+  "cuda_visible_devices": "",
+  "gpu_info": [],
+  "base_model_id": "Qwen/Qwen3.5-4B",
+  "base_model_sha": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "seed": 202620,
+  "wall_time_sec": 569.602,
+  "verify_wall_time_sec": 27.329,
+  "train_counts": {
+    "total_rows": 2400,
+    "buckets": {
+      "A2": 1200,
+      "A3": 500,
+      "A4": 400,
+      "R1": 150,
+      "R2": 150
+    },
+    "strict_7_to_1_blocks": 300,
+    "a2_hop_distribution": {
+      "2": 460,
+      "3": 520,
+      "4": 220
+    },
+    "a2_diversity_stats": {
+      "unique_questions": 1200,
+      "unique_final_paras": 682,
+      "max_final_para_repeat": 3,
+      "unique_final_answers": 656,
+      "max_final_ans_repeat": 3,
+      "cap_final_para": 3,
+      "cap_final_ans": 3
+    },
+    "a3_hop_distribution": {
+      "2": 150,
+      "3": 200,
+      "4": 150
+    },
+    "p20_bit_identical_rows": {
+      "A4": 320,
+      "R1": 150,
+      "R2": 150
+    },
+    "yesno_coverage": {
+      "hotpotqa_2wikimqa_train_cached_offline": false,
+      "hotpotqa_dev_strictly_excluded_reason": "hotpot_dev_distractor_v1.json overlaps 200/200 with LongBench v1 hotpotqa eval",
+      "source": "aps/super_glue/boolq/train",
+      "bucket": "A4",
+      "route_active": false,
+      "total_rows": 80,
+      "answer_distribution": {
+        "No": 40,
+        "Yes": 40
+      },
+      "zero_eval_title_question_shingle_overlap": true
+    },
+    "hop_microblocks_verified": 5260,
+    "a3_anti_shortcut": {
+      "forbidden_leaf_comments": 0,
+      "competing_multihop_chains_per_row": 24,
+      "sibling_isomorphic_aux_alt_bak": true,
+      "query_blind_aux_leaf_unique_rate": 0.0,
+      "full_key_val_hop_coverage": true,
+      "code_style_independent_opener_jitter": true,
+      "gh_train_clean_docs": 439
+    }
+  },
+  "eval_counts": {
+    "musique_16k_800": {
+      "rows": 800,
+      "first_256_bit_identical_to_p20": false,
+      "prompts_answers_ids_bit_identical_to_v1": true,
+      "has_gold_para_microblocks": true,
+      "connected_component_clusters": 327,
+      "hop_distribution": {
+        "2": 414,
+        "3": 251,
+        "4": 135
+      }
+    },
+    "longbench_2wikimqa_16k_200": {
+      "rows": 200,
+      "truncated_rows": 5,
+      "max_seq_len": 16328
+    },
+    "longbench_hotpotqa_16k_200": {
+      "rows": 200,
+      "truncated_rows": 65,
+      "max_seq_len": 16341
+    },
+    "code_multihop_16k_200": {
+      "rows": 200,
+      "hop_distribution": {
+        "2": 60,
+        "3": 80,
+        "4": 60
+      },
+      "gh_val_clean_docs": 52,
+      "forbidden_leaf_comments": 0,
+      "competing_multihop_chains_per_row": 24,
+      "sibling_isomorphic_aux_alt_bak": true,
+      "query_blind_aux_leaf_unique_rate": 0.0,
+      "full_key_val_hop_coverage": true
+    },
+    "guardrails_full_ifeval541": 641
+  },
+  "cleanroom_13word_overlaps": {
+    "train_all_2400_vs_all_evals_and_vt_final": 0,
+    "short_question_overlaps": 0,
+    "indexed_all_eval_13word_shingles": 81991426,
+    "includes_pg19_val_test": true,
+    "includes_longbench_v2": true,
+    "indexed_sources": {
+      "eval_jsonl_files": 8,
+      "musique_dev_rows": 2417,
+      "lbv1_rows": 600,
+      "lbv2_rows": 503,
+      "pg19_val_books": 59,
+      "pg19_test_books": 100,
+      "extra_docs": 52,
+      "unique_13word_shingles": 81991426,
+      "eval_para_hashes": 639855,
+      "eval_exact_questions": 5193,
+      "eval_titles": 28503
+    }
+  },
+  "sha256sums": {
+    "vocab_contract.json": "c38a5a22f3b865c430065438280745695439628e69c52490d8c2c7c544be3ec2",
+    "train.jsonl": "f3e596e3740fdca14fc70b94875fcdf3226307c7a38fbd34231937c640f774dd",
+    "eval/musique_16k_800.jsonl": "8707fb7049c4db3825e46372e7b926f0d5552c7b7946bd7c1f49dd72adcef91c",
+    "eval/longbench_2wikimqa_16k_200.jsonl": "afb04ba3f3fea4bf23490d65be32764fcb7eeb60f9ac5fc461ad75c089bd203b",
+    "eval/longbench_hotpotqa_16k_200.jsonl": "43a1afa06c1cf21e4110f9709f0f261383ea0271382b162eca912335819472c7",
+    "eval/code_multihop_16k_200.jsonl": "2c2c70b37d07d65c0a43419ef4e8e18885b86b667a9da5c5d0dc41e6eaabb6b1",
+    "eval/guardrails_full_ifeval541.jsonl": "a2488828b24a2ccdf7648a58b66b6740776dd431a926538fe8fb6eac5978947c"
+  }
+}

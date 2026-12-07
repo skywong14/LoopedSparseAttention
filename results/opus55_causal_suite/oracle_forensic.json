@@ -1,0 +1,477 @@
+{
+  "T1_64": {
+    "n": 800,
+    "wrong_and_matches_intermediate_hop_answer": 50,
+    "rate": 0.0625
+  },
+  "T1_112": {
+    "n": 800,
+    "wrong_and_matches_intermediate_hop_answer": 48,
+    "rate": 0.06,
+    "broken_vs_T1_64": 17,
+    "broken_that_output_intermediate_hop": 1,
+    "examples": [
+      {
+        "row_id": "EVAL_MUS_0005",
+        "q": null,
+        "final": "Marie de' Medici",
+        "hops": [
+          "Louis XIII",
+          "Marie de' Medici"
+        ],
+        "T1_64": "Marie de' Medici",
+        "T1_112": "Anne of Austria"
+      },
+      {
+        "row_id": "EVAL_MUS_0018",
+        "q": null,
+        "final": "the country of India",
+        "hops": [
+          "Pakistan",
+          "Hindu",
+          "the country of India"
+        ],
+        "T1_64": "India",
+        "T1_112": "Islam"
+      },
+      {
+        "row_id": "EVAL_MUS_0113",
+        "q": null,
+        "final": "counties of Lithuania",
+        "hops": [
+          "Vilnius County",
+          "counties of Lithuania"
+        ],
+        "T1_64": "Lithuania",
+        "T1_112": "Vilnius County"
+      },
+      {
+        "row_id": "EVAL_MUS_0250",
+        "q": null,
+        "final": "Thaba Putsoa",
+        "hops": [
+          "Orange River",
+          "Thaba Putsoa"
+        ],
+        "T1_64": "Thaba Putsoa",
+        "T1_112": "the mountains south of Lesotho"
+      },
+      {
+        "row_id": "EVAL_MUS_0357",
+        "q": null,
+        "final": "Casa Loma",
+        "hops": [
+          "Nelvana",
+          "Toronto",
+          "Casa Loma"
+        ],
+        "T1_64": "Casa Loma",
+        "T1_112": "Katzenstein Castle"
+      }
+    ]
+  },
+  "ORACLE_64": {
+    "n": 800,
+    "wrong_and_matches_intermediate_hop_answer": 43,
+    "rate": 0.0537,
+    "broken_vs_T1_64": 44,
+    "broken_that_output_intermediate_hop": 1,
+    "examples": [
+      {
+        "row_id": "EVAL_MUS_0005",
+        "q": null,
+        "final": "Marie de' Medici",
+        "hops": [
+          "Louis XIII",
+          "Marie de' Medici"
+        ],
+        "T1_64": "Marie de' Medici",
+        "ORACLE_64": "Queen Victoria"
+      },
+      {
+        "row_id": "EVAL_MUS_0018",
+        "q": null,
+        "final": "the country of India",
+        "hops": [
+          "Pakistan",
+          "Hindu",
+          "the country of India"
+        ],
+        "T1_64": "India",
+        "ORACLE_64": "Islam"
+      },
+      {
+        "row_id": "EVAL_MUS_0024",
+        "q": null,
+        "final": "Medieval Latin",
+        "hops": [
+          "Charlemagne",
+          "from the Latin",
+          "Medieval Latin"
+        ],
+        "T1_64": "Medieval Latin",
+        "ORACLE_64": "the Classical Latin of the Roman Empire"
+      },
+      {
+        "row_id": "EVAL_MUS_0029",
+        "q": null,
+        "final": "1 December 2010",
+        "hops": [
+          "Aston Villa",
+          "Birmingham City",
+          "1 December 2010"
+        ],
+        "T1_64": "1 December 2010",
+        "ORACLE_64": "27 September 1988"
+      },
+      {
+        "row_id": "EVAL_MUS_0049",
+        "q": null,
+        "final": "Richland County",
+        "hops": [
+          "South Carolina",
+          "Columbia",
+          "Forest Acres",
+          "Richland County"
+        ],
+        "T1_64": "Richland County",
+        "ORACLE_64": "Dow City"
+      }
+    ]
+  },
+  "ORACLE_112": {
+    "n": 800,
+    "wrong_and_matches_intermediate_hop_answer": 47,
+    "rate": 0.0587,
+    "broken_vs_T1_112": 23,
+    "broken_that_output_intermediate_hop": 2,
+    "examples": [
+      {
+        "row_id": "EVAL_MUS_0024",
+        "q": null,
+        "final": "Medieval Latin",
+        "hops": [
+          "Charlemagne",
+          "from the Latin",
+          "Medieval Latin"
+        ],
+        "T1_112": "Medieval Latin",
+        "ORACLE_112": "By the reign of Charlemagne, the language had so diverged from the classical that it was later called Medieval Latin."
+      },
+      {
+        "row_id": "EVAL_MUS_0117",
+        "q": null,
+        "final": "Yang Xingmi",
+        "hops": [
+          "Yang Pu",
+          "Yang Xingmi"
+        ],
+        "T1_112": "Yang Xingmi",
+        "ORACLE_112": "Fu Xiong"
+      },
+      {
+        "row_id": "EVAL_MUS_0120",
+        "q": null,
+        "final": "Josh McDowell",
+        "hops": [
+          "the Bible",
+          "Josh McDowell"
+        ],
+        "T1_112": "Josh McDowell",
+        "ORACLE_112": "Judaism"
+      },
+      {
+        "row_id": "EVAL_MUS_0129",
+        "q": null,
+        "final": "National War College",
+        "hops": [
+          "John McCain",
+          "National War College"
+        ],
+        "T1_112": "National War College",
+        "ORACLE_112": "Yale University"
+      },
+      {
+        "row_id": "EVAL_MUS_0153",
+        "q": null,
+        "final": "Chen Zheng",
+        "hops": [
+          "Fujian",
+          "Chen Zheng"
+        ],
+        "T1_112": "Chen Zheng",
+        "ORACLE_112": "Clement Melville Keys"
+      }
+    ]
+  },
+  "DENSE": {
+    "n": 800,
+    "wrong_and_matches_intermediate_hop_answer": 64,
+    "rate": 0.08,
+    "broken_vs_T1_64": 54,
+    "broken_that_output_intermediate_hop": 5,
+    "examples": [
+      {
+        "row_id": "EVAL_MUS_0005",
+        "q": null,
+        "final": "Marie de' Medici",
+        "hops": [
+          "Louis XIII",
+          "Marie de' Medici"
+        ],
+        "T1_64": "Marie de' Medici",
+        "DENSE": "Anne of Austria"
+      },
+      {
+        "row_id": "EVAL_MUS_0018",
+        "q": null,
+        "final": "the country of India",
+        "hops": [
+          "Pakistan",
+          "Hindu",
+          "the country of India"
+        ],
+        "T1_64": "India",
+        "DENSE": "Islam"
+      },
+      {
+        "row_id": "EVAL_MUS_0024",
+        "q": null,
+        "final": "Medieval Latin",
+        "hops": [
+          "Charlemagne",
+          "from the Latin",
+          "Medieval Latin"
+        ],
+        "T1_64": "Medieval Latin",
+        "DENSE": "wooded or wild"
+      },
+      {
+        "row_id": "EVAL_MUS_0029",
+        "q": null,
+        "final": "1 December 2010",
+        "hops": [
+          "Aston Villa",
+          "Birmingham City",
+          "1 December 2010"
+        ],
+        "T1_64": "1 December 2010",
+        "DENSE": "1959–60"
+      },
+      {
+        "row_id": "EVAL_MUS_0062",
+        "q": null,
+        "final": "Cordell Walker",
+        "hops": [
+          "Chuck Norris",
+          "Cordell Walker"
+        ],
+        "T1_64": "Cordell Walker",
+        "DENSE": "Chuck Norris"
+      }
+    ]
+  },
+  "NAT_32_32": {
+    "n": 800,
+    "wrong_and_matches_intermediate_hop_answer": 42,
+    "rate": 0.0525,
+    "broken_vs_T1_64": 49,
+    "broken_that_output_intermediate_hop": 1,
+    "examples": [
+      {
+        "row_id": "EVAL_MUS_0005",
+        "q": null,
+        "final": "Marie de' Medici",
+        "hops": [
+          "Louis XIII",
+          "Marie de' Medici"
+        ],
+        "T1_64": "Marie de' Medici",
+        "NAT_32_32": "Queen Victoria"
+      },
+      {
+        "row_id": "EVAL_MUS_0018",
+        "q": null,
+        "final": "the country of India",
+        "hops": [
+          "Pakistan",
+          "Hindu",
+          "the country of India"
+        ],
+        "T1_64": "India",
+        "NAT_32_32": "Islam"
+      },
+      {
+        "row_id": "EVAL_MUS_0021",
+        "q": null,
+        "final": "Fair Trade Services",
+        "hops": [
+          "Hawk Nelson",
+          "Fair Trade Services"
+        ],
+        "T1_64": "Fair Trade Services",
+        "NAT_32_32": "Atlantic"
+      },
+      {
+        "row_id": "EVAL_MUS_0027",
+        "q": null,
+        "final": "Josh Beckett",
+        "hops": [
+          "Indians",
+          "Major League Baseball",
+          "Josh Beckett"
+        ],
+        "T1_64": "Josh Hamilton",
+        "NAT_32_32": "B.J. Garbe"
+      },
+      {
+        "row_id": "EVAL_MUS_0029",
+        "q": null,
+        "final": "1 December 2010",
+        "hops": [
+          "Aston Villa",
+          "Birmingham City",
+          "1 December 2010"
+        ],
+        "T1_64": "1 December 2010",
+        "NAT_32_32": "1959–60"
+      }
+    ]
+  },
+  "DEC_32_32": {
+    "n": 800,
+    "wrong_and_matches_intermediate_hop_answer": 50,
+    "rate": 0.0625,
+    "broken_vs_T1_64": 16,
+    "broken_that_output_intermediate_hop": 1,
+    "examples": [
+      {
+        "row_id": "EVAL_MUS_0029",
+        "q": null,
+        "final": "1 December 2010",
+        "hops": [
+          "Aston Villa",
+          "Birmingham City",
+          "1 December 2010"
+        ],
+        "T1_64": "1 December 2010",
+        "DEC_32_32": "27 September 1988"
+      },
+      {
+        "row_id": "EVAL_MUS_0032",
+        "q": null,
+        "final": "third-largest",
+        "hops": [
+          "Papa Roach",
+          "California",
+          "San Diego",
+          "third-largest"
+        ],
+        "T1_64": "third-largest",
+        "DEC_32_32": "third"
+      },
+      {
+        "row_id": "EVAL_MUS_0129",
+        "q": null,
+        "final": "National War College",
+        "hops": [
+          "John McCain",
+          "National War College"
+        ],
+        "T1_64": "National War College",
+        "DEC_32_32": "Yale University"
+      },
+      {
+        "row_id": "EVAL_MUS_0158",
+        "q": null,
+        "final": "1930",
+        "hops": [
+          "Middle East,",
+          "Persian Gulf",
+          "Kingdom of Saudi Arabia",
+          "1930"
+        ],
+        "T1_64": "1930",
+        "DEC_32_32": "1902"
+      },
+      {
+        "row_id": "EVAL_MUS_0236",
+        "q": null,
+        "final": "Khawlah bint Ja'far",
+        "hops": [
+          "Islam",
+          "Ali",
+          "Khawlah bint Ja'far"
+        ],
+        "T1_64": "Fatimah",
+        "DEC_32_32": "Muhammad"
+      }
+    ]
+  },
+  "T1_16": {
+    "n": 800,
+    "wrong_and_matches_intermediate_hop_answer": 42,
+    "rate": 0.0525,
+    "broken_vs_T1_64": 70,
+    "broken_that_output_intermediate_hop": 2,
+    "examples": [
+      {
+        "row_id": "EVAL_MUS_0005",
+        "q": null,
+        "final": "Marie de' Medici",
+        "hops": [
+          "Louis XIII",
+          "Marie de' Medici"
+        ],
+        "T1_64": "Marie de' Medici",
+        "T1_16": "Queen Victoria"
+      },
+      {
+        "row_id": "EVAL_MUS_0018",
+        "q": null,
+        "final": "the country of India",
+        "hops": [
+          "Pakistan",
+          "Hindu",
+          "the country of India"
+        ],
+        "T1_64": "India",
+        "T1_16": "Al - Hind"
+      },
+      {
+        "row_id": "EVAL_MUS_0029",
+        "q": null,
+        "final": "1 December 2010",
+        "hops": [
+          "Aston Villa",
+          "Birmingham City",
+          "1 December 2010"
+        ],
+        "T1_64": "1 December 2010",
+        "T1_16": "21 May 1963"
+      },
+      {
+        "row_id": "EVAL_MUS_0031",
+        "q": null,
+        "final": "Keturah",
+        "hops": [
+          "Abraham",
+          "Keturah"
+        ],
+        "T1_64": "Keturah",
+        "T1_16": "Abraham"
+      },
+      {
+        "row_id": "EVAL_MUS_0047",
+        "q": null,
+        "final": "12",
+        "hops": [
+          "Ray Donovan",
+          "12"
+        ],
+        "T1_64": "12",
+        "T1_16": "twenty"
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "DEC_32_32": {
+    "n": 800,
+    "rescued(T1<0.5->>=0.5)": 17,
+    "broken(T1>=0.5-><0.5)": 12,
+    "item_up": 21,
+    "item_down": 22,
+    "t1_fail_n": 330,
+    "rescue_rate_of_t1_fail": 0.0515,
+    "break_rate_of_t1_success": 0.0255
+  },
+  "DEC_32_32_ZO1": {
+    "n": 800,
+    "rescued(T1<0.5->>=0.5)": 11,
+    "broken(T1>=0.5-><0.5)": 7,
+    "item_up": 13,
+    "item_down": 14,
+    "t1_fail_n": 330,
+    "rescue_rate_of_t1_fail": 0.0333,
+    "break_rate_of_t1_success": 0.0149
+  },
+  "NAT_32_32": {
+    "n": 800,
+    "rescued(T1<0.5->>=0.5)": 25,
+    "broken(T1>=0.5-><0.5)": 26,
+    "item_up": 41,
+    "item_down": 37,
+    "t1_fail_n": 330,
+    "rescue_rate_of_t1_fail": 0.0758,
+    "break_rate_of_t1_success": 0.0553
+  },
+  "NAT_32_32_SHUF": {
+    "n": 799,
+    "rescued(T1<0.5->>=0.5)": 35,
+    "broken(T1>=0.5-><0.5)": 21,
+    "item_up": 45,
+    "item_down": 33,
+    "t1_fail_n": 329,
+    "rescue_rate_of_t1_fail": 0.1064,
+    "break_rate_of_t1_success": 0.0447
+  },
+  "NAT_32_32_ZO1": {
+    "n": 800,
+    "rescued(T1<0.5->>=0.5)": 23,
+    "broken(T1>=0.5-><0.5)": 13,
+    "item_up": 27,
+    "item_down": 23,
+    "t1_fail_n": 330,
+    "rescue_rate_of_t1_fail": 0.0697,
+    "break_rate_of_t1_success": 0.0277
+  }
+}

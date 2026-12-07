@@ -1,0 +1,69 @@
+# Attention Routing Stabilizes Early: Working-Set Inference for Recurrent-Depth Language Models (WISE), Ke Wan & Chen Chen, arXiv 2609.27373v3  (`wise_routing_stable`, arXiv 2609.27373)
+
+**Overlap:** low — Both papers deal with sparse attention support being re-chosen over multiple iterations. WISE studies whole-model loops in looped LMs (shared weights, KV recomputed every loop) and argues that late loops can reuse the support. Our idea is several value-conditioned read rounds inside one layer over a frozen KV, at a fixed read budget, in standard (non-looped) causal LMs. WISE does not propose multi-round selection, query updates from read values, budget splitting, or multi-hop retrieval, and it has no theory. Its relevance is as a premise check, i.e. possible counter-evidence that routing stops changing. On a careful reading its evidence is mixed and partly supports us. (a) Routing is NOT stable from the first step. Supports chosen at loop 1 collapse GSM8K (Huginn Static-95 2.34 vs Full 24.22; Ouro SizeMatched 48.82 vs 78.77), and on Huginn the default discovery takes 12 of 32 loops. So early re-routing driven by updated representations clearly matters. (b) Even after t_d, routing keeps changing enough to cost accuracy on long context: RULER 16K is 63.17 vs 72.40 for Full, with larger losses on aggregation tasks. (c) The within-support weights keep changing (Freeze-A is much worse: Ouro GSM8K 56.56 vs 77.26). (d) 'Stability' means adjacent-step Jaccard >= 0.90 on the top-16 keys for 3 consecutive transitions, or adjacent block-set Jaccard 0.9674 near t_d. These are adjacent-step similarities, not early-vs-late overlaps. No early-vs-late support overlap is reported, apart from retained mass (~96% at steps 3-4 from the step-2 set on Ouro). (e) HotpotQA, the only multi-hop data, appears only in the 30-example convergence diagnostics. No HotpotQA accuracy is reported and there is no per-hop analysis. (f) Per-layer and per-head variation is not stated: indices are suppressed throughout and results are aggregated. (g) Their 'routing' is the eta-mass support of dense attention, where most mass sits on a stable core (sinks, local or prompt blocks). A small set of newly needed hop-2 tokens could change while the 0.9 Jaccard on top-16 still holds. Net: this does not contradict claim (1). Its strongest counter-signal is that once a looped model has done ~t_d loops of global search, further re-routing gives diminishing returns. That suggests a small T (2-3 rounds) captures most of the gain, consistent with our design.
+
+## summary
+An empirical and systems paper about recurrent-depth (looped) LMs: Huginn (T=32 loops) and Ouro-1.4B (T=4). The authors track several quantities across loop steps: token-level attention support (top-16 keys per query), the attention distribution (JSD), hidden states and attention outputs (relative l2). They report that the routing quantities hit their convergence criteria earlier than the representation quantities. The data is 30 HotpotQA and 30 GSM8K examples, plotted only as 'fraction converged vs step'. Based on this they propose WISE, a training-free inference method. For the first t_d loops (12 on Huginn, 2 on Ouro) it runs full attention. At step t_d it picks, for each query block, the smallest set of 32-token key blocks that holds >= eta of the attention mass (0.95 on Huginn, 0.97 on Ouro). That block set is then frozen as a mask for every later loop. H, Q, K, V and the within-support softmax are still recomputed each loop. During decode, only the KV entries inside the working set are kept for later loops. Results: GSM8K/ARC-C accuracy close to Full, beating supports chosen at step 1. RULER (Ouro) is below Full, especially at 16K (63.17 vs 72.40). Systems gains: 1.76x late-attention kernel speedup at 4K, 41% less KV, and 6.46x decode / 2.58x end-to-end throughput at 64K under memory pressure. Bottom line: this is reuse of attention support across loops in looped LMs. It is not multi-hop sparse retrieval inside one layer, and it has no value-conditioned query update over a frozen KV.
+
+## mechanism
+Recurrence: H(t+1) = F_theta(H(t)), t=0..T-1, with shared theta. Each loop recomputes Q(t)=H(t)W_Q, K(t)=H(t)W_K, V(t)=H(t)W_V, A(t)=softmax(Q(t)K(t)^T/sqrt(d_h)+M), O(t)=A(t)V(t). Attention support: S_i^(t,eta) is the smallest set of admissible keys whose cumulative mass under a_i^(t) is >= eta. Discovery at step t_d works on blocks of size B. Block mass is r_qb = (1/|I_q|) sum_{i in I_q} sum_{j in I_b} A(t_d)_ij, which can be estimated from sampled queries (8 per block on Ouro). The working set is B_q = argmin_B |B| s.t. sum_{b in B} r_qb >= eta, built greedily by descending mass. Reuse for t > t_d: mask R_ij = 0 if b(j) in B_{q(i)}, otherwise -inf. Then A~(t) = softmax(Q(t)K(t)^T/sqrt(d_h)+M+R) and O~(t) = A~(t)V(t). Decoding: the support of the final prompt query block decides which historical KV is retained for later loops; newly generated KV is appended. Cost model: C_WISE/C_full ≈ alpha + (1-alpha)rho, with alpha = t_d/T and rho = m/n.
+
+## kv_handling
+K and V are recomputed from H(t) at every loop step, so the KV changes across loops. They are not frozen. Early loops (< t_d) keep full KV caches. Later loops keep only the KV entries in the discovered working set (compact cache, O(nd) -> O(md)). On Ouro at 64K, persistent KV drops from 47.40 to 27.78 GiB, so the cache fits on the GPU while Full needs host offload.
+
+## sparse_or_dense
+Dense (full) attention during the discovery loops. After that, block-sparse attention (B=32) restricted to a fixed support chosen by attention mass (eta=0.95/0.97). Support size varies per query block. It is not a fixed top-k.
+
+## value_conditioned_routing
+Partly, and only implicitly, across loops. In a looped LM each loop's Q and K come from H(t), which already includes values read in earlier loops. So routing during the discovery loops does depend on what was read before. WISE deliberately stops this after t_d by freezing the support. Within one attention call there is no query update conditioned on read values, and no explicit multi-round re-selection over a frozen KV. The paper's thesis is that re-routing in late loops is largely unnecessary.
+
+## within_layer_iterations
+None in our sense. The iterations are whole recurrent-block loops (Huginn T=32, Ouro T=4) with shared weights, and Q/K/V are recomputed each loop. There are no multiple read rounds inside one layer.
+
+## experiments
+Models: Huginn (T=32; Geiping et al. 2025) and Ouro-1.4B (T=4). WISE config: Huginn B=32, t_d=12, eta=0.95, exact step-12 attention. Ouro B=32, t_d=2, eta=0.97, 8 sampled queries per block. Mechanism diagnostics: fixed 30-example cohorts from HotpotQA and GSM8K, plus a '4K HotpotQA audit cohort'. Downstream: GSM8K (128 examples on Huginn, full 1,319 on Ouro) and ARC-Challenge (full 1,172). RULER, all 13 tasks, at 16K/32K/64K on Ouro, 64 examples per task per length. Baselines: Full; Truncate (stop at t_d); Static-95, MassMatched, SizeMatched (support chosen at the FIRST loop step, matched on threshold, retained mass, or cardinality); Freeze-A (WISE support but within-support distribution frozen at t_d). Table 1 (Huginn GSM8K/ARC-C | Ouro GSM8K/ARC-C): Full 24.22/37.97 | 78.77/52.65; Truncate 20.31/37.71 | 64.67/47.27; Static-95 2.34/36.86 | 64.29/51.96; MassMatched 11.72/37.29 | 39.12/51.28; SizeMatched 18.75/37.29 | 48.82/51.37; Freeze-A 21.09/37.63 | 56.56/46.08; WISE 27.34/37.37 | 77.26/52.30. RULER (Table 4, Full/WISE/SizeMatched): 16K 72.40/63.17/55.42; 32K 54.80/51.64/48.91; 64K 42.79/42.08/37.18. Larger losses on aggregation tasks are mentioned, but per-task numbers are not given in the text. Retained future Full-attention mass on Ouro with the step-2 working set: 96.40% (step 3) and 95.79% (step 4), versus 92.41% and 91.86% for size-matched early-static (step-1) supports. Systems on RTX A6000: late attention 161.4 -> 91.8 ms (1.76x) vs native FA at 4K; full T=32 attention 1.36x; matched B=32 kernel 2.50x; 64K decode 1.871 -> 12.082 tok/s (6.46x); end-to-end 1.220 -> 3.147 tok/s (2.58x).
+
+## theory
+None. There are no theorems, only big-O cost statements: prefill O(n^2 d) -> O(nmd), decode KV O(nd) -> O(md), and C_WISE/C_full ≈ alpha + (1-alpha)rho.
+
+## claims_already_covered
+(1) Not covered. There is no equal-budget comparison of multi-round re-routing vs one-shot top-k. Indirectly related: support chosen after 12 loops beats support chosen at loop 1, even when matched on size or mass, which suggests later routing (conditioned on refined representations) is better. (2) Not covered: no sparse vs dense multi-round interaction. WISE is consistently below Full on RULER, and its sparse late loops never beat dense. (3) Loosely related: reusing a fixed candidate set (the working set) to avoid repeated global scans resembles our candidate-pool re-ranking, which keeps the indexer scan from multiplying by T. WISE re-scores dynamically inside the fixed support. (4) Not covered: no theory. (5) Not covered. (6) Not covered: no plug-in for DSA/NSA/MoBA, no head chaining.
+
+## differentiators
+Ours vs WISE: (i) multiple rounds inside one layer with frozen KV, vs whole-model loops that recompute KV; (ii) an explicit value-conditioned query update q_{t+1} = q + W_t o_t with re-selection each round, vs freezing the support after discovery; (iii) a fixed remote-KV read budget split across rounds, vs full dense discovery loops followed by sparse reuse; (iv) works for standard non-looped LMs, with conversion of pretrained GQA heads; (v) targets multi-hop and pointer-chasing quality, vs pure inference efficiency; (vi) has theory on rounds of adaptive access. WISE's point is that routing stabilizes; ours is that routing should change over a few rounds when hops are needed. These are reconcilable: WISE itself shows the first several loops' re-routing is crucial (Static-95 and SizeMatched collapse).
+
+## useful_for_us
+- A counter-argument to address in our related work, with a rebuttal from their own data: early-static support (loop 1) loses badly (Huginn GSM8K 2.34 vs 24.22; Ouro 48.82 vs 78.77). This supports the claim that one-shot query-only routing is insufficient and that representation-informed re-routing matters.
+- Metrics to reuse: adjacent-round Jaccard of the top-k support, and 'retained future full-attention mass' (fraction of the next round's dense attention mass captured by an earlier support). These are good diagnostics for showing that our rounds pick genuinely different tokens on multi-hop tasks and similar ones on single-hop tasks.
+- Baseline designs: SizeMatched and MassMatched early-static supports correspond to our 'pre-select once, compute T rounds' baseline. Freeze-A is a useful ablation style.
+- RULER all 13 tasks at 16K-64K with 64 examples per task, plus GSM8K and ARC-C.
+- The finding that losses concentrate on RULER aggregation tasks and at 16K points to tasks where routing keeps changing; worth targeting.
+- Block-structured selection with B=32 and sampled-query block-mass estimation (8 queries per block) as a cheap re-ranking trick.
+- Huginn and Ouro-1.4B as looped-LM comparison points.
+- To preempt this objection, we should run the same convergence analysis per layer and per head on multi-hop data (HotpotQA, variable tracking, k-hop pointer chasing), since the paper gives no per-layer/per-head or per-hop breakdown.
+
+## papers_to_follow_up
+- Scaling up test-time compute with latent reasoning: A recurrent depth approach (Huginn), Geiping et al., NeurIPS 2025
+- Loop, think, & generalize: Implicit reasoning in recurrent-depth transformers, Kohli et al., arXiv 2604.07822
+- Beyond memorization: Extending reasoning depth with recurrence, memory and test-time compute scaling, Rodkin et al., Findings ACL 2026
+- MoDr: Mixture-of-depth-recurrent transformers for test-time reasoning, Zhang et al., ICLR 2026
+- Reasoning with latent thoughts: On the power of looped transformers, Saunshi et al., ICLR 2025
+- Kascade: A practical sparse attention method for long-context LLM inference, Deshmukh et al., arXiv 2512.16391
+- RefreshKV: Updating small KV cache during long-form generation, Xu et al., ACL 2025
+- Quest: Query-aware sparsity for efficient long-context LLM inference, arXiv 2406.10774
+- MInference 1.0, Jiang et al., NeurIPS 2024
+- Sharing attention weights for fast transformer, Xiao et al., arXiv 1906.11024
+- Ouro (looped LM, 1.4B): cited only as 'Ouro-1.4B', no reference entry given
+
+## quotes
+> p.1: "routing-related quantities, including the attention support and the attention distribution, stabilize substantially earlier than representation-related quantities such as hidden states and attention outputs."
+
+> p.6-7: "For diagnostic token support, we track up to the 16 highest-mass causally admissible keys per query and define convergence when consecutive supports reach Jaccard similarity of at least 0.90 for three successive transitions."
+
+> p.7: "the deployed B = 32, η = 0.95 block-structured working set enters a high-stability regime near td = 12, with mean adjacent rolling-set Jaccard similarity of 0.9674 on the fixed 4K HotpotQA audit cohort."
+
+> p.7: "On ARC-Challenge, Full and WISE are more closely matched, and early-static methods are also competitive, indicating that the benefit of delayed support discovery depends on the task."
+
+> p.8: "WISE consistently exceeds the size-matched early-static baseline, but falls below Full attention, particularly at 16K. The smaller gap at 64K should be interpreted alongside the declining absolute accuracy of Full and the larger losses on aggregation tasks; it does not establish uniform quality preservation."
+
+> p.2: "Whether the attention support or the attention distribution stabilizes first varies across tasks and models, but routing consistently stabilizes before representation across benchmarks"

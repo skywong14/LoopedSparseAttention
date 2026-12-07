@@ -1,0 +1,519 @@
+{
+  "command": "analyze_suite.py --dir vt_v2_ood400_m2c --metric correct --pairs NAT_32_32:T1_64,NAT_32_32:NAT_32_32_ZO1,NAT_32_32:NAT_32_32_SHUF,ORACLE_64:T1_64,ORACLE_256:T1_256,T1_256:T1_64,T1_0:T1_64,DENSE:T1_64",
+  "cwd": "<REPO_ROOT>",
+  "git_commit": "unknown",
+  "code_sha256": "44a3ab35066054096da7f14213cf9fc1f96b0f860df5d917bbc7884faeb448e1",
+  "conda_env": "loopattn",
+  "python_executable": "<CONDA_ENV>/bin/python",
+  "package_versions": {
+    "torch": "2.7.1+cu128",
+    "transformers": "5.9.0",
+    "triton": "3.3.1",
+    "fla": "0.5.0",
+    "flash_attn": "2.8.3",
+    "lm_eval": "0.4.13",
+    "scipy": "1.17.1",
+    "numpy": "2.4.4"
+  },
+  "hostname": "<GPU_NODE>",
+  "slurm_job_id": "<SLURM_JOB_ID>",
+  "cuda_visible_devices": "3,4,5,6,7",
+  "gpu_info": [
+    {
+      "index": 0,
+      "name": "NVIDIA H200",
+      "total_memory_gib": 139.8
+    },
+    {
+      "index": 1,
+      "name": "NVIDIA H200",
+      "total_memory_gib": 139.8
+    },
+    {
+      "index": 2,
+      "name": "NVIDIA H200",
+      "total_memory_gib": 139.8
+    },
+    {
+      "index": 3,
+      "name": "NVIDIA H200",
+      "total_memory_gib": 139.8
+    },
+    {
+      "index": 4,
+      "name": "NVIDIA H200",
+      "total_memory_gib": 139.8
+    },
+    {
+      "index": 5,
+      "name": "NVIDIA H200",
+      "total_memory_gib": 139.8
+    },
+    {
+      "index": 6,
+      "name": "NVIDIA H200",
+      "total_memory_gib": 139.8
+    },
+    {
+      "index": 7,
+      "name": "NVIDIA H200",
+      "total_memory_gib": 139.8
+    }
+  ],
+  "base_model_sha": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "seed": 42,
+  "wall_time_sec": 2659.07,
+  "metrics": {
+    "metric": "correct",
+    "per_mode": {
+      "T1_64": {
+        "n": 400,
+        "correct": 25.5,
+        "em": 25.5,
+        "k2": 37.5,
+        "k3": 42.5,
+        "k4": 35.0
+      },
+      "T1_0": {
+        "n": 400,
+        "correct": 1.25,
+        "em": 1.25,
+        "k2": 0.0,
+        "k3": 0.0,
+        "k4": 0.0
+      },
+      "T1_256": {
+        "n": 400,
+        "correct": 25.25,
+        "em": 25.25,
+        "k2": 37.5,
+        "k3": 42.5,
+        "k4": 35.0
+      },
+      "ORACLE_64": {
+        "n": 400,
+        "correct": 26.0,
+        "em": 26.0,
+        "k2": 42.5,
+        "k3": 40.0,
+        "k4": 37.5
+      },
+      "ORACLE_256": {
+        "n": 400,
+        "correct": 26.0,
+        "em": 26.0,
+        "k2": 37.5,
+        "k3": 42.5,
+        "k4": 35.0
+      },
+      "DENSE": {
+        "n": 400,
+        "correct": 25.25,
+        "em": 25.25,
+        "k2": 37.5,
+        "k3": 42.5,
+        "k4": 32.5
+      },
+      "NAT_32_32": {
+        "n": 400,
+        "correct": 25.0,
+        "em": 25.0,
+        "k2": 35.0,
+        "k3": 40.0,
+        "k4": 27.5
+      },
+      "NAT_32_32_ZO1": {
+        "n": 400,
+        "correct": 25.25,
+        "em": 25.25,
+        "k2": 35.0,
+        "k3": 45.0,
+        "k4": 27.5
+      },
+      "NAT_32_32_SHUF": {
+        "n": 400,
+        "correct": 24.75,
+        "em": 24.75,
+        "k2": 37.5,
+        "k3": 40.0,
+        "k4": 27.5
+      }
+    },
+    "paired_cluster_bootstrap": {
+      "NAT_32_32 - T1_64": {
+        "delta_pp": -0.5,
+        "ci95_pp": [
+          -3.03,
+          1.76
+        ],
+        "p_two_sided": 0.7355,
+        "n": 400,
+        "clusters": 54,
+        "identical_pred_frac": 0.785,
+        "k2": {
+          "delta_pp": -2.5,
+          "ci95_pp": [
+            -11.43,
+            5.41
+          ],
+          "p": 0.7955,
+          "n": 40
+        },
+        "k3": {
+          "delta_pp": -2.5,
+          "ci95_pp": [
+            -11.76,
+            5.26
+          ],
+          "p": 0.7715,
+          "n": 40
+        },
+        "k4": {
+          "delta_pp": -7.5,
+          "ci95_pp": [
+            -16.28,
+            0.0
+          ],
+          "p": 0.0855,
+          "n": 40
+        }
+      },
+      "NAT_32_32 - NAT_32_32_ZO1": {
+        "delta_pp": -0.25,
+        "ci95_pp": [
+          -2.62,
+          2.26
+        ],
+        "p_two_sided": 0.885,
+        "n": 400,
+        "clusters": 54,
+        "identical_pred_frac": 0.825,
+        "k2": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            -7.5,
+            7.69
+          ],
+          "p": 1.0,
+          "n": 40
+        },
+        "k3": {
+          "delta_pp": -5.0,
+          "ci95_pp": [
+            -14.63,
+            4.76
+          ],
+          "p": 0.4515,
+          "n": 40
+        },
+        "k4": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            -6.82,
+            7.32
+          ],
+          "p": 1.0,
+          "n": 40
+        }
+      },
+      "NAT_32_32 - NAT_32_32_SHUF": {
+        "delta_pp": 0.25,
+        "ci95_pp": [
+          -1.98,
+          2.56
+        ],
+        "p_two_sided": 0.9335,
+        "n": 400,
+        "clusters": 54,
+        "identical_pred_frac": 0.865,
+        "k2": {
+          "delta_pp": -2.5,
+          "ci95_pp": [
+            -13.04,
+            8.57
+          ],
+          "p": 0.8235,
+          "n": 40
+        },
+        "k3": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            -10.0,
+            9.52
+          ],
+          "p": 1.0,
+          "n": 40
+        },
+        "k4": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            -6.82,
+            7.32
+          ],
+          "p": 1.0,
+          "n": 40
+        }
+      },
+      "ORACLE_64 - T1_64": {
+        "delta_pp": 0.5,
+        "ci95_pp": [
+          -1.78,
+          2.93
+        ],
+        "p_two_sided": 0.742,
+        "n": 400,
+        "clusters": 54,
+        "identical_pred_frac": 0.775,
+        "k2": {
+          "delta_pp": 5.0,
+          "ci95_pp": [
+            0.0,
+            11.9
+          ],
+          "p": 0.241,
+          "n": 40
+        },
+        "k3": {
+          "delta_pp": -2.5,
+          "ci95_pp": [
+            -8.33,
+            0.0
+          ],
+          "p": 0.714,
+          "n": 40
+        },
+        "k4": {
+          "delta_pp": 2.5,
+          "ci95_pp": [
+            -5.41,
+            10.88
+          ],
+          "p": 0.7495,
+          "n": 40
+        }
+      },
+      "ORACLE_256 - T1_256": {
+        "delta_pp": 0.75,
+        "ci95_pp": [
+          0.0,
+          1.69
+        ],
+        "p_two_sided": 0.0955,
+        "n": 400,
+        "clusters": 54,
+        "identical_pred_frac": 0.9725,
+        "k2": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "p": 1.0,
+          "n": 40
+        },
+        "k3": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "p": 1.0,
+          "n": 40
+        },
+        "k4": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "p": 1.0,
+          "n": 40
+        }
+      },
+      "T1_256 - T1_64": {
+        "delta_pp": -0.25,
+        "ci95_pp": [
+          -2.21,
+          1.55
+        ],
+        "p_two_sided": 0.857,
+        "n": 400,
+        "clusters": 54,
+        "identical_pred_frac": 0.815,
+        "k2": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "p": 1.0,
+          "n": 40
+        },
+        "k3": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            -7.5,
+            6.82
+          ],
+          "p": 1.0,
+          "n": 40
+        },
+        "k4": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            -7.5,
+            6.98
+          ],
+          "p": 1.0,
+          "n": 40
+        }
+      },
+      "T1_0 - T1_64": {
+        "delta_pp": -24.25,
+        "ci95_pp": [
+          -28.27,
+          -20.42
+        ],
+        "p_two_sided": 0.0,
+        "n": 400,
+        "clusters": 54,
+        "identical_pred_frac": 0.0125,
+        "k2": {
+          "delta_pp": -37.5,
+          "ci95_pp": [
+            -53.85,
+            -23.08
+          ],
+          "p": 0.0,
+          "n": 40
+        },
+        "k3": {
+          "delta_pp": -42.5,
+          "ci95_pp": [
+            -58.14,
+            -27.5
+          ],
+          "p": 0.0,
+          "n": 40
+        },
+        "k4": {
+          "delta_pp": -35.0,
+          "ci95_pp": [
+            -48.78,
+            -21.05
+          ],
+          "p": 0.0,
+          "n": 40
+        }
+      },
+      "DENSE - T1_64": {
+        "delta_pp": -0.25,
+        "ci95_pp": [
+          -2.93,
+          2.32
+        ],
+        "p_two_sided": 0.893,
+        "n": 400,
+        "clusters": 54,
+        "identical_pred_frac": 0.72,
+        "k2": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            -7.5,
+            6.98
+          ],
+          "p": 1.0,
+          "n": 40
+        },
+        "k3": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            -7.5,
+            6.82
+          ],
+          "p": 1.0,
+          "n": 40
+        },
+        "k4": {
+          "delta_pp": -2.5,
+          "ci95_pp": [
+            -11.63,
+            5.13
+          ],
+          "p": 0.7815,
+          "n": 40
+        }
+      }
+    },
+    "n_records": 3600,
+    "shard_wall_time_sec": [
+      530.92,
+      533.16,
+      530.37,
+      533.21,
+      531.41
+    ],
+    "mode_time_sec": [
+      {
+        "_prefill": 211.7,
+        "T1_64": 33.2,
+        "T1_0": 26.2,
+        "T1_256": 26.7,
+        "ORACLE_64": 26.7,
+        "ORACLE_256": 26.7,
+        "DENSE": 4.4,
+        "NAT_32_32": 50.9,
+        "NAT_32_32_ZO1": 50.9,
+        "NAT_32_32_SHUF": 50.9
+      },
+      {
+        "_prefill": 211.4,
+        "T1_64": 33.2,
+        "T1_0": 26.8,
+        "T1_256": 26.8,
+        "ORACLE_64": 26.7,
+        "ORACLE_256": 26.9,
+        "DENSE": 4.5,
+        "NAT_32_32": 50.9,
+        "NAT_32_32_ZO1": 51.1,
+        "NAT_32_32_SHUF": 51.1
+      },
+      {
+        "_prefill": 211.0,
+        "T1_64": 33.3,
+        "T1_0": 26.5,
+        "T1_256": 26.7,
+        "ORACLE_64": 26.8,
+        "ORACLE_256": 26.7,
+        "DENSE": 4.5,
+        "NAT_32_32": 50.9,
+        "NAT_32_32_ZO1": 50.9,
+        "NAT_32_32_SHUF": 50.9
+      },
+      {
+        "_prefill": 211.6,
+        "T1_64": 33.2,
+        "T1_0": 26.8,
+        "T1_256": 26.7,
+        "ORACLE_64": 26.7,
+        "ORACLE_256": 26.8,
+        "DENSE": 4.4,
+        "NAT_32_32": 51.1,
+        "NAT_32_32_ZO1": 50.9,
+        "NAT_32_32_SHUF": 50.9
+      },
+      {
+        "_prefill": 211.3,
+        "T1_64": 33.2,
+        "T1_0": 26.5,
+        "T1_256": 26.7,
+        "ORACLE_64": 26.7,
+        "ORACLE_256": 26.7,
+        "DENSE": 4.5,
+        "NAT_32_32": 50.9,
+        "NAT_32_32_ZO1": 50.9,
+        "NAT_32_32_SHUF": 50.9
+      }
+    ]
+  }
+}

@@ -1,0 +1,316 @@
+[
+ {
+  "key": "nexus",
+  "arxiv": "2512.03377",
+  "group": "single-layer multi-hop (dense)",
+  "priority": 1
+ },
+ {
+  "key": "depth_cache",
+  "arxiv": "2604.17935",
+  "group": "theory",
+  "priority": 1
+ },
+ {
+  "key": "chacal",
+  "arxiv": "2410.05565",
+  "group": "single-layer multi-hop (dense)",
+  "priority": 1
+ },
+ {
+  "key": "back_attention",
+  "arxiv": "2502.10835",
+  "group": "single-layer multi-hop (dense)",
+  "priority": 1
+ },
+ {
+  "key": "hla",
+  "arxiv": "2510.27258",
+  "group": "higher-order linear attention",
+  "priority": 3
+ },
+ {
+  "key": "clsa",
+  "query": "ti:\"You Only Index Once\"",
+  "group": "kv sharing / static routing",
+  "priority": 1,
+  "arxiv": "2606.06467"
+ },
+ {
+  "key": "yoco",
+  "arxiv": "2405.05254",
+  "group": "kv sharing / static routing",
+  "priority": 2
+ },
+ {
+  "key": "lt2",
+  "arxiv": "2605.20670",
+  "group": "looped + sparse",
+  "priority": 1
+ },
+ {
+  "key": "ouro",
+  "arxiv": "2510.25741",
+  "group": "looped",
+  "priority": 2
+ },
+ {
+  "key": "query_handoff",
+  "query": "abs:\"query\" AND abs:\"looped\" AND abs:\"two-hop\"",
+  "group": "looped mechanistic",
+  "priority": 1,
+  "arxiv": "2610.34639"
+ },
+ {
+  "key": "tala",
+  "query": "ti:\"Token-Anchored Latent Attention\"",
+  "group": "looped + kv",
+  "priority": 2,
+  "arxiv": "2611.39694"
+ },
+ {
+  "key": "ressformer",
+  "query": "ti:ReSSFormer",
+  "group": "looped + sparse",
+  "priority": 3,
+  "arxiv": "2510.01585"
+ },
+ {
+  "key": "how_to_loop",
+  "query": "ti:\"How to Loop Your Transformer\"",
+  "group": "looped",
+  "priority": 1,
+  "arxiv": "2610.40325"
+ },
+ {
+  "key": "mor",
+  "arxiv": "2507.10524",
+  "group": "looped + kv",
+  "priority": 2
+ },
+ {
+  "key": "itt",
+  "arxiv": "2502.13842",
+  "group": "looped (intra-layer)",
+  "priority": 2
+ },
+ {
+  "key": "huginn",
+  "arxiv": "2502.05171",
+  "group": "looped",
+  "priority": 3
+ },
+ {
+  "key": "relaxed_recursive",
+  "arxiv": "2410.20672",
+  "group": "looped",
+  "priority": 3
+ },
+ {
+  "key": "dsa_v32",
+  "query": "ti:\"DeepSeek-V3.2\"",
+  "group": "sparse attention",
+  "priority": 1,
+  "arxiv": "2512.02556"
+ },
+ {
+  "key": "nsa",
+  "arxiv": "2502.11089",
+  "group": "sparse attention",
+  "priority": 2
+ },
+ {
+  "key": "moba",
+  "arxiv": "2502.13189",
+  "group": "sparse attention",
+  "priority": 2
+ },
+ {
+  "key": "quest",
+  "arxiv": "2406.10774",
+  "group": "sparse attention",
+  "priority": 3
+ },
+ {
+  "key": "qsa",
+  "query": "abs:\"sparse attention\" AND ti:QSA",
+  "group": "sparse attention",
+  "priority": 2,
+  "arxiv": "2608.30320",
+  "note": "Qwen3.8-Next tech report; QSA = Qwen Sparse Attention"
+ },
+ {
+  "key": "mta",
+  "arxiv": "2504.00927",
+  "group": "attention expressivity",
+  "priority": 2
+ },
+ {
+  "key": "memn2n",
+  "arxiv": "1503.08895",
+  "group": "classic multi-hop memory",
+  "priority": 2
+ },
+ {
+  "key": "kvmemnn",
+  "arxiv": "1606.03126",
+  "group": "classic multi-hop memory",
+  "priority": 3
+ },
+ {
+  "key": "reasonet",
+  "arxiv": "1609.05284",
+  "group": "classic multi-hop memory",
+  "priority": 3
+ },
+ {
+  "key": "hopfield",
+  "arxiv": "2008.02217",
+  "group": "iterative attention",
+  "priority": 3
+ },
+ {
+  "key": "diffuser",
+  "arxiv": "2210.11794",
+  "group": "attention diffusion on sparse",
+  "priority": 2
+ },
+ {
+  "key": "sanford_logdepth",
+  "arxiv": "2402.09268",
+  "group": "theory",
+  "priority": 2
+ },
+ {
+  "key": "onelayer_induction",
+  "arxiv": "2408.14332",
+  "group": "theory",
+  "priority": 3
+ },
+ {
+  "key": "ssmax",
+  "arxiv": "2501.19399",
+  "group": "attention dilution",
+  "priority": 3
+ },
+ {
+  "key": "diff_transformer",
+  "arxiv": "2410.05258",
+  "group": "attention dilution",
+  "priority": 3
+ },
+ {
+  "key": "mura",
+  "arxiv": "2610.25250",
+  "group": "multi-hop retrieval from shared KV (DIRECT COMPETITOR)",
+  "priority": 0
+ },
+ {
+  "key": "structsparse_entity",
+  "arxiv": "2605.22476",
+  "group": "single-layer multi-hop + sparse (ChaCAL follow-up)",
+  "priority": 1
+ },
+ {
+  "key": "zha_tree_indexer",
+  "arxiv": "2610.42112",
+  "group": "sparse attention indexer (hierarchical)",
+  "priority": 2
+ },
+ {
+  "key": "benice",
+  "arxiv": "2610.31633",
+  "group": "looped + kv sharing",
+  "priority": 2
+ },
+ {
+  "key": "hla_looped",
+  "arxiv": "2610.07940",
+  "group": "looped + latent attention",
+  "priority": 3
+ },
+ {
+  "key": "poly_attention",
+  "arxiv": "2602.02422",
+  "group": "higher-order attention theory",
+  "priority": 2
+ },
+ {
+  "key": "strassen_attention",
+  "arxiv": "2501.19215",
+  "group": "higher-order attention theory",
+  "priority": 3
+ },
+ {
+  "key": "msa_memory_sparse",
+  "arxiv": "2603.23516",
+  "group": "sparse attention memory",
+  "priority": 3
+ },
+ {
+  "key": "hysparse",
+  "arxiv": "2602.03560",
+  "group": "shared-KV top-k retrieval in hybrids (MuRA baseline)",
+  "priority": 1
+ },
+ {
+  "key": "hysparse2",
+  "arxiv": "2609.26368",
+  "group": "shared-KV top-k retrieval in hybrids",
+  "priority": 1
+ },
+ {
+  "key": "graph_machine",
+  "arxiv": "2609.02881",
+  "group": "multi-hop sparse retrieval with learned edges (MuRA: closely related)",
+  "priority": 1
+ },
+ {
+  "key": "ye_hybrid_hierarchy",
+  "arxiv": "2602.01763",
+  "group": "theory: hybrid linear-full attention hierarchy",
+  "priority": 2
+ },
+ {
+  "key": "peng_limitations",
+  "arxiv": "2402.08164",
+  "group": "theory: function composition limits",
+  "priority": 3
+ },
+ {
+  "key": "cla",
+  "arxiv": "2405.12981",
+  "group": "cross-layer KV sharing",
+  "priority": 3
+ },
+ {
+  "key": "wise_routing_stable",
+  "arxiv": "2609.27373",
+  "group": "looped: attention routing stabilizes early (counter-evidence)",
+  "priority": 1
+ },
+ {
+  "key": "key_handoff",
+  "arxiv": "2609.32942",
+  "group": "mechanistic: two-hop retrieval in hybrids",
+  "priority": 2
+ },
+ {
+  "key": "twohop_mech",
+  "arxiv": "2502.13913",
+  "group": "mechanistic: sequential query mechanism for two-hop",
+  "priority": 2
+ },
+ {
+  "key": "asymloop",
+  "arxiv": "2610.28489",
+  "group": "looped with fixed global KV",
+  "priority": 2
+ },
+ {
+  "key": "dreamer",
+  "arxiv": "2601.21582",
+  "group": "depth-recurrent attention mixtures",
+  "priority": 3
+ }
+]

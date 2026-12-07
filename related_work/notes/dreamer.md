@@ -1,0 +1,61 @@
+# Depth-Recurrent Attention Mixture (Dreamer): Giving Latent Reasoning the Attention it Deserves  (`dreamer`, arXiv 2601.21582)
+
+**Overlap:** low — Overlap is low. Both Dreamer and Read-then-Route perform multi-step iterative attention where step t+1's queries depend on step t's attended outputs, and both frame routing/retrieval as low-rank/dot-product attention with position/step encodings. However, Dreamer operates at the whole-layer depth-recurrence level (looping DA+SA+EA across D=8..32 depths with shared weights to boost latent reasoning), whereas Read-then-Route operates inside a single sparse sequence-attention layer over a frozen KV cache to enable value-conditioned multi-hop token retrieval under a fixed KV read budget. Dreamer's Sequence Attention is entirely dense and recomputes K/V at every depth; its sparsity is exclusively in Expert Attention (over MLP weights) and linear-MoE QKV/O projections, not in sequence KV selection.
+
+## summary
+Dreamer (Depth-Recurrent Attention Mixture) is a single-layer depth-recurrent architecture designed for latent reasoning that unifies sequence attention (SA), depth attention (DA), and sparse expert attention (EA) into one recurring block looped for D = 8 to 32 iterations. EA decouples parameter capacity from per-step FLOPs via low-rank dot-product routing over hundreds of small MLP experts (using half-reversed depth-RoPE and median-based bias load balancing), while DA mitigates the hidden-size bottleneck by attending vertically over previous depths' hidden states of the same token (evicting its KV cache after each token). To enable parameter sharing across depths without degrading attention, Dreamer normalizes the residual stream between iterations and replaces SA/DA QKV and output projections with top-1 linear MoEs anchored by a foldable shared expert. Under tight joint FLOP-, parameter-, and memory-matching up to ~1.82B parameters trained on ~100B tokens, Dreamer averages 3.3x better training-token efficiency and +10.1 percentage points higher zero-shot math/reasoning accuracy than modern MoE Transformer baselines, matching or exceeding 2x deeper Transformers at ~13% inference slowdown.
+
+## mechanism
+Dreamer is a single shared layer applied recurrently for depth l = 1..D, combining three attention mechanisms sequentially (Eq. 5): y_{DA,l} = x_l + DA(x_{:l}), y_{SA,l} = y_{DA,l} + SA(y_{DA,l}), y_l = y_{SA,l} + EA(y_{SA,l}), with normalized residual stream x_{l+1} = Norm(y_l) (RMSNorm). DA attends vertically over prior depths <= l of the same token using depth-RoPE. SA is standard dense causal GQA with sequence RoPE. Both DA and SA replace fused QKV and output projections with top-1 linear MoEs (E = depth experts plus a shared anchor expert, Eq. 6): y_moe = sigma V + sg(max sigma) x W_shared, where sigma = TopK(sigmoid(score), b, k=1) without normalization (and W_shared folds into W_{argmax sigma} at inference). EA computes sparse top-k (k=8) attention over m MLP experts (Eqs. 2-3): EA(x) = Attn(Q_EA, K_EA, V_EA) with low-rank dot-product scoring (d_k = 128 << h = 1024), depth-RoPE with half-reversed depth indices on Q_EA, learnable keys K_EA, V_{EA,e} = MLP_e(x), activation sigma(x) = norm(TopK(sigmoid(x), b, k)), and median-centered bias load balancing b <- b + lambda sign(median(N) - N) (Eq. 4).
+
+## kv_handling
+Two separate KV caches exist per Dreamer layer iteration: (1) Sequence Attention (SA) computes Q, K, V from normalized y_{DA,l} via depth-dependent top-1 linear-MoE projections and maintains a per-depth KV cache across tokens <= t (memory O(L) wrt sequence length L, not frozen across depths). (2) Depth Attention (DA) caches K, V across depths <= l for the current token and overwrites/evicts this per-token KV cache after each token during inference (memory O(1) wrt L, 18 MB at depth 16). Expert Attention (EA) uses static learnable keys K_EA and computes values V_{EA,e} = MLP_e(y_{SA,l}) on the fly for selected experts.
+
+## sparse_or_dense
+Sequence Attention (SA) is dense causal attention over tokens <= t. Depth Attention (DA) is dense causal attention over depths <= l. Expert Attention (EA) is top-k sparse attention over MLP experts (k=8 of 266-1097 experts). Attention QKV and output projections inside SA and DA use top-1 sparse linear MoEs (E = depth experts + 1 always-active shared expert).
+
+## value_conditioned_routing
+Partly (for experts and queries across depth iterations, No for sequence tokens). Within Sequence Attention (SA), there is NO sparse token routing—SA is dense over all causal tokens <= t and recomputes a new per-depth KV cache at every depth l. Across depth iterations, however, the hidden state x_{l+1} incorporates values read by DA, SA, and EA at depths <= l, so the next depth's DA/SA queries, top-1 linear-MoE QKV/output projection routing, and top-k EA MLP-expert routing all depend on previously read values.
+
+## within_layer_iterations
+No within-layer multi-round KV-read iterations. Dreamer loops the entire layer (DA -> SA -> EA) across D = 8..32 depth iterations; within a single iteration l, SA executes once (dense) and stores/reads a per-depth KV cache rather than keeping a single frozen KV cache across rounds.
+
+## experiments
+Models/Scales: Matched Transformer, Dreamer -DA, and Dreamer at depths 8, 16, 24, 32 (~0.454B, 0.908B, 1.363B, 1.816B non-vocab params; h=1024; SA has 16 Q heads, 8 KV heads, head_dim=128, context=4096; EA has k=8 active of 266-1097 experts vs 32 for Transformer). Pre-trained from scratch on ~100B reasoning/math tokens (Table 6) and separately on ~100B Nemotron-CC-v2 tokens (Table 8). Reasoning benchmarks (0-shot MathQA, GSM8K, MATH, MMLU-math, Maths-College, Table 2): AVG accuracy / PPL for Transformer vs Dreamer -DA vs Dreamer: depth 8 (26.8/7.47 vs 34.6/7.32 vs 35.6/7.36), depth 16 (32.3/6.74 vs 45.7/6.64 vs 43.4/6.41), depth 24 (39.9/6.71 vs 46.7/6.55 vs 47.3/6.21), depth 32 (39.5/6.31 vs 47.6/6.12 vs 51.4/5.90). Overall: avg 3.3x data efficiency (token saving factor) and +10.1 ppt accuracy over matched Transformers, outperforming 2x deeper Transformers (~2x fewer params, FLOPs, memory) with ~13% inference slowdown from unoptimized DA. Broad LM (depth 32, HellaSwag/MMLU/PIQA/TriviaQA, Table 4): AVG 34.5 (Transformer) vs 36.2 (Dreamer -DA) vs 37.4 (Dreamer). Ablations (depth 16, Table 3): removing EA drops 45.7 -> 33.2, removing DPE -> 33.5, removing linear AMoE -> 34.1, removing revDPE -> 42.9. Context lengths: trained at 4096; inference FLOPs/memory profiled analytically up to 1,048,576 tokens (Tables 10-11, no long-context accuracy tests).
+
+## theory
+none (no formal theorems; Section 3.7 only states asymptotic per-sequence complexity: O(L) compute and O(1) memory for DA and EA, vs. O(L^2) compute and O(L) memory for SA).
+
+## claims_already_covered
+None of claims (1)-(6) are covered by Dreamer: (1) Not covered — Dreamer's Sequence Attention (SA) is dense causal attention; there is no per-query remote KV read budget splitting or multi-round sequence token selection. (2) Not covered — Dreamer does not test sparse vs. dense SA or long-context accuracy (only analytical FLOP/memory scaling up to 1M tokens in Sec. 3.7 / App. A.3, where SA is always dense). (3) Not covered — Dreamer uses low-rank (d_k << h) dot-product scoring for Expert Attention (EA) over MLP experts (and notes hierarchical/sliding-window expert subset selection on p. 8 as future/observation), not candidate-pool re-ranking or block summaries for sequence KV routing. (4) Not covered — no theoretical results or pointer-chasing / adaptive-access-rounds complexity bounds. (5) Not covered — Dreamer loops an entire layer across depth (which propagates token-to-token representations across depth iterations like standard multi-layer / looped Transformers), rather than initiating multiple backward hops from the current position over a single layer's frozen KV cache. (6) Not covered — Dreamer is pre-trained from scratch (100B tokens) as a single-layer depth-recurrent model with GQA SA + DA + EA + linear MoE, not a plug-in for DSA/NSA/MoBA/QSA or GQA head-chaining in pretrained models like Qwen3.5.
+
+## differentiators
+(1) Granularity & objective: Dreamer loops an entire Transformer+MoE block across depth (8-32 depths) with shared parameters to enable depth-recurrent latent reasoning, whereas Read-then-Route performs T adaptive sparse KV-read rounds inside a single attention layer without requiring layer weight sharing. (2) Sparsity dimension: Dreamer's Sequence Attention (SA) is completely dense O(L^2); only Expert Attention (EA, over MLP experts) and the attention linear-MoE projections are sparse. Read-then-Route makes sequence KV access sparse and value-conditioned. (3) KV cache handling: Dreamer computes and stores a separate SA KV cache at every depth iteration l, whereas Read-then-Route computes the layer KV cache once and keeps it frozen across rounds t = 1..T. (4) Depth Attention & linear MoEs: Dreamer introduces vertical Depth Attention over prior depth hidden states and top-1 linear MoEs for QKV/output projections to break depth-wise bottlenecks; Read-then-Route updates the query via q_{t+1} = q + W_t o_t inside one attention layer.
+
+## useful_for_us
+(1) Design tricks: residual-stream RMSNorm between iterative updates (x_{l+1} = Norm(y_l)), depth/step RoPE (and half-reversed remaining-step RoPE) to let a shared module know which round t and how many rounds T-t remain, and small depth-scaled output-projection initialization (~ N(0, sqrt(1/(2.5 * h * depth * attn_dims)))). (2) Experimental methodology: bivariate coordinate descent to tightly match FLOPs, parameters, and memory across architectures, plus the explicit breakdown in Tables 10-11 showing SA dominates compute/memory at 1M context (69.3B of 70.0B FLOPs/token and 77.5 of 79.7 GB at depth 16), which directly motivates making SA sparse rather than dense. (3) Related-work map: Section 2 cleanly separates depth-recurrent latent reasoning papers (Saunshi et al. 2025, Geiping et al. 2025, Wu et al. 2025, Zhu et al. 2025, McLeish et al. 2025, Hao et al. 2024) from our sparse sequence-attention setting.
+
+## papers_to_follow_up
+- Reasoning with Latent Thoughts: On the Power of Looped Transformers (Saunshi et al., ICLR 2025)
+- Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach (arXiv: 2502.05171)
+- Parallel Loop Transformer for Efficient Test-Time Computation Scaling (arXiv: 2510.24824)
+- Scaling Latent Reasoning via Looped Language Models (arXiv: 2510.25741)
+- Teaching Pretrained Language Models to Think Deeper with Retrofitted Recurrence (McLeish et al., NeurIPS 2025 Workshop)
+- Reasoning by Superposition: A Theoretical Perspective on Chain of Continuous Thought (arXiv: 2505.12514)
+- MUDDFormer: Breaking Residual Bottlenecks in Transformers via Multiway Dynamic Dense Connections (Xiao et al., ICML 2025)
+- Cross-Layer Retrospective Retrieving via Layer Attention (Fang et al., ICLR 2023)
+- Deepseek-v3 Technical Report (arXiv: 2412.19437)
+- TokenFormer: Rethinking Transformer Scaling with Tokenized Model Parameters (Wang et al., ICLR 2025)
+
+## quotes
+> p. 3: "In our case, (only) the expert attention is sparse. The layer is applied repeatedly, for latent recurrent computation, knowledge sharing across depths, and thus compositional generalization."
+
+> p. 4: "Analogously to SA, depth attention (DA) applies a separate instance of attention over the previous depths of the same token (Attn’s m ≡ depth). This can be seen as a transposed/vertical Transformer."
+
+> p. 4: "But contrary to SA, we can drop/overwrite the cache for DA after each token during inference, since DA operates on a per-token cache across depths while SA operates on a per-depth cache across tokens."
+
+> p. 5: "yDA,l = xl + DA(x:l), ySA,l = yDA,l + SA(yDA,l), yl = ySA,l + EA(ySA,l)"
+
+> p. 5: "To mitigate this, while maintaining a fully depth-recurrent architecture, we replace the fused QKV input projection and the multi-head output aggregation with novel linear MoEs, each with E separate experts, W1, . . . , WE."
+
+> p. 6: "In terms of complexity, for context length L, DA and EA require a total compute of O(L) and total memory of O(1) while SA requires a total compute of O(L2) and total memory of O(L)."

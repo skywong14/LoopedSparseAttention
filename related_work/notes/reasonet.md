@@ -1,0 +1,57 @@
+# ReasoNet: Learning to Stop Reading in Machine Comprehension  (`reasonet`, arXiv 1609.05284)
+
+**Overlap:** low — ReasoNet is an early (2016/2017) conceptual precursor to value-conditioned iterative attention: it freezes an encoded memory M, reads an attended representation x_t using the current controller state s_t, feeds x_t back to update s_{t+1} = RNN(s_t, x_t), and re-attends in the next turn so that later attention distributions depend on earlier retrieved content (explicitly tracing multi-hop graph paths step-by-step). However, overlap with Read-then-Route is low because ReasoNet is a pre-Transformer Bi-RNN QA architecture with dense softmax attention over the entire memory at every step, no sparse top-k KV budget splitting, no causal per-token self-attention or GQA head chaining, no softmax-dilution / long-context sparse-vs-dense mechanism, and relies on RL (REINFORCE) for a learned stopping gate rather than a zero-initialized differentiable residual query update inside a Transformer layer.
+
+## summary
+ReasoNet (Shen et al., 2017) is a recurrent neural network architecture for machine reading comprehension that performs multiple turns of dense attention over a pre-encoded external memory and uses reinforcement learning (REINFORCE with an instance-dependent baseline) to learn a stochastic termination gate that dynamically decides when to stop reading. In each turn, a GRU state controller updates its internal query state using the previous turn's attended memory readout and either stops to predict the answer or computes a new attention pass over the frozen Bi-RNN memory. Evaluated on CNN/Daily Mail cloze QA, SQuAD, and a synthetic Graph Reachability task, ReasoNet outperforms single-turn and fixed-turn baselines and demonstrates multi-hop traversal whose number of turns correlates with graph BFS path length.
+
+## mechanism
+ReasoNet is a recurrent multi-turn reading comprehension architecture over a frozen external memory M = {m_i}_{i=1..D}. Initial internal state s_1 is the concatenated final states of a Bi-RNN over the query: s_1 = [->q_{|q|}, <-q_1]. At each step t = 1..T_max: (1) A logistic-regression termination gate samples a binary stop variable t_t ~ p(. | f_tg(s_t; theta_tg)) with f_tg(s_t; theta_tg) = sigmoid(W_tg s_t + b_tg). If t_t = 1 (or t = T_max), inference stops and emits answer a_t ~ p(. | f_a(s_t; theta_a)). (2) Otherwise, attention reads from M conditioned on s_t: x_t = f_att(s_t, M; theta_x). Explicitly on CNN/Daily Mail (Sec. 4.1), a^{doc}_{t,i} = softmax_{i=1..|M_doc|}(gamma * cos(W^{doc}_1 m^{doc}_i, W^{doc}_2 s_t)) with gamma = 10, x^{doc}_t = sum_i a^{doc}_{t,i} m^{doc}_i, and analogously x^{query}_t, concatenated as x_t = (x^{query}_t, x^{doc}_t). (The exact f_att formula for SQuAD and Graph Reachability is not explicitly restated in Sec. 4.2-4.3 beyond referencing Sec. 3.) (3) A GRU controller updates the internal state using the attended readout: s_{t+1} = RNN(s_t, x_t; theta_s). Answer heads are task-specific (entity attention-sum inner product on CNN/DM; span start/end softmax(w_p^T [M; M * S_t]) on SQuAD; logistic regression sigma(W_a s_t + b_a) on Graph Reachability). Because t_t is discrete, parameters are trained via REINFORCE over all enumerated episodes A^dagger up to T_max, maximizing J(theta) = E[r_T] (r_T = 1 if t_T=1 and answer correct else 0) using an instance-dependent reward baseline b = sum_{(t_{1:T}, a_T) in A^dagger} pi(t_{1:T}, a_T; theta) r_T and normalized advantage (r_T / b - 1).
+
+## kv_handling
+Not a Transformer KV cache. External memory M = {m_i}_{i=1..D} is encoded once up front by a bidirectional RNN (Bi-GRU on CNN/Daily Mail and SQuAD; Bi-LSTM on Graph Reachability) from the input passage/graph (and query on CNN/Daily Mail) and kept frozen across all reasoning turns. There are no separate K and V projections or causal masks: each vector m_i serves both for attention scoring (via projection W_1 m_i on CNN/DM) and as the summed value vector in x_t = sum_i a_{t,i} m_i.
+
+## sparse_or_dense
+Dense. Every reasoning turn computes full softmax attention weights over all items in the external memory M and takes a dense weighted sum; there is no sparse top-k selection or KV budget pruning.
+
+## value_conditioned_routing
+Partly (yes for dense attention shifting; no for sparse token routing). In ReasoNet, the attended memory readout x_t = sum_i a_{t,i} m_i (the retrieved values) is fed into the controller s_{t+1} = RNN(s_t, x_t; theta_s), and s_{t+1} directly drives the next turn's attention scores over M (e.g., Figure 4 shows attention stepping edge-by-edge backward along a graph path across turns 1-9). However, because attention is dense softmax over all |M| tokens every turn rather than sparse top-k selection, it does not route a sparse read budget to avoid reading non-selected tokens.
+
+## within_layer_iterations
+Not a layered Transformer; instead, a single recurrent controller executes a variable number of iterative memory-reading turns t = 1..T (capped at T_max = 5, 10, 15, or 25 depending on the task) over a fixed pre-encoded memory M, using a learned binary termination gate to decide whether to continue or emit the answer.
+
+## experiments
+Models/scales: Bi-GRU/Bi-LSTM encoders + GRU state controller (256 hidden units for CNN, 384 for Daily Mail, 128/256 for SQuAD, 128/256 for Graph Reachability; 300d/100d GloVe embeddings). Context lengths: not stated explicitly (CNN/Daily Mail articles, SQuAD Wikipedia paragraphs, synthetic graphs with 9 nodes/16 edges or 18 nodes/32 edges). Tasks, baselines & key numbers: (1) CNN & Daily Mail cloze QA (T_max = 5; Table 1, p. 4): ReasoNet gets 72.9/74.7 valid/test on CNN and 77.6/76.6 on Daily Mail, outperforming single-turn AS Reader (68.6/69.5; 75.0/73.9) and fixed-turn GA Reader (73.0/73.8; 76.7/75.7) and Iterative Attention Reader (72.6/73.3 on CNN), and matching/beating AoA Reader (73.1/74.4 on CNN). (2) SQuAD span extraction (T_max = 10; Table 2, p. 5): ReasoNet achieves 69.1 EM / 78.9 F1 single (73.4 EM / 81.8 F1 ensemble), outperforming BiDAF (68.0/77.3 single; 73.3/81.1 ensemble), though trailing unpublished R-Net (71.3/79.7 single). (3) Synthetic Graph Reachability (500K small graphs: 9 nodes, 16 directed edges, T_max=15; 500K large graphs: 18 nodes, 32 directed edges, T_max=25; Table 5, p. 7): On Small Graph accuracy: Deep LSTM Reader 0.9092, ReasoNet-Tmax=2 (single-turn) 0.8961, ReasoNet-Last (fixed T_max) 1.0, ReasoNet 1.0. On Large Graph (ROC-AUC / PR-AUC / Accuracy): Deep LSTM 0.7988 / 0.7887 / 0.7155; ReasoNet-Tmax=2 0.8477 / 0.8388 / 0.7607; ReasoNet-Last 0.8836 / 0.8742 / 0.7895; ReasoNet 0.9988 / 0.9989 / 0.9821. Also shows faster convergence than ReasoNet-Last and positive correlation between BFS shortest-path steps and termination step (Figure 7, p. 9).
+
+## theory
+none (only the REINFORCE policy-gradient formulation with an instance-dependent baseline b is derived in Section 3 and 3.1; no formal theorems).
+
+## claims_already_covered
+(1) Not covered: ReasoNet uses dense soft attention over the entire memory at every step rather than a fixed sparse KV read budget B split across rounds; it only shows multi-turn dense reading beats single-turn dense reading (AS Reader / BiDAF / ReasoNet-Tmax=2). (2) Not covered: no sparse attention, no long-context softmax-dilution analysis, and no 2x2 {dense, sparse} x {1, 2 rounds} comparison. (3) Not covered: every turn scans all memory vectors M with cosine/dot similarity rather than re-ranking a candidate pool or block summaries. (4) Theory not covered (none); empirically Section 4.3 introduces a Graph Reachability task analogous to k-hop pointer chasing and shows harder instances (larger BFS path length) correlate with more adaptive turns. (5) Partly related in spirit: in Graph Reachability, ReasoNet attends from a central controller state over a flat list of edge symbols and traverses hops backward from the target node to the source node (Figure 4, p. 8) rather than A^k adjacency propagation, though this is over a single QA memory rather than per-token causal self-attention in an LM. (6) Not covered: pre-Transformer Bi-RNN architecture; no DSA/NSA/MoBA/QSA plug-in or GQA head chaining.
+
+## differentiators
+(1) Setting & architecture: ReasoNet is a 2016/2017 Bi-RNN + external memory QA model (not a Transformer or causal LM); (2) Dense vs. sparse: ReasoNet performs full dense softmax over all |M| items in every turn (multiplying memory reads by T), rather than splitting a sparse top-(B/T) KV budget across rounds to reduce reads or denoise softmax; (3) State update & training: ReasoNet updates a GRU hidden state s_{t+1} = RNN(s_t, x_t) and trains a discrete stochastic termination gate via REINFORCE with enumerated episodes, whereas Read-then-Route uses a simple zero-initialized residual query update q_{t+1} = q + W_t o_t inside an existing sparse-attention layer, trained end-to-end with standard backprop (and convertible from pretrained GQA heads); (4) Cheap routing: Read-then-Route aims to avoid multiplying indexer scan cost by T via candidate-pool re-ranking or block summaries, whereas ReasoNet re-scans the entire memory each step.
+
+## useful_for_us
+The synthetic Graph Reachability benchmark (Section 4.3, Tables 3-5, Figures 4 & 7) is directly useful as an inspiration/template for a k-hop pointer-chasing / reachability diagnostic task: graphs are serialized as delimited directed edges ("A -> B # ..."), query is "u -> v", difficulty is parameterized by shortest-path BFS steps (1-13), and single-turn models fail (76.07% on large graphs) while multi-turn value-conditioned attention solves it (98.21%) by chasing edges hop-by-hop. Also useful as a clean historical citation when contrasting dense RNN-controller multi-turn reading (requiring RL for adaptive depth and scanning all memory every step) against fixed-budget sparse Read-then-Route inside Transformer layers.
+
+## papers_to_follow_up
+- Gated-Attention Readers for Text Comprehension (Dhingra et al., 2016, arXiv:1606.01549)
+- Iterative Alternating Neural Attention for Machine Reading (Sordoni et al., 2016, arXiv:1606.02245)
+- Attention-over-Attention Neural Networks for Reading Comprehension (Cui et al., 2016, arXiv:1607.04423)
+- End-to-end memory networks (Sukhbaatar et al., 2015)
+- Ask Me Anything: Dynamic Memory Networks for Natural Language Processing (Kumar et al., 2016)
+- The Goldilocks Principle: Reading Children's Books With Explicit Memory Representations (Hill et al., 2016)
+
+## quotes
+> "The attention vector xt is generated based on the current internal state st and the external memory M: xt = fatt (st, M; θx)." (page 2)
+
+> "The sequence of internal states are modeled by an RNN: st+1 = RNN(st, xt ; θs), where xt is the attention vector mentioned above." (page 2)
+
+> "The number of turns in the inference is dynamically modeled by both a document and a query, and is generally related to the complexity of the document and the query." (page 2)
+
+> "adoc t,i = softmax i=1,...,|Mdoc| γ cos(W doc 1 mdoc i , W doc 2 st ), ... Thus, the attention vector on passage is given by xdoc t = sum |Mdoc| i adoc t,i mdoc i." (page 4)
+
+> "Interestingly, the model starts from the end node (17), traverses backward till finding the starting node (10) in step 9, and makes a firm termination prediction." (page 8)
+
+> "Figure 7 shows that test instances with larger BFS-Steps require more reasoning steps." (page 8)

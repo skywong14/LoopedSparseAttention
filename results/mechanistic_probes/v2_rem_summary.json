@@ -1,0 +1,4296 @@
+{
+  "command": "scripts/probe_loop_query_mechanics.py --data_path data/m2_natural_16k_v2/eval/musique_16k_800.jsonl --m2d_eval_dir runs/m2_natural_suite/M2-d_B64_seed42/eval_step_240 --models M2-d_rem_v2=runs/m2_natural_v2_suite/M2-d_rem_B64_seed42/ckpt_step_180 --out_path runs/m2_natural_v2_suite/mechanistic_probe/rem_summary.json --per_hop 24 --prefix_batch_size 8 --seed 42",
+  "cwd": "<REPO_ROOT>",
+  "git_commit": "unknown",
+  "code_sha256": "44a3ab35066054096da7f14213cf9fc1f96b0f860df5d917bbc7884faeb448e1",
+  "conda_env": "loopattn",
+  "python_executable": "<CONDA_ENV>/bin/python",
+  "package_versions": {
+    "torch": "2.7.1+cu128",
+    "transformers": "5.9.0",
+    "triton": "3.3.1",
+    "fla": "0.5.0",
+    "flash_attn": "2.8.3",
+    "lm_eval": "0.4.13",
+    "scipy": "1.17.1",
+    "numpy": "2.4.4"
+  },
+  "hostname": "<GPU_NODE>",
+  "slurm_job_id": "<SLURM_JOB_ID>",
+  "cuda_visible_devices": "4",
+  "gpu_info": [
+    {
+      "index": 0,
+      "name": "NVIDIA H200",
+      "total_memory_gib": 139.8
+    }
+  ],
+  "base_model_sha": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "seed": 42,
+  "wall_time_sec": 553.93,
+  "metrics": {
+    "slice": {
+      "n_items": 72,
+      "per_hop": 24,
+      "row_ids": [
+        "EVAL_MUS_0001",
+        "EVAL_MUS_0003",
+        "EVAL_MUS_0004",
+        "EVAL_MUS_0005",
+        "EVAL_MUS_0007",
+        "EVAL_MUS_0008",
+        "EVAL_MUS_0012",
+        "EVAL_MUS_0016",
+        "EVAL_MUS_0017",
+        "EVAL_MUS_0021",
+        "EVAL_MUS_0022",
+        "EVAL_MUS_0023",
+        "EVAL_MUS_0026",
+        "EVAL_MUS_0028",
+        "EVAL_MUS_0030",
+        "EVAL_MUS_0031",
+        "EVAL_MUS_0033",
+        "EVAL_MUS_0034",
+        "EVAL_MUS_0035",
+        "EVAL_MUS_0038",
+        "EVAL_MUS_0040",
+        "EVAL_MUS_0041",
+        "EVAL_MUS_0043",
+        "EVAL_MUS_0047",
+        "EVAL_MUS_0649",
+        "EVAL_MUS_0312",
+        "EVAL_MUS_0000",
+        "EVAL_MUS_0006",
+        "EVAL_MUS_0009",
+        "EVAL_MUS_0011",
+        "EVAL_MUS_0013",
+        "EVAL_MUS_0014",
+        "EVAL_MUS_0015",
+        "EVAL_MUS_0018",
+        "EVAL_MUS_0019",
+        "EVAL_MUS_0024",
+        "EVAL_MUS_0025",
+        "EVAL_MUS_0027",
+        "EVAL_MUS_0029",
+        "EVAL_MUS_0036",
+        "EVAL_MUS_0037",
+        "EVAL_MUS_0039",
+        "EVAL_MUS_0042",
+        "EVAL_MUS_0044",
+        "EVAL_MUS_0045",
+        "EVAL_MUS_0050",
+        "EVAL_MUS_0056",
+        "EVAL_MUS_0063",
+        "EVAL_MUS_0051",
+        "EVAL_MUS_0079",
+        "EVAL_MUS_0096",
+        "EVAL_MUS_0384",
+        "EVAL_MUS_0389",
+        "EVAL_MUS_0547",
+        "EVAL_MUS_0554",
+        "EVAL_MUS_0646",
+        "EVAL_MUS_0790",
+        "EVAL_MUS_0233",
+        "EVAL_MUS_0002",
+        "EVAL_MUS_0010",
+        "EVAL_MUS_0020",
+        "EVAL_MUS_0032",
+        "EVAL_MUS_0046",
+        "EVAL_MUS_0049",
+        "EVAL_MUS_0052",
+        "EVAL_MUS_0053",
+        "EVAL_MUS_0060",
+        "EVAL_MUS_0064",
+        "EVAL_MUS_0066",
+        "EVAL_MUS_0067",
+        "EVAL_MUS_0071",
+        "EVAL_MUS_0080"
+      ],
+      "k4_wins": [
+        "EVAL_MUS_0051",
+        "EVAL_MUS_0079",
+        "EVAL_MUS_0096",
+        "EVAL_MUS_0384",
+        "EVAL_MUS_0389",
+        "EVAL_MUS_0547",
+        "EVAL_MUS_0554",
+        "EVAL_MUS_0646",
+        "EVAL_MUS_0790"
+      ],
+      "k4_losses": [
+        "EVAL_MUS_0233"
+      ]
+    },
+    "models": {
+      "M2-d_rem_v2": {
+        "probe1_hop_progression": {
+          "per_layer": {
+            "3": {
+              "n": 72,
+              "micro": {
+                "s1_hit_h0": 0.0139,
+                "s2_hit_h0": 0.1944,
+                "s1_hit_interm": 0.0104,
+                "s2_hit_interm": 0.1562,
+                "s1_hit_final": 0.0417,
+                "s2_hit_final": 0.0694,
+                "m1_h0": 1e-05,
+                "m2_h0": 0.009,
+                "m1_interm": 8e-05,
+                "m2_interm": 0.00674,
+                "m1_final": 0.00014,
+                "m2_final": 0.00287,
+                "E_h1_norm_mass": 0.6667,
+                "E_h2_norm_mass": 0.3578,
+                "delta_depth_norm_mass": -0.3089,
+                "E_h1_raw_mass": 1.4,
+                "E_h2_raw_mass": 0.8365,
+                "delta_depth_raw_mass": -0.5635,
+                "E_h1_norm_hit": 0.6667,
+                "E_h2_norm_hit": 0.3633,
+                "delta_depth_norm_hit": -0.3033,
+                "P_s2_deep_given_s1_h0_hit": 1.0,
+                "P_s2_deep_given_s1_h0_miss": 0.1972,
+                "n_s1_h0_hit": 1,
+                "n_s1_h0_miss": 71,
+                "P_s2_final_given_s1_h0_hit": 0.0,
+                "P_s2_final_given_s1_h0_miss": 0.0704
+              },
+              "para": {
+                "s1_hit_h0": 0.1111,
+                "s2_hit_h0": 0.25,
+                "s1_hit_interm": 0.1458,
+                "s2_hit_interm": 0.4271,
+                "s1_hit_final": 0.1389,
+                "s2_hit_final": 0.2083,
+                "m1_h0": 0.00297,
+                "m2_h0": 0.01125,
+                "m1_interm": 0.00064,
+                "m2_interm": 0.02739,
+                "m1_final": 0.00052,
+                "m2_final": 0.00801,
+                "E_h1_norm_mass": 0.4921,
+                "E_h2_norm_mass": 0.4637,
+                "delta_depth_norm_mass": -0.0283,
+                "E_h1_raw_mass": 1.1103,
+                "E_h2_raw_mass": 1.0803,
+                "delta_depth_raw_mass": -0.03,
+                "E_h1_norm_hit": 0.5128,
+                "E_h2_norm_hit": 0.4792,
+                "delta_depth_norm_hit": -0.0337,
+                "P_s2_deep_given_s1_h0_hit": 0.375,
+                "P_s2_deep_given_s1_h0_miss": 0.5,
+                "n_s1_h0_hit": 8,
+                "n_s1_h0_miss": 64,
+                "P_s2_final_given_s1_h0_hit": 0.125,
+                "P_s2_final_given_s1_h0_miss": 0.2188
+              }
+            },
+            "7": {
+              "n": 72,
+              "micro": {
+                "s1_hit_h0": 0.0417,
+                "s2_hit_h0": 0.2083,
+                "s1_hit_interm": 0.0208,
+                "s2_hit_interm": 0.2292,
+                "s1_hit_final": 0.0694,
+                "s2_hit_final": 0.2361,
+                "m1_h0": 0.00011,
+                "m2_h0": 0.0115,
+                "m1_interm": 5e-05,
+                "m2_interm": 0.02524,
+                "m1_final": 0.0006,
+                "m2_final": 0.018,
+                "E_h1_norm_mass": 0.6601,
+                "E_h2_norm_mass": 0.52,
+                "delta_depth_norm_mass": -0.1401,
+                "E_h1_raw_mass": 1.3894,
+                "E_h2_raw_mass": 1.1175,
+                "delta_depth_raw_mass": -0.2719,
+                "E_h1_norm_hit": 0.6042,
+                "E_h2_norm_hit": 0.5128,
+                "delta_depth_norm_hit": -0.0913,
+                "P_s2_deep_given_s1_h0_hit": 0.6667,
+                "P_s2_deep_given_s1_h0_miss": 0.3913,
+                "n_s1_h0_hit": 3,
+                "n_s1_h0_miss": 69,
+                "P_s2_final_given_s1_h0_hit": 0.6667,
+                "P_s2_final_given_s1_h0_miss": 0.2174
+              },
+              "para": {
+                "s1_hit_h0": 0.1806,
+                "s2_hit_h0": 0.3194,
+                "s1_hit_interm": 0.2083,
+                "s2_hit_interm": 0.4688,
+                "s1_hit_final": 0.1944,
+                "s2_hit_final": 0.4306,
+                "m1_h0": 0.00178,
+                "m2_h0": 0.0266,
+                "m1_interm": 0.00076,
+                "m2_interm": 0.04841,
+                "m1_final": 0.00161,
+                "m2_final": 0.05712,
+                "E_h1_norm_mass": 0.4766,
+                "E_h2_norm_mass": 0.5278,
+                "delta_depth_norm_mass": 0.0512,
+                "E_h1_raw_mass": 1.1349,
+                "E_h2_raw_mass": 1.153,
+                "delta_depth_raw_mass": 0.0181,
+                "E_h1_norm_hit": 0.4848,
+                "E_h2_norm_hit": 0.5249,
+                "delta_depth_norm_hit": 0.0401,
+                "P_s2_deep_given_s1_h0_hit": 0.5385,
+                "P_s2_deep_given_s1_h0_miss": 0.661,
+                "n_s1_h0_hit": 13,
+                "n_s1_h0_miss": 59,
+                "P_s2_final_given_s1_h0_hit": 0.5385,
+                "P_s2_final_given_s1_h0_miss": 0.4068
+              }
+            },
+            "11": {
+              "n": 72,
+              "micro": {
+                "s1_hit_h0": 0.0972,
+                "s2_hit_h0": 0.0972,
+                "s1_hit_interm": 0.0938,
+                "s2_hit_interm": 0.1458,
+                "s1_hit_final": 0.625,
+                "s2_hit_final": 0.5694,
+                "m1_h0": 0.00174,
+                "m2_h0": 0.01302,
+                "m1_interm": 0.00215,
+                "m2_interm": 0.01286,
+                "m1_final": 0.02256,
+                "m2_final": 0.07013,
+                "E_h1_norm_mass": 0.8779,
+                "E_h2_norm_mass": 0.84,
+                "delta_depth_norm_mass": -0.0379,
+                "E_h1_raw_mass": 1.8235,
+                "E_h2_raw_mass": 1.6425,
+                "delta_depth_raw_mass": -0.181,
+                "E_h1_norm_hit": 0.8724,
+                "E_h2_norm_hit": 0.8282,
+                "delta_depth_norm_hit": -0.0442,
+                "P_s2_deep_given_s1_h0_hit": 1.0,
+                "P_s2_deep_given_s1_h0_miss": 0.6154,
+                "n_s1_h0_hit": 7,
+                "n_s1_h0_miss": 65,
+                "P_s2_final_given_s1_h0_hit": 0.8571,
+                "P_s2_final_given_s1_h0_miss": 0.5385
+              },
+              "para": {
+                "s1_hit_h0": 0.2083,
+                "s2_hit_h0": 0.1944,
+                "s1_hit_interm": 0.2083,
+                "s2_hit_interm": 0.3021,
+                "s1_hit_final": 0.8333,
+                "s2_hit_final": 0.7778,
+                "m1_h0": 0.00576,
+                "m2_h0": 0.03496,
+                "m1_interm": 0.00575,
+                "m2_interm": 0.03608,
+                "m1_final": 0.0625,
+                "m2_final": 0.22964,
+                "E_h1_norm_mass": 0.8486,
+                "E_h2_norm_mass": 0.8109,
+                "delta_depth_norm_mass": -0.0377,
+                "E_h1_raw_mass": 1.7363,
+                "E_h2_raw_mass": 1.6165,
+                "delta_depth_raw_mass": -0.1198,
+                "E_h1_norm_hit": 0.8175,
+                "E_h2_norm_hit": 0.7803,
+                "delta_depth_norm_hit": -0.0372,
+                "P_s2_deep_given_s1_h0_hit": 0.8,
+                "P_s2_deep_given_s1_h0_miss": 0.8947,
+                "n_s1_h0_hit": 15,
+                "n_s1_h0_miss": 57,
+                "P_s2_final_given_s1_h0_hit": 0.7333,
+                "P_s2_final_given_s1_h0_miss": 0.7895
+              }
+            },
+            "15": {
+              "n": 72,
+              "micro": {
+                "s1_hit_h0": 0.0972,
+                "s2_hit_h0": 0.125,
+                "s1_hit_interm": 0.1042,
+                "s2_hit_interm": 0.2083,
+                "s1_hit_final": 0.8194,
+                "s2_hit_final": 0.7639,
+                "m1_h0": 0.00689,
+                "m2_h0": 0.01107,
+                "m1_interm": 0.00381,
+                "m2_interm": 0.01726,
+                "m1_final": 0.07416,
+                "m2_final": 0.10855,
+                "E_h1_norm_mass": 0.9076,
+                "E_h2_norm_mass": 0.8858,
+                "delta_depth_norm_mass": -0.0218,
+                "E_h1_raw_mass": 1.8027,
+                "E_h2_raw_mass": 1.7879,
+                "delta_depth_raw_mass": -0.0148,
+                "E_h1_norm_hit": 0.9056,
+                "E_h2_norm_hit": 0.8579,
+                "delta_depth_norm_hit": -0.0476,
+                "P_s2_deep_given_s1_h0_hit": 1.0,
+                "P_s2_deep_given_s1_h0_miss": 0.8308,
+                "n_s1_h0_hit": 7,
+                "n_s1_h0_miss": 65,
+                "P_s2_final_given_s1_h0_hit": 1.0,
+                "P_s2_final_given_s1_h0_miss": 0.7385
+              },
+              "para": {
+                "s1_hit_h0": 0.1389,
+                "s2_hit_h0": 0.2083,
+                "s1_hit_interm": 0.1458,
+                "s2_hit_interm": 0.3229,
+                "s1_hit_final": 0.9444,
+                "s2_hit_final": 0.9028,
+                "m1_h0": 0.01633,
+                "m2_h0": 0.02094,
+                "m1_interm": 0.0106,
+                "m2_interm": 0.03553,
+                "m1_final": 0.1468,
+                "m2_final": 0.34721,
+                "E_h1_norm_mass": 0.9045,
+                "E_h2_norm_mass": 0.9024,
+                "delta_depth_norm_mass": -0.0021,
+                "E_h1_raw_mass": 1.8188,
+                "E_h2_raw_mass": 1.7966,
+                "delta_depth_raw_mass": -0.0222,
+                "E_h1_norm_hit": 0.8877,
+                "E_h2_norm_hit": 0.8125,
+                "delta_depth_norm_hit": -0.0752,
+                "P_s2_deep_given_s1_h0_hit": 1.0,
+                "P_s2_deep_given_s1_h0_miss": 0.9355,
+                "n_s1_h0_hit": 10,
+                "n_s1_h0_miss": 62,
+                "P_s2_final_given_s1_h0_hit": 1.0,
+                "P_s2_final_given_s1_h0_miss": 0.8871
+              }
+            },
+            "19": {
+              "n": 72,
+              "micro": {
+                "s1_hit_h0": 0.1389,
+                "s2_hit_h0": 0.1389,
+                "s1_hit_interm": 0.1562,
+                "s2_hit_interm": 0.1562,
+                "s1_hit_final": 0.8333,
+                "s2_hit_final": 0.7639,
+                "m1_h0": 0.0061,
+                "m2_h0": 0.01066,
+                "m1_interm": 0.01315,
+                "m2_interm": 0.00833,
+                "m1_final": 0.24579,
+                "m2_final": 0.08797,
+                "E_h1_norm_mass": 0.9378,
+                "E_h2_norm_mass": 0.8778,
+                "delta_depth_norm_mass": -0.0599,
+                "E_h1_raw_mass": 1.8576,
+                "E_h2_raw_mass": 1.7771,
+                "delta_depth_raw_mass": -0.0805,
+                "E_h1_norm_hit": 0.8757,
+                "E_h2_norm_hit": 0.8569,
+                "delta_depth_norm_hit": -0.0188,
+                "P_s2_deep_given_s1_h0_hit": 0.8,
+                "P_s2_deep_given_s1_h0_miss": 0.8065,
+                "n_s1_h0_hit": 10,
+                "n_s1_h0_miss": 62,
+                "P_s2_final_given_s1_h0_hit": 0.8,
+                "P_s2_final_given_s1_h0_miss": 0.7581
+              },
+              "para": {
+                "s1_hit_h0": 0.2083,
+                "s2_hit_h0": 0.2361,
+                "s1_hit_interm": 0.3021,
+                "s2_hit_interm": 0.3958,
+                "s1_hit_final": 0.9583,
+                "s2_hit_final": 0.9167,
+                "m1_h0": 0.016,
+                "m2_h0": 0.0403,
+                "m1_interm": 0.04739,
+                "m2_interm": 0.06365,
+                "m1_final": 0.39034,
+                "m2_final": 0.4718,
+                "E_h1_norm_mass": 0.9168,
+                "E_h2_norm_mass": 0.8795,
+                "delta_depth_norm_mass": -0.0373,
+                "E_h1_raw_mass": 1.8081,
+                "E_h2_raw_mass": 1.7987,
+                "delta_depth_raw_mass": -0.0094,
+                "E_h1_norm_hit": 0.8427,
+                "E_h2_norm_hit": 0.7893,
+                "delta_depth_norm_hit": -0.0534,
+                "P_s2_deep_given_s1_h0_hit": 0.9333,
+                "P_s2_deep_given_s1_h0_miss": 0.9649,
+                "n_s1_h0_hit": 15,
+                "n_s1_h0_miss": 57,
+                "P_s2_final_given_s1_h0_hit": 0.9333,
+                "P_s2_final_given_s1_h0_miss": 0.9123
+              }
+            },
+            "23": {
+              "n": 72,
+              "micro": {
+                "s1_hit_h0": 0.1389,
+                "s2_hit_h0": 0.1806,
+                "s1_hit_interm": 0.2188,
+                "s2_hit_interm": 0.3021,
+                "s1_hit_final": 0.875,
+                "s2_hit_final": 0.7083,
+                "m1_h0": 0.00336,
+                "m2_h0": 0.01281,
+                "m1_interm": 0.01418,
+                "m2_interm": 0.02376,
+                "m1_final": 0.33776,
+                "m2_final": 0.11024,
+                "E_h1_norm_mass": 0.9337,
+                "E_h2_norm_mass": 0.8326,
+                "delta_depth_norm_mass": -0.101,
+                "E_h1_raw_mass": 1.8393,
+                "E_h2_raw_mass": 1.6954,
+                "delta_depth_raw_mass": -0.1438,
+                "E_h1_norm_hit": 0.8752,
+                "E_h2_norm_hit": 0.7735,
+                "delta_depth_norm_hit": -0.1017,
+                "P_s2_deep_given_s1_h0_hit": 0.9,
+                "P_s2_deep_given_s1_h0_miss": 0.7581,
+                "n_s1_h0_hit": 10,
+                "n_s1_h0_miss": 62,
+                "P_s2_final_given_s1_h0_hit": 0.9,
+                "P_s2_final_given_s1_h0_miss": 0.6774
+              },
+              "para": {
+                "s1_hit_h0": 0.2222,
+                "s2_hit_h0": 0.3611,
+                "s1_hit_interm": 0.3229,
+                "s2_hit_interm": 0.4688,
+                "s1_hit_final": 0.9306,
+                "s2_hit_final": 0.8889,
+                "m1_h0": 0.01068,
+                "m2_h0": 0.02923,
+                "m1_interm": 0.05745,
+                "m2_interm": 0.09169,
+                "m1_final": 0.50715,
+                "m2_final": 0.48826,
+                "E_h1_norm_mass": 0.9172,
+                "E_h2_norm_mass": 0.8596,
+                "delta_depth_norm_mass": -0.0575,
+                "E_h1_raw_mass": 1.8226,
+                "E_h2_raw_mass": 1.7643,
+                "delta_depth_raw_mass": -0.0582,
+                "E_h1_norm_hit": 0.8248,
+                "E_h2_norm_hit": 0.7218,
+                "delta_depth_norm_hit": -0.1029,
+                "P_s2_deep_given_s1_h0_hit": 1.0,
+                "P_s2_deep_given_s1_h0_miss": 0.9107,
+                "n_s1_h0_hit": 16,
+                "n_s1_h0_miss": 56,
+                "P_s2_final_given_s1_h0_hit": 1.0,
+                "P_s2_final_given_s1_h0_miss": 0.8571
+              }
+            },
+            "27": {
+              "n": 72,
+              "micro": {
+                "s1_hit_h0": 0.125,
+                "s2_hit_h0": 0.1389,
+                "s1_hit_interm": 0.1042,
+                "s2_hit_interm": 0.1146,
+                "s1_hit_final": 0.875,
+                "s2_hit_final": 0.75,
+                "m1_h0": 0.00242,
+                "m2_h0": 0.00625,
+                "m1_interm": 0.00428,
+                "m2_interm": 0.00897,
+                "m1_final": 0.24089,
+                "m2_final": 0.1159,
+                "E_h1_norm_mass": 0.952,
+                "E_h2_norm_mass": 0.9019,
+                "delta_depth_norm_mass": -0.0501,
+                "E_h1_raw_mass": 1.8691,
+                "E_h2_raw_mass": 1.8527,
+                "delta_depth_raw_mass": -0.0164,
+                "E_h1_norm_hit": 0.898,
+                "E_h2_norm_hit": 0.865,
+                "delta_depth_norm_hit": -0.033,
+                "P_s2_deep_given_s1_h0_hit": 1.0,
+                "P_s2_deep_given_s1_h0_miss": 0.746,
+                "n_s1_h0_hit": 9,
+                "n_s1_h0_miss": 63,
+                "P_s2_final_given_s1_h0_hit": 1.0,
+                "P_s2_final_given_s1_h0_miss": 0.7143
+              },
+              "para": {
+                "s1_hit_h0": 0.2639,
+                "s2_hit_h0": 0.2639,
+                "s1_hit_interm": 0.3646,
+                "s2_hit_interm": 0.3646,
+                "s1_hit_final": 0.9444,
+                "s2_hit_final": 0.9444,
+                "m1_h0": 0.01132,
+                "m2_h0": 0.02664,
+                "m1_interm": 0.04005,
+                "m2_interm": 0.05688,
+                "m1_final": 0.36927,
+                "m2_final": 0.37529,
+                "E_h1_norm_mass": 0.9248,
+                "E_h2_norm_mass": 0.8803,
+                "delta_depth_norm_mass": -0.0445,
+                "E_h1_raw_mass": 1.8524,
+                "E_h2_raw_mass": 1.778,
+                "delta_depth_raw_mass": -0.0744,
+                "E_h1_norm_hit": 0.8052,
+                "E_h2_norm_hit": 0.7989,
+                "delta_depth_norm_hit": -0.0062,
+                "P_s2_deep_given_s1_h0_hit": 1.0,
+                "P_s2_deep_given_s1_h0_miss": 0.9811,
+                "n_s1_h0_hit": 19,
+                "n_s1_h0_miss": 53,
+                "P_s2_final_given_s1_h0_hit": 1.0,
+                "P_s2_final_given_s1_h0_miss": 0.9245
+              }
+            },
+            "31": {
+              "n": 72,
+              "micro": {
+                "s1_hit_h0": 0.1389,
+                "s2_hit_h0": 0.1944,
+                "s1_hit_interm": 0.1562,
+                "s2_hit_interm": 0.3125,
+                "s1_hit_final": 0.8194,
+                "s2_hit_final": 0.8611,
+                "m1_h0": 0.00242,
+                "m2_h0": 0.01294,
+                "m1_interm": 0.00269,
+                "m2_interm": 0.02117,
+                "m1_final": 0.10281,
+                "m2_final": 0.13539,
+                "E_h1_norm_mass": 0.9358,
+                "E_h2_norm_mass": 0.8753,
+                "delta_depth_norm_mass": -0.0606,
+                "E_h1_raw_mass": 1.832,
+                "E_h2_raw_mass": 1.7841,
+                "delta_depth_raw_mass": -0.0479,
+                "E_h1_norm_hit": 0.8683,
+                "E_h2_norm_hit": 0.8277,
+                "delta_depth_norm_hit": -0.0406,
+                "P_s2_deep_given_s1_h0_hit": 1.0,
+                "P_s2_deep_given_s1_h0_miss": 0.871,
+                "n_s1_h0_hit": 10,
+                "n_s1_h0_miss": 62,
+                "P_s2_final_given_s1_h0_hit": 0.9,
+                "P_s2_final_given_s1_h0_miss": 0.8548
+              },
+              "para": {
+                "s1_hit_h0": 0.2778,
+                "s2_hit_h0": 0.3194,
+                "s1_hit_interm": 0.375,
+                "s2_hit_interm": 0.4271,
+                "s1_hit_final": 0.9444,
+                "s2_hit_final": 0.9444,
+                "m1_h0": 0.00813,
+                "m2_h0": 0.0277,
+                "m1_interm": 0.02052,
+                "m2_interm": 0.07498,
+                "m1_final": 0.1686,
+                "m2_final": 0.39888,
+                "E_h1_norm_mass": 0.9115,
+                "E_h2_norm_mass": 0.8921,
+                "delta_depth_norm_mass": -0.0194,
+                "E_h1_raw_mass": 1.7919,
+                "E_h2_raw_mass": 1.7894,
+                "delta_depth_raw_mass": -0.0026,
+                "E_h1_norm_hit": 0.7886,
+                "E_h2_norm_hit": 0.7725,
+                "delta_depth_norm_hit": -0.0161,
+                "P_s2_deep_given_s1_h0_hit": 1.0,
+                "P_s2_deep_given_s1_h0_miss": 0.9423,
+                "n_s1_h0_hit": 20,
+                "n_s1_h0_miss": 52,
+                "P_s2_final_given_s1_h0_hit": 1.0,
+                "P_s2_final_given_s1_h0_miss": 0.9231
+              }
+            }
+          },
+          "by_k_deep_L11_27": {
+            "k=2": {
+              "n": 120,
+              "micro": {
+                "s1_hit_h0": 0.275,
+                "s2_hit_h0": 0.35,
+                "s1_hit_interm": null,
+                "s2_hit_interm": null,
+                "s1_hit_final": 0.8333,
+                "s2_hit_final": 0.775,
+                "m1_h0": 0.01084,
+                "m2_h0": 0.03021,
+                "m1_interm": null,
+                "m2_interm": null,
+                "m1_final": 0.23204,
+                "m2_final": 0.11112,
+                "E_h1_norm_mass": 0.9011,
+                "E_h2_norm_mass": 0.8028,
+                "delta_depth_norm_mass": -0.0983,
+                "E_h1_raw_mass": 0.9011,
+                "E_h2_raw_mass": 0.8028,
+                "delta_depth_raw_mass": -0.0983,
+                "E_h1_norm_hit": 0.8284,
+                "E_h2_norm_hit": 0.7576,
+                "delta_depth_norm_hit": -0.0709,
+                "P_s2_deep_given_s1_h0_hit": 0.9091,
+                "P_s2_deep_given_s1_h0_miss": 0.7241,
+                "n_s1_h0_hit": 33,
+                "n_s1_h0_miss": 87,
+                "P_s2_final_given_s1_h0_hit": 0.9091,
+                "P_s2_final_given_s1_h0_miss": 0.7241
+              },
+              "para": {
+                "s1_hit_h0": 0.4083,
+                "s2_hit_h0": 0.5583,
+                "s1_hit_interm": null,
+                "s2_hit_interm": null,
+                "s1_hit_final": 0.9167,
+                "s2_hit_final": 0.9083,
+                "m1_h0": 0.03124,
+                "m2_h0": 0.08059,
+                "m1_interm": null,
+                "m2_interm": null,
+                "m1_final": 0.3359,
+                "m2_final": 0.4024,
+                "E_h1_norm_mass": 0.8939,
+                "E_h2_norm_mass": 0.8151,
+                "delta_depth_norm_mass": -0.0788,
+                "E_h1_raw_mass": 0.8939,
+                "E_h2_raw_mass": 0.8151,
+                "delta_depth_raw_mass": -0.0788,
+                "E_h1_norm_hit": 0.7723,
+                "E_h2_norm_hit": 0.6826,
+                "delta_depth_norm_hit": -0.0897,
+                "P_s2_deep_given_s1_h0_hit": 0.9388,
+                "P_s2_deep_given_s1_h0_miss": 0.8873,
+                "n_s1_h0_hit": 49,
+                "n_s1_h0_miss": 71,
+                "P_s2_final_given_s1_h0_hit": 0.9388,
+                "P_s2_final_given_s1_h0_miss": 0.8873
+              },
+              "trans_para_given_s1_hit": [
+                [
+                  0.878,
+                  0.939
+                ],
+                [
+                  0.573,
+                  0.945
+                ]
+              ],
+              "trans_para_given_s1_miss": [
+                [
+                  0.338,
+                  0.887
+                ],
+                [
+                  0.4,
+                  0.5
+                ]
+              ]
+            },
+            "k=3": {
+              "n": 120,
+              "micro": {
+                "s1_hit_h0": 0.0333,
+                "s2_hit_h0": 0.0333,
+                "s1_hit_interm": 0.075,
+                "s2_hit_interm": 0.1417,
+                "s1_hit_final": 0.8,
+                "s2_hit_final": 0.6833,
+                "m1_h0": 0.00072,
+                "m2_h0": 0.00101,
+                "m1_interm": 0.00108,
+                "m2_interm": 0.00742,
+                "m1_final": 0.18027,
+                "m2_final": 0.09674,
+                "E_h1_norm_mass": 0.9799,
+                "E_h2_norm_mass": 0.9513,
+                "delta_depth_norm_mass": -0.0285,
+                "E_h1_raw_mass": 1.9597,
+                "E_h2_raw_mass": 1.9027,
+                "delta_depth_raw_mass": -0.057,
+                "E_h1_norm_hit": 0.951,
+                "E_h2_norm_hit": 0.9167,
+                "delta_depth_norm_hit": -0.0344,
+                "P_s2_deep_given_s1_h0_hit": 1.0,
+                "P_s2_deep_given_s1_h0_miss": 0.7155,
+                "n_s1_h0_hit": 4,
+                "n_s1_h0_miss": 116,
+                "P_s2_final_given_s1_h0_hit": 1.0,
+                "P_s2_final_given_s1_h0_miss": 0.6724
+              },
+              "para": {
+                "s1_hit_h0": 0.125,
+                "s2_hit_h0": 0.1417,
+                "s1_hit_interm": 0.275,
+                "s2_hit_interm": 0.3667,
+                "s1_hit_final": 0.95,
+                "s2_hit_final": 0.9333,
+                "m1_h0": 0.00201,
+                "m2_h0": 0.00769,
+                "m1_interm": 0.02861,
+                "m2_interm": 0.05038,
+                "m1_final": 0.31626,
+                "m2_final": 0.43237,
+                "E_h1_norm_mass": 0.9363,
+                "E_h2_norm_mass": 0.9256,
+                "delta_depth_norm_mass": -0.0108,
+                "E_h1_raw_mass": 1.8726,
+                "E_h2_raw_mass": 1.8511,
+                "delta_depth_raw_mass": -0.0215,
+                "E_h1_norm_hit": 0.8728,
+                "E_h2_norm_hit": 0.8473,
+                "delta_depth_norm_hit": -0.0255,
+                "P_s2_deep_given_s1_h0_hit": 0.9333,
+                "P_s2_deep_given_s1_h0_miss": 0.9429,
+                "n_s1_h0_hit": 15,
+                "n_s1_h0_miss": 105,
+                "P_s2_final_given_s1_h0_hit": 0.9333,
+                "P_s2_final_given_s1_h0_miss": 0.9333
+              },
+              "trans_para_given_s1_hit": [
+                [
+                  0.4,
+                  0.733,
+                  0.933
+                ],
+                [
+                  0.242,
+                  0.697,
+                  1.0
+                ],
+                [
+                  0.149,
+                  0.368,
+                  0.965
+                ]
+              ],
+              "trans_para_given_s1_miss": [
+                [
+                  0.105,
+                  0.314,
+                  0.933
+                ],
+                [
+                  0.103,
+                  0.241,
+                  0.908
+                ],
+                [
+                  0.0,
+                  0.333,
+                  0.333
+                ]
+              ]
+            },
+            "k=4": {
+              "n": 120,
+              "micro": {
+                "s1_hit_h0": 0.05,
+                "s2_hit_h0": 0.025,
+                "s1_hit_interm": 0.1958,
+                "s2_hit_interm": 0.2292,
+                "s1_hit_final": 0.7833,
+                "s2_hit_final": 0.675,
+                "m1_h0": 0.00075,
+                "m2_h0": 0.00107,
+                "m1_interm": 0.01395,
+                "m2_interm": 0.02105,
+                "m1_final": 0.14039,
+                "m2_final": 0.08781,
+                "E_h1_norm_mass": 0.8933,
+                "E_h2_norm_mass": 0.8616,
+                "delta_depth_norm_mass": -0.0317,
+                "E_h1_raw_mass": 2.68,
+                "E_h2_raw_mass": 2.5849,
+                "delta_depth_raw_mass": -0.0951,
+                "E_h1_norm_hit": 0.8811,
+                "E_h2_norm_hit": 0.8458,
+                "delta_depth_norm_hit": -0.0353,
+                "P_s2_deep_given_s1_h0_hit": 1.0,
+                "P_s2_deep_given_s1_h0_miss": 0.807,
+                "n_s1_h0_hit": 6,
+                "n_s1_h0_miss": 114,
+                "P_s2_final_given_s1_h0_hit": 0.8333,
+                "P_s2_final_given_s1_h0_miss": 0.6667
+              },
+              "para": {
+                "s1_hit_h0": 0.0917,
+                "s2_hit_h0": 0.0583,
+                "s1_hit_interm": 0.2625,
+                "s2_hit_interm": 0.375,
+                "s1_hit_final": 0.9,
+                "s2_hit_final": 0.8167,
+                "m1_h0": 0.0028,
+                "m2_h0": 0.00296,
+                "m1_interm": 0.03589,
+                "m2_interm": 0.06316,
+                "m1_final": 0.23348,
+                "m2_final": 0.31254,
+                "E_h1_norm_mass": 0.8778,
+                "E_h2_norm_mass": 0.8616,
+                "delta_depth_norm_mass": -0.0161,
+                "E_h1_raw_mass": 2.6333,
+                "E_h2_raw_mass": 2.5848,
+                "delta_depth_raw_mass": -0.0484,
+                "E_h1_norm_hit": 0.8606,
+                "E_h2_norm_hit": 0.8127,
+                "delta_depth_norm_hit": -0.0479,
+                "P_s2_deep_given_s1_h0_hit": 1.0,
+                "P_s2_deep_given_s1_h0_miss": 0.9633,
+                "n_s1_h0_hit": 11,
+                "n_s1_h0_miss": 109,
+                "P_s2_final_given_s1_h0_hit": 0.9091,
+                "P_s2_final_given_s1_h0_miss": 0.8073
+              },
+              "trans_para_given_s1_hit": [
+                [
+                  0.455,
+                  0.545,
+                  0.818,
+                  0.909
+                ],
+                [
+                  0.278,
+                  0.722,
+                  0.667,
+                  0.722
+                ],
+                [
+                  0.133,
+                  0.444,
+                  0.844,
+                  0.778
+                ],
+                [
+                  0.065,
+                  0.269,
+                  0.463,
+                  0.88
+                ]
+              ],
+              "trans_para_given_s1_miss": [
+                [
+                  0.018,
+                  0.229,
+                  0.459,
+                  0.807
+                ],
+                [
+                  0.02,
+                  0.176,
+                  0.461,
+                  0.833
+                ],
+                [
+                  0.013,
+                  0.147,
+                  0.28,
+                  0.84
+                ],
+                [
+                  0.0,
+                  0.167,
+                  0.75,
+                  0.25
+                ]
+              ]
+            }
+          },
+          "by_k_deep_L19_31": {
+            "k=2": {
+              "n": 96,
+              "micro": {
+                "s1_hit_h0": 0.2917,
+                "s2_hit_h0": 0.3646,
+                "s1_hit_interm": null,
+                "s2_hit_interm": null,
+                "s1_hit_final": 0.8958,
+                "s2_hit_final": 0.7917,
+                "m1_h0": 0.0085,
+                "m2_h0": 0.02555,
+                "m1_interm": null,
+                "m2_interm": null,
+                "m1_final": 0.28758,
+                "m2_final": 0.11877,
+                "E_h1_norm_mass": 0.9544,
+                "E_h2_norm_mass": 0.8122,
+                "delta_depth_norm_mass": -0.1422,
+                "E_h1_raw_mass": 0.9544,
+                "E_h2_raw_mass": 0.8122,
+                "delta_depth_raw_mass": -0.1422,
+                "E_h1_norm_hit": 0.8372,
+                "E_h2_norm_hit": 0.7562,
+                "delta_depth_norm_hit": -0.081,
+                "P_s2_deep_given_s1_h0_hit": 0.8929,
+                "P_s2_deep_given_s1_h0_miss": 0.75,
+                "n_s1_h0_hit": 28,
+                "n_s1_h0_miss": 68,
+                "P_s2_final_given_s1_h0_hit": 0.8929,
+                "P_s2_final_given_s1_h0_miss": 0.75
+              },
+              "para": {
+                "s1_hit_h0": 0.4583,
+                "s2_hit_h0": 0.5729,
+                "s1_hit_interm": null,
+                "s2_hit_interm": null,
+                "s1_hit_final": 0.9479,
+                "s2_hit_final": 0.9167,
+                "m1_h0": 0.02713,
+                "m2_h0": 0.07473,
+                "m1_interm": null,
+                "m2_interm": null,
+                "m1_final": 0.40807,
+                "m2_final": 0.43925,
+                "E_h1_norm_mass": 0.9334,
+                "E_h2_norm_mass": 0.8389,
+                "delta_depth_norm_mass": -0.0945,
+                "E_h1_raw_mass": 0.9334,
+                "E_h2_raw_mass": 0.8389,
+                "delta_depth_raw_mass": -0.0945,
+                "E_h1_norm_hit": 0.7582,
+                "E_h2_norm_hit": 0.6813,
+                "delta_depth_norm_hit": -0.0769,
+                "P_s2_deep_given_s1_h0_hit": 0.9773,
+                "P_s2_deep_given_s1_h0_miss": 0.8654,
+                "n_s1_h0_hit": 44,
+                "n_s1_h0_miss": 52,
+                "P_s2_final_given_s1_h0_hit": 0.9773,
+                "P_s2_final_given_s1_h0_miss": 0.8654
+              },
+              "trans_para_given_s1_hit": [
+                [
+                  0.841,
+                  0.977
+                ],
+                [
+                  0.582,
+                  0.956
+                ]
+              ],
+              "trans_para_given_s1_miss": [
+                [
+                  0.346,
+                  0.865
+                ],
+                [
+                  0.4,
+                  0.2
+                ]
+              ]
+            },
+            "k=3": {
+              "n": 96,
+              "micro": {
+                "s1_hit_h0": 0.0521,
+                "s2_hit_h0": 0.0729,
+                "s1_hit_interm": 0.0938,
+                "s2_hit_interm": 0.1875,
+                "s1_hit_final": 0.8438,
+                "s2_hit_final": 0.75,
+                "m1_h0": 0.00111,
+                "m2_h0": 0.00463,
+                "m1_interm": 0.00107,
+                "m2_interm": 0.01181,
+                "m1_final": 0.2332,
+                "m2_final": 0.10657,
+                "E_h1_norm_mass": 0.9791,
+                "E_h2_norm_mass": 0.928,
+                "delta_depth_norm_mass": -0.0511,
+                "E_h1_raw_mass": 1.9582,
+                "E_h2_raw_mass": 1.8559,
+                "delta_depth_raw_mass": -0.1023,
+                "E_h1_norm_hit": 0.939,
+                "E_h2_norm_hit": 0.8967,
+                "delta_depth_norm_hit": -0.0424,
+                "P_s2_deep_given_s1_h0_hit": 1.0,
+                "P_s2_deep_given_s1_h0_miss": 0.7692,
+                "n_s1_h0_hit": 5,
+                "n_s1_h0_miss": 91,
+                "P_s2_final_given_s1_h0_hit": 1.0,
+                "P_s2_final_given_s1_h0_miss": 0.7363
+              },
+              "para": {
+                "s1_hit_h0": 0.1562,
+                "s2_hit_h0": 0.2083,
+                "s1_hit_interm": 0.375,
+                "s2_hit_interm": 0.4479,
+                "s1_hit_final": 0.9792,
+                "s2_hit_final": 0.9688,
+                "m1_h0": 0.00341,
+                "m2_h0": 0.01335,
+                "m1_interm": 0.03758,
+                "m2_interm": 0.0712,
+                "m1_final": 0.38211,
+                "m2_final": 0.48614,
+                "E_h1_norm_mass": 0.9353,
+                "E_h2_norm_mass": 0.9116,
+                "delta_depth_norm_mass": -0.0237,
+                "E_h1_raw_mass": 1.8707,
+                "E_h2_raw_mass": 1.8233,
+                "delta_depth_raw_mass": -0.0474,
+                "E_h1_norm_hit": 0.8474,
+                "E_h2_norm_hit": 0.8145,
+                "delta_depth_norm_hit": -0.0329,
+                "P_s2_deep_given_s1_h0_hit": 1.0,
+                "P_s2_deep_given_s1_h0_miss": 0.963,
+                "n_s1_h0_hit": 15,
+                "n_s1_h0_miss": 81,
+                "P_s2_final_given_s1_h0_hit": 1.0,
+                "P_s2_final_given_s1_h0_miss": 0.963
+              },
+              "trans_para_given_s1_hit": [
+                [
+                  0.533,
+                  0.8,
+                  1.0
+                ],
+                [
+                  0.306,
+                  0.694,
+                  1.0
+                ],
+                [
+                  0.213,
+                  0.447,
+                  0.979
+                ]
+              ],
+              "trans_para_given_s1_miss": [
+                [
+                  0.148,
+                  0.383,
+                  0.963
+                ],
+                [
+                  0.15,
+                  0.3,
+                  0.95
+                ],
+                [
+                  0.0,
+                  0.5,
+                  0.5
+                ]
+              ]
+            },
+            "k=4": {
+              "n": 96,
+              "micro": {
+                "s1_hit_h0": 0.0625,
+                "s2_hit_h0": 0.0521,
+                "s1_hit_interm": 0.224,
+                "s2_hit_interm": 0.2552,
+                "s1_hit_final": 0.8125,
+                "s2_hit_final": 0.7708,
+                "m1_h0": 0.00112,
+                "m2_h0": 0.00181,
+                "m1_interm": 0.01608,
+                "m2_interm": 0.0193,
+                "m1_final": 0.17467,
+                "m2_final": 0.11179,
+                "E_h1_norm_mass": 0.8866,
+                "E_h2_norm_mass": 0.8787,
+                "delta_depth_norm_mass": -0.0079,
+                "E_h1_raw_mass": 2.6598,
+                "E_h2_raw_mass": 2.6361,
+                "delta_depth_raw_mass": -0.0236,
+                "E_h1_norm_hit": 0.8644,
+                "E_h2_norm_hit": 0.8427,
+                "delta_depth_norm_hit": -0.0217,
+                "P_s2_deep_given_s1_h0_hit": 1.0,
+                "P_s2_deep_given_s1_h0_miss": 0.8556,
+                "n_s1_h0_hit": 6,
+                "n_s1_h0_miss": 90,
+                "P_s2_final_given_s1_h0_hit": 0.8333,
+                "P_s2_final_given_s1_h0_miss": 0.7667
+              },
+              "para": {
+                "s1_hit_h0": 0.1146,
+                "s2_hit_h0": 0.1042,
+                "s1_hit_interm": 0.3073,
+                "s2_hit_interm": 0.3802,
+                "s1_hit_final": 0.9062,
+                "s2_hit_final": 0.8854,
+                "m1_h0": 0.00405,
+                "m2_h0": 0.00482,
+                "m1_interm": 0.04512,
+                "m2_interm": 0.0724,
+                "m1_final": 0.28634,
+                "m2_final": 0.37529,
+                "E_h1_norm_mass": 0.883,
+                "E_h2_norm_mass": 0.8823,
+                "delta_depth_norm_mass": -0.0008,
+                "E_h1_raw_mass": 2.6491,
+                "E_h2_raw_mass": 2.6468,
+                "delta_depth_raw_mass": -0.0023,
+                "E_h1_norm_hit": 0.8394,
+                "E_h2_norm_hit": 0.814,
+                "delta_depth_norm_hit": -0.0254,
+                "P_s2_deep_given_s1_h0_hit": 1.0,
+                "P_s2_deep_given_s1_h0_miss": 0.9882,
+                "n_s1_h0_hit": 11,
+                "n_s1_h0_miss": 85,
+                "P_s2_final_given_s1_h0_hit": 1.0,
+                "P_s2_final_given_s1_h0_miss": 0.8706
+              },
+              "trans_para_given_s1_hit": [
+                [
+                  0.545,
+                  0.636,
+                  0.727,
+                  1.0
+                ],
+                [
+                  0.333,
+                  0.722,
+                  0.722,
+                  0.944
+                ],
+                [
+                  0.22,
+                  0.39,
+                  0.878,
+                  0.854
+                ],
+                [
+                  0.115,
+                  0.287,
+                  0.46,
+                  0.966
+                ]
+              ],
+              "trans_para_given_s1_miss": [
+                [
+                  0.047,
+                  0.224,
+                  0.459,
+                  0.871
+                ],
+                [
+                  0.051,
+                  0.167,
+                  0.436,
+                  0.872
+                ],
+                [
+                  0.018,
+                  0.182,
+                  0.2,
+                  0.909
+                ],
+                [
+                  0.0,
+                  0.111,
+                  0.778,
+                  0.111
+                ]
+              ]
+            }
+          }
+        },
+        "probe2_causal_o1_u0": {
+          "per_layer": {
+            "3": {
+              "n": 72,
+              "dq_norm_o": 113.9582,
+              "dq_norm_u": 116.4463,
+              "dq_o_over_u": 0.9784,
+              "cos_both_u": 0.9827,
+              "cos_both_o": 0.9815,
+              "cos_o_u": 0.9293,
+              "true_deep_hit_micro": 0.2083,
+              "zero_o1_deep_hit_micro": 0.2222,
+              "zero_u0_deep_hit_micro": 0.2917,
+              "true_deep_hit_para": 0.4861,
+              "zero_o1_deep_hit_para": 0.4722,
+              "zero_u0_deep_hit_para": 0.4722,
+              "true_deep_mass_para": 0.0357,
+              "zero_o1_deep_mass_para": 0.03539,
+              "zero_u0_deep_mass_para": 0.04044,
+              "true_final_hit_para": 0.2083,
+              "zero_o1_final_hit_para": 0.2083,
+              "zero_u0_final_hit_para": 0.1667,
+              "zero_o1_jaccard": 0.4274,
+              "zero_u0_jaccard": 0.4498,
+              "om1_true": 0.0218,
+              "om1_zero_o1": 0.0059,
+              "om1_zero_u0": 0.0268,
+              "hop0_blind": {
+                "n_eligible": 8,
+                "o1_rel_diff": 0.36113,
+                "dq_rel_diff_blind": 0.1292,
+                "dq_rel_diff_ctrl": 0.1369,
+                "cos_q2_blind": 0.993789,
+                "cos_q2_ctrl": 0.993113,
+                "jaccard_blind": 0.8484,
+                "jaccard_ctrl": 0.8,
+                "true_deep_hit_para": 0.375,
+                "blind_deep_hit_para": 0.375,
+                "ctrl_deep_hit_para": 0.375,
+                "true_deep_hit_micro": 0.125,
+                "blind_deep_hit_micro": 0.125,
+                "ctrl_deep_hit_micro": 0.125,
+                "true_deep_mass_para": 0.0153,
+                "blind_deep_mass_para": 0.01526,
+                "ctrl_deep_mass_para": 0.01742,
+                "true_deep_mass_micro": 0.00866,
+                "blind_deep_mass_micro": 0.00859,
+                "ctrl_deep_mass_micro": 0.01213,
+                "true_final_hit_para": 0.125,
+                "blind_final_hit_para": 0.125,
+                "ctrl_final_hit_para": 0.125
+              }
+            },
+            "7": {
+              "n": 72,
+              "dq_norm_o": 49.1539,
+              "dq_norm_u": 33.7619,
+              "dq_o_over_u": 1.4574,
+              "cos_both_u": 0.9005,
+              "cos_both_o": 0.9533,
+              "cos_o_u": 0.7296,
+              "true_deep_hit_micro": 0.4028,
+              "zero_o1_deep_hit_micro": 0.2222,
+              "zero_u0_deep_hit_micro": 0.4028,
+              "true_deep_hit_para": 0.6389,
+              "zero_o1_deep_hit_para": 0.5139,
+              "zero_u0_deep_hit_para": 0.6389,
+              "true_deep_mass_para": 0.10621,
+              "zero_o1_deep_mass_para": 0.08212,
+              "zero_u0_deep_mass_para": 0.09972,
+              "true_final_hit_para": 0.4306,
+              "zero_o1_final_hit_para": 0.4306,
+              "zero_u0_final_hit_para": 0.4306,
+              "zero_o1_jaccard": 0.2071,
+              "zero_u0_jaccard": 0.3567,
+              "om1_true": 0.0498,
+              "om1_zero_o1": 0.0122,
+              "om1_zero_u0": 0.0528,
+              "hop0_blind": {
+                "n_eligible": 13,
+                "o1_rel_diff": 0.18843,
+                "dq_rel_diff_blind": 0.04484,
+                "dq_rel_diff_ctrl": 0.10966,
+                "cos_q2_blind": 0.9985,
+                "cos_q2_ctrl": 0.994133,
+                "jaccard_blind": 0.906,
+                "jaccard_ctrl": 0.7795,
+                "true_deep_hit_para": 0.5385,
+                "blind_deep_hit_para": 0.6154,
+                "ctrl_deep_hit_para": 0.5385,
+                "true_deep_hit_micro": 0.5385,
+                "blind_deep_hit_micro": 0.5385,
+                "ctrl_deep_hit_micro": 0.5385,
+                "true_deep_mass_para": 0.14525,
+                "blind_deep_mass_para": 0.14653,
+                "ctrl_deep_mass_para": 0.14266,
+                "true_deep_mass_micro": 0.05261,
+                "blind_deep_mass_micro": 0.05259,
+                "ctrl_deep_mass_micro": 0.05247,
+                "true_final_hit_para": 0.5385,
+                "blind_final_hit_para": 0.6154,
+                "ctrl_final_hit_para": 0.4615
+              }
+            },
+            "11": {
+              "n": 72,
+              "dq_norm_o": 20.8751,
+              "dq_norm_u": 28.82,
+              "dq_o_over_u": 0.7301,
+              "cos_both_u": 0.9597,
+              "cos_both_o": 0.9136,
+              "cos_o_u": 0.7772,
+              "true_deep_hit_micro": 0.6528,
+              "zero_o1_deep_hit_micro": 0.7222,
+              "zero_u0_deep_hit_micro": 0.7083,
+              "true_deep_hit_para": 0.875,
+              "zero_o1_deep_hit_para": 0.9167,
+              "zero_u0_deep_hit_para": 0.9028,
+              "true_deep_mass_para": 0.27164,
+              "zero_o1_deep_mass_para": 0.25195,
+              "zero_u0_deep_mass_para": 0.26243,
+              "true_final_hit_para": 0.7778,
+              "zero_o1_final_hit_para": 0.875,
+              "zero_u0_final_hit_para": 0.875,
+              "zero_o1_jaccard": 0.5188,
+              "zero_u0_jaccard": 0.4451,
+              "om1_true": 0.3473,
+              "om1_zero_o1": 0.2608,
+              "om1_zero_u0": 0.2219,
+              "hop0_blind": {
+                "n_eligible": 15,
+                "o1_rel_diff": 0.13328,
+                "dq_rel_diff_blind": 0.02789,
+                "dq_rel_diff_ctrl": 0.02517,
+                "cos_q2_blind": 0.999679,
+                "cos_q2_ctrl": 0.999679,
+                "jaccard_blind": 0.9719,
+                "jaccard_ctrl": 0.9575,
+                "true_deep_hit_para": 0.8,
+                "blind_deep_hit_para": 0.8667,
+                "ctrl_deep_hit_para": 0.8667,
+                "true_deep_hit_micro": 0.7333,
+                "blind_deep_hit_micro": 0.7333,
+                "ctrl_deep_hit_micro": 0.7333,
+                "true_deep_mass_para": 0.35197,
+                "blind_deep_mass_para": 0.35048,
+                "ctrl_deep_mass_para": 0.35631,
+                "true_deep_mass_micro": 0.12534,
+                "blind_deep_mass_micro": 0.12216,
+                "ctrl_deep_mass_micro": 0.12191,
+                "true_final_hit_para": 0.7333,
+                "blind_final_hit_para": 0.8,
+                "ctrl_final_hit_para": 0.8
+              }
+            },
+            "15": {
+              "n": 72,
+              "dq_norm_o": 13.3062,
+              "dq_norm_u": 33.3569,
+              "dq_o_over_u": 0.4003,
+              "cos_both_u": 0.947,
+              "cos_both_o": 0.4856,
+              "cos_o_u": 0.2252,
+              "true_deep_hit_micro": 0.8472,
+              "zero_o1_deep_hit_micro": 0.875,
+              "zero_u0_deep_hit_micro": 0.8056,
+              "true_deep_hit_para": 0.9444,
+              "zero_o1_deep_hit_para": 0.9722,
+              "zero_u0_deep_hit_para": 0.9861,
+              "true_deep_mass_para": 0.385,
+              "zero_o1_deep_mass_para": 0.35394,
+              "zero_u0_deep_mass_para": 0.34115,
+              "true_final_hit_para": 0.9028,
+              "zero_o1_final_hit_para": 0.9306,
+              "zero_u0_final_hit_para": 0.9444,
+              "zero_o1_jaccard": 0.6376,
+              "zero_u0_jaccard": 0.4384,
+              "om1_true": 0.4674,
+              "om1_zero_o1": 0.4112,
+              "om1_zero_u0": 0.2175,
+              "hop0_blind": {
+                "n_eligible": 10,
+                "o1_rel_diff": 0.25523,
+                "dq_rel_diff_blind": 0.06215,
+                "dq_rel_diff_ctrl": 0.02803,
+                "cos_q2_blind": 0.999109,
+                "cos_q2_ctrl": 0.999854,
+                "jaccard_blind": 0.9553,
+                "jaccard_ctrl": 0.9467,
+                "true_deep_hit_para": 1.0,
+                "blind_deep_hit_para": 1.0,
+                "ctrl_deep_hit_para": 1.0,
+                "true_deep_hit_micro": 0.9,
+                "blind_deep_hit_micro": 0.9,
+                "ctrl_deep_hit_micro": 0.9,
+                "true_deep_mass_para": 0.4418,
+                "blind_deep_mass_para": 0.43794,
+                "ctrl_deep_mass_para": 0.44184,
+                "true_deep_mass_micro": 0.14127,
+                "blind_deep_mass_micro": 0.13725,
+                "ctrl_deep_mass_micro": 0.14268,
+                "true_final_hit_para": 1.0,
+                "blind_final_hit_para": 1.0,
+                "ctrl_final_hit_para": 1.0
+              }
+            },
+            "19": {
+              "n": 72,
+              "dq_norm_o": 16.23,
+              "dq_norm_u": 24.7284,
+              "dq_o_over_u": 0.6664,
+              "cos_both_u": 0.9378,
+              "cos_both_o": 0.8463,
+              "cos_o_u": 0.6228,
+              "true_deep_hit_micro": 0.8056,
+              "zero_o1_deep_hit_micro": 0.8472,
+              "zero_u0_deep_hit_micro": 0.8611,
+              "true_deep_hit_para": 0.9583,
+              "zero_o1_deep_hit_para": 1.0,
+              "zero_u0_deep_hit_para": 0.9583,
+              "true_deep_mass_para": 0.54017,
+              "zero_o1_deep_mass_para": 0.50535,
+              "zero_u0_deep_mass_para": 0.5062,
+              "true_final_hit_para": 0.9167,
+              "zero_o1_final_hit_para": 0.9722,
+              "zero_u0_final_hit_para": 0.9167,
+              "zero_o1_jaccard": 0.6018,
+              "zero_u0_jaccard": 0.5634,
+              "om1_true": 0.145,
+              "om1_zero_o1": 0.1481,
+              "om1_zero_u0": 0.1429,
+              "hop0_blind": {
+                "n_eligible": 15,
+                "o1_rel_diff": 0.18024,
+                "dq_rel_diff_blind": 0.0361,
+                "dq_rel_diff_ctrl": 0.02871,
+                "cos_q2_blind": 0.999699,
+                "cos_q2_ctrl": 0.999786,
+                "jaccard_blind": 0.9588,
+                "jaccard_ctrl": 0.9644,
+                "true_deep_hit_para": 0.9333,
+                "blind_deep_hit_para": 1.0,
+                "ctrl_deep_hit_para": 1.0,
+                "true_deep_hit_micro": 0.8667,
+                "blind_deep_hit_micro": 0.9333,
+                "ctrl_deep_hit_micro": 0.8667,
+                "true_deep_mass_para": 0.53942,
+                "blind_deep_mass_para": 0.53039,
+                "ctrl_deep_mass_para": 0.54098,
+                "true_deep_mass_micro": 0.12794,
+                "blind_deep_mass_micro": 0.12477,
+                "ctrl_deep_mass_micro": 0.12744,
+                "true_final_hit_para": 0.9333,
+                "blind_final_hit_para": 1.0,
+                "ctrl_final_hit_para": 1.0
+              }
+            },
+            "23": {
+              "n": 72,
+              "dq_norm_o": 12.8908,
+              "dq_norm_u": 27.6764,
+              "dq_o_over_u": 0.4741,
+              "cos_both_u": 0.9429,
+              "cos_both_o": 0.689,
+              "cos_o_u": 0.4556,
+              "true_deep_hit_micro": 0.7778,
+              "zero_o1_deep_hit_micro": 0.8194,
+              "zero_u0_deep_hit_micro": 0.7917,
+              "true_deep_hit_para": 0.9306,
+              "zero_o1_deep_hit_para": 0.9444,
+              "zero_u0_deep_hit_para": 0.9444,
+              "true_deep_mass_para": 0.57854,
+              "zero_o1_deep_mass_para": 0.55823,
+              "zero_u0_deep_mass_para": 0.50831,
+              "true_final_hit_para": 0.8889,
+              "zero_o1_final_hit_para": 0.9306,
+              "zero_u0_final_hit_para": 0.9028,
+              "zero_o1_jaccard": 0.6621,
+              "zero_u0_jaccard": 0.5279,
+              "om1_true": 0.3469,
+              "om1_zero_o1": 0.327,
+              "om1_zero_u0": 0.1862,
+              "hop0_blind": {
+                "n_eligible": 16,
+                "o1_rel_diff": 0.09241,
+                "dq_rel_diff_blind": 0.02053,
+                "dq_rel_diff_ctrl": 0.02205,
+                "cos_q2_blind": 0.999827,
+                "cos_q2_ctrl": 0.999824,
+                "jaccard_blind": 0.9725,
+                "jaccard_ctrl": 0.9708,
+                "true_deep_hit_para": 1.0,
+                "blind_deep_hit_para": 1.0,
+                "ctrl_deep_hit_para": 1.0,
+                "true_deep_hit_micro": 0.875,
+                "blind_deep_hit_micro": 0.875,
+                "ctrl_deep_hit_micro": 0.875,
+                "true_deep_mass_para": 0.60827,
+                "blind_deep_mass_para": 0.61018,
+                "ctrl_deep_mass_para": 0.60858,
+                "true_deep_mass_micro": 0.14778,
+                "blind_deep_mass_micro": 0.14951,
+                "ctrl_deep_mass_micro": 0.14871,
+                "true_final_hit_para": 1.0,
+                "blind_final_hit_para": 1.0,
+                "ctrl_final_hit_para": 1.0
+              }
+            },
+            "27": {
+              "n": 72,
+              "dq_norm_o": 10.8287,
+              "dq_norm_u": 14.6372,
+              "dq_o_over_u": 0.7529,
+              "cos_both_u": 0.8177,
+              "cos_both_o": 0.6371,
+              "cos_o_u": 0.117,
+              "true_deep_hit_micro": 0.7778,
+              "zero_o1_deep_hit_micro": 0.7917,
+              "zero_u0_deep_hit_micro": 0.7083,
+              "true_deep_hit_para": 0.9861,
+              "zero_o1_deep_hit_para": 0.9722,
+              "zero_u0_deep_hit_para": 0.9722,
+              "true_deep_mass_para": 0.43133,
+              "zero_o1_deep_mass_para": 0.46131,
+              "zero_u0_deep_mass_para": 0.33698,
+              "true_final_hit_para": 0.9444,
+              "zero_o1_final_hit_para": 0.9306,
+              "zero_u0_final_hit_para": 0.9306,
+              "zero_o1_jaccard": 0.6506,
+              "zero_u0_jaccard": 0.5421,
+              "om1_true": 0.1992,
+              "om1_zero_o1": 0.224,
+              "om1_zero_u0": 0.1476,
+              "hop0_blind": {
+                "n_eligible": 19,
+                "o1_rel_diff": 0.10232,
+                "dq_rel_diff_blind": 0.06044,
+                "dq_rel_diff_ctrl": 0.04635,
+                "cos_q2_blind": 0.999793,
+                "cos_q2_ctrl": 0.999856,
+                "jaccard_blind": 0.9534,
+                "jaccard_ctrl": 0.9599,
+                "true_deep_hit_para": 1.0,
+                "blind_deep_hit_para": 1.0,
+                "ctrl_deep_hit_para": 1.0,
+                "true_deep_hit_micro": 0.8421,
+                "blind_deep_hit_micro": 0.8421,
+                "ctrl_deep_hit_micro": 0.8421,
+                "true_deep_mass_para": 0.40803,
+                "blind_deep_mass_para": 0.41963,
+                "ctrl_deep_mass_para": 0.40957,
+                "true_deep_mass_micro": 0.11828,
+                "blind_deep_mass_micro": 0.12175,
+                "ctrl_deep_mass_micro": 0.11777,
+                "true_final_hit_para": 1.0,
+                "blind_final_hit_para": 1.0,
+                "ctrl_final_hit_para": 1.0
+              }
+            },
+            "31": {
+              "n": 72,
+              "dq_norm_o": 13.4799,
+              "dq_norm_u": 28.7243,
+              "dq_o_over_u": 0.476,
+              "cos_both_u": 0.9639,
+              "cos_both_o": 0.8224,
+              "cos_o_u": 0.6467,
+              "true_deep_hit_micro": 0.8889,
+              "zero_o1_deep_hit_micro": 0.8889,
+              "zero_u0_deep_hit_micro": 0.8333,
+              "true_deep_hit_para": 0.9583,
+              "zero_o1_deep_hit_para": 0.9583,
+              "zero_u0_deep_hit_para": 0.9722,
+              "true_deep_mass_para": 0.4722,
+              "zero_o1_deep_mass_para": 0.45266,
+              "zero_u0_deep_mass_para": 0.34131,
+              "true_final_hit_para": 0.9444,
+              "zero_o1_final_hit_para": 0.9306,
+              "zero_u0_final_hit_para": 0.9444,
+              "zero_o1_jaccard": 0.6682,
+              "zero_u0_jaccard": 0.422,
+              "om1_true": 0.2968,
+              "om1_zero_o1": 0.2582,
+              "om1_zero_u0": 0.1975,
+              "hop0_blind": {
+                "n_eligible": 20,
+                "o1_rel_diff": 0.04135,
+                "dq_rel_diff_blind": 0.00925,
+                "dq_rel_diff_ctrl": 0.01693,
+                "cos_q2_blind": 0.999967,
+                "cos_q2_ctrl": 0.999892,
+                "jaccard_blind": 1.0,
+                "jaccard_ctrl": 0.9684,
+                "true_deep_hit_para": 1.0,
+                "blind_deep_hit_para": 1.0,
+                "ctrl_deep_hit_para": 1.0,
+                "true_deep_hit_micro": 0.95,
+                "blind_deep_hit_micro": 0.95,
+                "ctrl_deep_hit_micro": 1.0,
+                "true_deep_mass_para": 0.54177,
+                "blind_deep_mass_para": 0.54167,
+                "ctrl_deep_mass_para": 0.54174,
+                "true_deep_mass_micro": 0.15547,
+                "blind_deep_mass_micro": 0.15551,
+                "ctrl_deep_mass_micro": 0.15918,
+                "true_final_hit_para": 1.0,
+                "blind_final_hit_para": 1.0,
+                "ctrl_final_hit_para": 1.0
+              }
+            }
+          },
+          "pooled_L11_27": {
+            "n": 360,
+            "dq_norm_o": 14.8261,
+            "dq_norm_u": 25.8438,
+            "dq_o_over_u": 0.6048,
+            "cos_both_u": 0.921,
+            "cos_both_o": 0.7143,
+            "cos_o_u": 0.4396,
+            "true_deep_hit_micro": 0.7722,
+            "zero_o1_deep_hit_micro": 0.8111,
+            "zero_u0_deep_hit_micro": 0.775,
+            "true_deep_hit_para": 0.9389,
+            "zero_o1_deep_hit_para": 0.9611,
+            "zero_u0_deep_hit_para": 0.9528,
+            "true_deep_mass_para": 0.44134,
+            "zero_o1_deep_mass_para": 0.42616,
+            "zero_u0_deep_mass_para": 0.39102,
+            "true_final_hit_para": 0.8861,
+            "zero_o1_final_hit_para": 0.9278,
+            "zero_u0_final_hit_para": 0.9139,
+            "zero_o1_jaccard": 0.6142,
+            "zero_u0_jaccard": 0.5034,
+            "om1_true": 0.3012,
+            "om1_zero_o1": 0.2742,
+            "om1_zero_u0": 0.1832,
+            "hop0_blind": {
+              "n_eligible": 75,
+              "o1_rel_diff": 0.14237,
+              "dq_rel_diff_blind": 0.04078,
+              "dq_rel_diff_ctrl": 0.03096,
+              "cos_q2_blind": 0.999668,
+              "cos_q2_ctrl": 0.9998,
+              "jaccard_blind": 0.9625,
+              "jaccard_ctrl": 0.9609,
+              "true_deep_hit_para": 0.9467,
+              "blind_deep_hit_para": 0.9733,
+              "ctrl_deep_hit_para": 0.9733,
+              "true_deep_hit_micro": 0.84,
+              "blind_deep_hit_micro": 0.8533,
+              "ctrl_deep_hit_micro": 0.84,
+              "true_deep_mass_para": 0.47032,
+              "blind_deep_mass_para": 0.47104,
+              "ctrl_deep_mass_para": 0.47196,
+              "true_deep_mass_micro": 0.13098,
+              "blind_deep_mass_micro": 0.13042,
+              "ctrl_deep_mass_micro": 0.13045,
+              "true_final_hit_para": 0.9333,
+              "blind_final_hit_para": 0.96,
+              "ctrl_final_hit_para": 0.96
+            }
+          },
+          "pooled_L19_31": {
+            "n": 288,
+            "dq_norm_o": 13.3574,
+            "dq_norm_u": 23.9416,
+            "dq_o_over_u": 0.5923,
+            "cos_both_u": 0.9156,
+            "cos_both_o": 0.7487,
+            "cos_o_u": 0.4605,
+            "true_deep_hit_micro": 0.8125,
+            "zero_o1_deep_hit_micro": 0.8368,
+            "zero_u0_deep_hit_micro": 0.7986,
+            "true_deep_hit_para": 0.9583,
+            "zero_o1_deep_hit_para": 0.9688,
+            "zero_u0_deep_hit_para": 0.9618,
+            "true_deep_mass_para": 0.50556,
+            "zero_o1_deep_mass_para": 0.49439,
+            "zero_u0_deep_mass_para": 0.4232,
+            "true_final_hit_para": 0.9236,
+            "zero_o1_final_hit_para": 0.941,
+            "zero_u0_final_hit_para": 0.9236,
+            "zero_o1_jaccard": 0.6457,
+            "zero_u0_jaccard": 0.5139,
+            "om1_true": 0.247,
+            "om1_zero_o1": 0.2393,
+            "om1_zero_u0": 0.1686,
+            "hop0_blind": {
+              "n_eligible": 70,
+              "o1_rel_diff": 0.09933,
+              "dq_rel_diff_blind": 0.03148,
+              "dq_rel_diff_ctrl": 0.02861,
+              "cos_q2_blind": 0.99983,
+              "cos_q2_ctrl": 0.999844,
+              "jaccard_blind": 0.9722,
+              "jaccard_ctrl": 0.9658,
+              "true_deep_hit_para": 0.9857,
+              "blind_deep_hit_para": 1.0,
+              "ctrl_deep_hit_para": 1.0,
+              "true_deep_hit_micro": 0.8857,
+              "blind_deep_hit_micro": 0.9,
+              "ctrl_deep_hit_micro": 0.9,
+              "true_deep_mass_para": 0.52016,
+              "blind_deep_mass_para": 0.52179,
+              "ctrl_deep_mass_para": 0.52098,
+              "true_deep_mass_micro": 0.13771,
+              "blind_deep_mass_micro": 0.13839,
+              "ctrl_deep_mass_micro": 0.13875,
+              "true_final_hit_para": 0.9857,
+              "blind_final_hit_para": 1.0,
+              "ctrl_final_hit_para": 1.0
+            }
+          }
+        },
+        "probe3_query_geometry": {
+          "per_layer": {
+            "3": {
+              "raw_post_rope": {
+                "top1_energy_mean": 0.993,
+                "top1_energy_min": 0.9579,
+                "top1_energy_max": 0.9975,
+                "eff_rank_mean": 1.06,
+                "eff_rank_min": 1.02,
+                "eff_rank_max": 1.27
+              },
+              "centered_post_rope": {
+                "top1_energy_mean": 0.3293,
+                "top1_energy_min": 0.2181,
+                "top1_energy_max": 0.5003,
+                "eff_rank_mean": 12.25,
+                "eff_rank_min": 4.76,
+                "eff_rank_max": 19.23
+              },
+              "raw_pre_rope": {
+                "top1_energy_mean": 0.998,
+                "top1_energy_min": 0.9975,
+                "top1_energy_max": 0.9988,
+                "eff_rank_mean": 1.02,
+                "eff_rank_min": 1.01,
+                "eff_rank_max": 1.03
+              },
+              "centered_pre_rope": {
+                "top1_energy_mean": 0.3996,
+                "top1_energy_min": 0.232,
+                "top1_energy_max": 0.5616,
+                "eff_rank_mean": 16.0,
+                "eff_rank_min": 7.19,
+                "eff_rank_max": 27.65
+              },
+              "cosX_mean": 0.2348,
+              "cosX_head_quantiles": [
+                0.0697,
+                0.1678,
+                0.243,
+                0.3129,
+                0.3802
+              ],
+              "cosR_mean": 0.9575,
+              "cosR_head_quantiles": [
+                0.9436,
+                0.9523,
+                0.9569,
+                0.9613,
+                0.9718
+              ],
+              "merge_bias_min_mean_max": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "lambda_q_min_mean_max": [
+                0.9023,
+                1.0276,
+                1.1719
+              ]
+            },
+            "7": {
+              "raw_post_rope": {
+                "top1_energy_mean": 0.9775,
+                "top1_energy_min": 0.9462,
+                "top1_energy_max": 0.9888,
+                "eff_rank_mean": 1.17,
+                "eff_rank_min": 1.09,
+                "eff_rank_max": 1.36
+              },
+              "centered_post_rope": {
+                "top1_energy_mean": 0.3754,
+                "top1_energy_min": 0.2957,
+                "top1_energy_max": 0.5201,
+                "eff_rank_mean": 7.97,
+                "eff_rank_min": 5.69,
+                "eff_rank_max": 11.69
+              },
+              "raw_pre_rope": {
+                "top1_energy_mean": 0.9868,
+                "top1_energy_min": 0.9779,
+                "top1_energy_max": 0.992,
+                "eff_rank_mean": 1.1,
+                "eff_rank_min": 1.06,
+                "eff_rank_max": 1.17
+              },
+              "centered_pre_rope": {
+                "top1_energy_mean": 0.4548,
+                "top1_energy_min": 0.3625,
+                "top1_energy_max": 0.5714,
+                "eff_rank_mean": 6.04,
+                "eff_rank_min": 4.14,
+                "eff_rank_max": 9.67
+              },
+              "cosX_mean": 0.5282,
+              "cosX_head_quantiles": [
+                0.4251,
+                0.475,
+                0.528,
+                0.5733,
+                0.6277
+              ],
+              "cosR_mean": 0.9717,
+              "cosR_head_quantiles": [
+                0.9631,
+                0.9695,
+                0.9714,
+                0.9747,
+                0.9765
+              ],
+              "merge_bias_min_mean_max": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "lambda_q_min_mean_max": [
+                0.918,
+                1.0557,
+                1.1797
+              ]
+            },
+            "11": {
+              "raw_post_rope": {
+                "top1_energy_mean": 0.8633,
+                "top1_energy_min": 0.7943,
+                "top1_energy_max": 0.933,
+                "eff_rank_mean": 1.92,
+                "eff_rank_min": 1.45,
+                "eff_rank_max": 2.48
+              },
+              "centered_post_rope": {
+                "top1_energy_mean": 0.506,
+                "top1_energy_min": 0.3182,
+                "top1_energy_max": 0.681,
+                "eff_rank_mean": 6.27,
+                "eff_rank_min": 3.62,
+                "eff_rank_max": 9.53
+              },
+              "raw_pre_rope": {
+                "top1_energy_mean": 0.8962,
+                "top1_energy_min": 0.836,
+                "top1_energy_max": 0.94,
+                "eff_rank_mean": 1.63,
+                "eff_rank_min": 1.36,
+                "eff_rank_max": 2.03
+              },
+              "centered_pre_rope": {
+                "top1_energy_mean": 0.6236,
+                "top1_energy_min": 0.5207,
+                "top1_energy_max": 0.6912,
+                "eff_rank_mean": 4.53,
+                "eff_rank_min": 3.22,
+                "eff_rank_max": 7.58
+              },
+              "cosX_mean": 0.7449,
+              "cosX_head_quantiles": [
+                0.6066,
+                0.7239,
+                0.7568,
+                0.7873,
+                0.8265
+              ],
+              "cosR_mean": 0.974,
+              "cosR_head_quantiles": [
+                0.9666,
+                0.9728,
+                0.974,
+                0.9772,
+                0.9794
+              ],
+              "merge_bias_min_mean_max": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "lambda_q_min_mean_max": [
+                0.9336,
+                1.0828,
+                1.1953
+              ]
+            },
+            "15": {
+              "raw_post_rope": {
+                "top1_energy_mean": 0.8408,
+                "top1_energy_min": 0.7622,
+                "top1_energy_max": 0.9364,
+                "eff_rank_mean": 2.43,
+                "eff_rank_min": 1.49,
+                "eff_rank_max": 3.42
+              },
+              "centered_post_rope": {
+                "top1_energy_mean": 0.283,
+                "top1_energy_min": 0.1777,
+                "top1_energy_max": 0.4158,
+                "eff_rank_mean": 12.6,
+                "eff_rank_min": 7.61,
+                "eff_rank_max": 21.37
+              },
+              "raw_pre_rope": {
+                "top1_energy_mean": 0.853,
+                "top1_energy_min": 0.7709,
+                "top1_energy_max": 0.938,
+                "eff_rank_mean": 2.27,
+                "eff_rank_min": 1.47,
+                "eff_rank_max": 3.23
+              },
+              "centered_pre_rope": {
+                "top1_energy_mean": 0.3011,
+                "top1_energy_min": 0.2084,
+                "top1_energy_max": 0.4362,
+                "eff_rank_mean": 11.53,
+                "eff_rank_min": 6.6,
+                "eff_rank_max": 22.72
+              },
+              "cosX_mean": 0.836,
+              "cosX_head_quantiles": [
+                0.7187,
+                0.8176,
+                0.8323,
+                0.8649,
+                0.8972
+              ],
+              "cosR_mean": 0.9714,
+              "cosR_head_quantiles": [
+                0.9559,
+                0.9666,
+                0.9726,
+                0.9757,
+                0.9799
+              ],
+              "merge_bias_min_mean_max": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "lambda_q_min_mean_max": [
+                0.8945,
+                1.0979,
+                1.1875
+              ]
+            },
+            "19": {
+              "raw_post_rope": {
+                "top1_energy_mean": 0.8079,
+                "top1_energy_min": 0.6909,
+                "top1_energy_max": 0.8794,
+                "eff_rank_mean": 2.57,
+                "eff_rank_min": 1.87,
+                "eff_rank_max": 4.47
+              },
+              "centered_post_rope": {
+                "top1_energy_mean": 0.3591,
+                "top1_energy_min": 0.2234,
+                "top1_energy_max": 0.4373,
+                "eff_rank_mean": 9.94,
+                "eff_rank_min": 6.81,
+                "eff_rank_max": 20.43
+              },
+              "raw_pre_rope": {
+                "top1_energy_mean": 0.8315,
+                "top1_energy_min": 0.7589,
+                "top1_energy_max": 0.8874,
+                "eff_rank_mean": 2.28,
+                "eff_rank_min": 1.78,
+                "eff_rank_max": 3.0
+              },
+              "centered_pre_rope": {
+                "top1_energy_mean": 0.3735,
+                "top1_energy_min": 0.2175,
+                "top1_energy_max": 0.4845,
+                "eff_rank_mean": 9.4,
+                "eff_rank_min": 5.68,
+                "eff_rank_max": 21.55
+              },
+              "cosX_mean": 0.8477,
+              "cosX_head_quantiles": [
+                0.7704,
+                0.8272,
+                0.8464,
+                0.8818,
+                0.894
+              ],
+              "cosR_mean": 0.9636,
+              "cosR_head_quantiles": [
+                0.9403,
+                0.9562,
+                0.9689,
+                0.9725,
+                0.9763
+              ],
+              "merge_bias_min_mean_max": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "lambda_q_min_mean_max": [
+                0.9609,
+                1.0991,
+                1.2734
+              ]
+            },
+            "23": {
+              "raw_post_rope": {
+                "top1_energy_mean": 0.7553,
+                "top1_energy_min": 0.6889,
+                "top1_energy_max": 0.8108,
+                "eff_rank_mean": 3.28,
+                "eff_rank_min": 2.25,
+                "eff_rank_max": 4.1
+              },
+              "centered_post_rope": {
+                "top1_energy_mean": 0.4143,
+                "top1_energy_min": 0.2486,
+                "top1_energy_max": 0.5382,
+                "eff_rank_mean": 10.14,
+                "eff_rank_min": 4.62,
+                "eff_rank_max": 19.67
+              },
+              "raw_pre_rope": {
+                "top1_energy_mean": 0.766,
+                "top1_energy_min": 0.7052,
+                "top1_energy_max": 0.8262,
+                "eff_rank_mean": 3.11,
+                "eff_rank_min": 2.18,
+                "eff_rank_max": 3.91
+              },
+              "centered_pre_rope": {
+                "top1_energy_mean": 0.4296,
+                "top1_energy_min": 0.2661,
+                "top1_energy_max": 0.5491,
+                "eff_rank_mean": 9.57,
+                "eff_rank_min": 4.27,
+                "eff_rank_max": 18.88
+              },
+              "cosX_mean": 0.8757,
+              "cosX_head_quantiles": [
+                0.8137,
+                0.8692,
+                0.8766,
+                0.8911,
+                0.9068
+              ],
+              "cosR_mean": 0.9804,
+              "cosR_head_quantiles": [
+                0.9755,
+                0.9789,
+                0.9804,
+                0.9826,
+                0.9831
+              ],
+              "merge_bias_min_mean_max": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "lambda_q_min_mean_max": [
+                1.0156,
+                1.085,
+                1.1875
+              ]
+            },
+            "27": {
+              "raw_post_rope": {
+                "top1_energy_mean": 0.6718,
+                "top1_energy_min": 0.5606,
+                "top1_energy_max": 0.7118,
+                "eff_rank_mean": 3.58,
+                "eff_rank_min": 2.83,
+                "eff_rank_max": 4.19
+              },
+              "centered_post_rope": {
+                "top1_energy_mean": 0.4677,
+                "top1_energy_min": 0.3686,
+                "top1_energy_max": 0.646,
+                "eff_rank_mean": 7.51,
+                "eff_rank_min": 3.72,
+                "eff_rank_max": 9.74
+              },
+              "raw_pre_rope": {
+                "top1_energy_mean": 0.676,
+                "top1_energy_min": 0.5679,
+                "top1_energy_max": 0.7163,
+                "eff_rank_mean": 3.44,
+                "eff_rank_min": 2.68,
+                "eff_rank_max": 3.9
+              },
+              "centered_pre_rope": {
+                "top1_energy_mean": 0.4794,
+                "top1_energy_min": 0.3729,
+                "top1_energy_max": 0.6596,
+                "eff_rank_mean": 7.03,
+                "eff_rank_min": 3.34,
+                "eff_rank_max": 9.37
+              },
+              "cosX_mean": 0.9542,
+              "cosX_head_quantiles": [
+                0.9413,
+                0.9486,
+                0.954,
+                0.9605,
+                0.9652
+              ],
+              "cosR_mean": 0.9648,
+              "cosR_head_quantiles": [
+                0.9542,
+                0.963,
+                0.9654,
+                0.9665,
+                0.9733
+              ],
+              "merge_bias_min_mean_max": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "lambda_q_min_mean_max": [
+                1.0078,
+                1.0757,
+                1.1641
+              ]
+            },
+            "31": {
+              "raw_post_rope": {
+                "top1_energy_mean": 0.8555,
+                "top1_energy_min": 0.801,
+                "top1_energy_max": 0.9427,
+                "eff_rank_mean": 2.33,
+                "eff_rank_min": 1.39,
+                "eff_rank_max": 3.1
+              },
+              "centered_post_rope": {
+                "top1_energy_mean": 0.3181,
+                "top1_energy_min": 0.2259,
+                "top1_energy_max": 0.5515,
+                "eff_rank_mean": 14.19,
+                "eff_rank_min": 4.77,
+                "eff_rank_max": 19.79
+              },
+              "raw_pre_rope": {
+                "top1_energy_mean": 0.8738,
+                "top1_energy_min": 0.8154,
+                "top1_energy_max": 0.9539,
+                "eff_rank_mean": 2.13,
+                "eff_rank_min": 1.29,
+                "eff_rank_max": 2.84
+              },
+              "centered_pre_rope": {
+                "top1_energy_mean": 0.3608,
+                "top1_energy_min": 0.2344,
+                "top1_energy_max": 0.628,
+                "eff_rank_mean": 12.74,
+                "eff_rank_min": 3.41,
+                "eff_rank_max": 18.18
+              },
+              "cosX_mean": 0.8306,
+              "cosX_head_quantiles": [
+                0.7863,
+                0.8106,
+                0.834,
+                0.8462,
+                0.8945
+              ],
+              "cosR_mean": 0.9841,
+              "cosR_head_quantiles": [
+                0.979,
+                0.9817,
+                0.9852,
+                0.9864,
+                0.9874
+              ],
+              "merge_bias_min_mean_max": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "lambda_q_min_mean_max": [
+                0.9531,
+                1.0874,
+                1.1875
+              ]
+            }
+          }
+        },
+        "probe4a_t3_trajectory": {
+          "per_layer": {
+            "3": {
+              "n": 48,
+              "cos_q1_q2": 0.2372,
+              "cos_q2_q3": 0.968,
+              "cos_q1_q3": 0.4513,
+              "E_h1_para": 0.5154,
+              "E_h2_para": 0.4834,
+              "E_h3_para": 0.5644,
+              "r2_new_micro": 0.4375,
+              "r3_new_micro": 0.2917,
+              "r2_new_para": 0.7083,
+              "r3_new_para": 0.3125,
+              "om1_2": 0.0221,
+              "om1_3": 0.0053
+            },
+            "7": {
+              "n": 48,
+              "cos_q1_q2": 0.5255,
+              "cos_q2_q3": 0.9309,
+              "cos_q1_q3": 0.6715,
+              "E_h1_para": 0.5281,
+              "E_h2_para": 0.5726,
+              "E_h3_para": 0.7615,
+              "r2_new_micro": 0.5833,
+              "r3_new_micro": 0.1042,
+              "r2_new_para": 0.7292,
+              "r3_new_para": 0.1875,
+              "om1_2": 0.0491,
+              "om1_3": 0.0164
+            },
+            "11": {
+              "n": 48,
+              "cos_q1_q2": 0.7507,
+              "cos_q2_q3": 0.989,
+              "cos_q1_q3": 0.7591,
+              "E_h1_para": 0.8657,
+              "E_h2_para": 0.8611,
+              "E_h3_para": 0.8918,
+              "r2_new_micro": 0.1875,
+              "r3_new_micro": 0.1667,
+              "r2_new_para": 0.3125,
+              "r3_new_para": 0.1875,
+              "om1_2": 0.3356,
+              "om1_3": 0.1435
+            },
+            "15": {
+              "n": 48,
+              "cos_q1_q2": 0.8387,
+              "cos_q2_q3": 0.995,
+              "cos_q1_q3": 0.84,
+              "E_h1_para": 0.9335,
+              "E_h2_para": 0.9127,
+              "E_h3_para": 0.925,
+              "r2_new_micro": 0.25,
+              "r3_new_micro": 0.1042,
+              "r2_new_para": 0.3333,
+              "r3_new_para": 0.1667,
+              "om1_2": 0.447,
+              "om1_3": 0.1663
+            },
+            "19": {
+              "n": 48,
+              "cos_q1_q2": 0.846,
+              "cos_q2_q3": 0.992,
+              "cos_q1_q3": 0.861,
+              "E_h1_para": 0.914,
+              "E_h2_para": 0.917,
+              "E_h3_para": 0.8489,
+              "r2_new_micro": 0.2292,
+              "r3_new_micro": 0.1667,
+              "r2_new_para": 0.2708,
+              "r3_new_para": 0.2083,
+              "om1_2": 0.1476,
+              "om1_3": 0.0627
+            },
+            "23": {
+              "n": 48,
+              "cos_q1_q2": 0.8756,
+              "cos_q2_q3": 0.9905,
+              "cos_q1_q3": 0.8752,
+              "E_h1_para": 0.8996,
+              "E_h2_para": 0.887,
+              "E_h3_para": 0.8759,
+              "r2_new_micro": 0.3125,
+              "r3_new_micro": 0.1458,
+              "r2_new_para": 0.3958,
+              "r3_new_para": 0.1875,
+              "om1_2": 0.3494,
+              "om1_3": 0.1271
+            },
+            "27": {
+              "n": 48,
+              "cos_q1_q2": 0.9529,
+              "cos_q2_q3": 0.9929,
+              "cos_q1_q3": 0.9629,
+              "E_h1_para": 0.9224,
+              "E_h2_para": 0.8856,
+              "E_h3_para": 0.8544,
+              "r2_new_micro": 0.1667,
+              "r3_new_micro": 0.1458,
+              "r2_new_para": 0.25,
+              "r3_new_para": 0.0833,
+              "om1_2": 0.2086,
+              "om1_3": 0.096
+            },
+            "31": {
+              "n": 48,
+              "cos_q1_q2": 0.8315,
+              "cos_q2_q3": 0.9984,
+              "cos_q1_q3": 0.8449,
+              "E_h1_para": 0.9033,
+              "E_h2_para": 0.8979,
+              "E_h3_para": 0.8759,
+              "r2_new_micro": 0.375,
+              "r3_new_micro": 0.125,
+              "r2_new_para": 0.2917,
+              "r3_new_para": 0.1875,
+              "om1_2": 0.3013,
+              "om1_3": 0.1237
+            }
+          },
+          "any_layer_all_hops_k34": {
+            "micro": {
+              "n": 48,
+              "T1_s1_32": 0.125,
+              "T2_32_32": 0.3542,
+              "T3_32_32_32": 0.375
+            },
+            "para": {
+              "n": 48,
+              "T1_s1_32": 0.2917,
+              "T2_32_32": 0.5833,
+              "T3_32_32_32": 0.6875
+            }
+          }
+        },
+        "probe5a_omega_auroc": {
+          "per_layer": {
+            "3": {
+              "micro_new": {
+                "auroc": 0.5404,
+                "n_pos": 25,
+                "mean_pos": 0.0226,
+                "mean_neg": 0.0214
+              },
+              "para_new": {
+                "auroc": 0.5822,
+                "n_pos": 41,
+                "mean_pos": 0.0227,
+                "mean_neg": 0.0207
+              },
+              "para_any_gold": {
+                "auroc": 0.5495,
+                "n_pos": 44,
+                "mean_pos": 0.0223,
+                "mean_neg": 0.0211
+              },
+              "three_way_para": {
+                "r2_hit": [
+                  41,
+                  0.0227
+                ],
+                "s1_all": [
+                  0,
+                  null
+                ],
+                "both_inc": [
+                  31,
+                  0.0207
+                ]
+              }
+            },
+            "7": {
+              "micro_new": {
+                "auroc": 0.5745,
+                "n_pos": 35,
+                "mean_pos": 0.0522,
+                "mean_neg": 0.0475
+              },
+              "para_new": {
+                "auroc": 0.5025,
+                "n_pos": 46,
+                "mean_pos": 0.0498,
+                "mean_neg": 0.0498
+              },
+              "para_any_gold": {
+                "auroc": 0.4581,
+                "n_pos": 58,
+                "mean_pos": 0.0489,
+                "mean_neg": 0.0534
+              },
+              "three_way_para": {
+                "r2_hit": [
+                  46,
+                  0.0498
+                ],
+                "s1_all": [
+                  2,
+                  0.041
+                ],
+                "both_inc": [
+                  24,
+                  0.0505
+                ]
+              }
+            },
+            "11": {
+              "micro_new": {
+                "auroc": 0.4833,
+                "n_pos": 16,
+                "mean_pos": 0.35,
+                "mean_neg": 0.3465
+              },
+              "para_new": {
+                "auroc": 0.4545,
+                "n_pos": 22,
+                "mean_pos": 0.3411,
+                "mean_neg": 0.35
+              },
+              "para_any_gold": {
+                "auroc": 0.6237,
+                "n_pos": 66,
+                "mean_pos": 0.3514,
+                "mean_neg": 0.3022
+              },
+              "three_way_para": {
+                "r2_hit": [
+                  22,
+                  0.3411
+                ],
+                "s1_all": [
+                  11,
+                  0.3426
+                ],
+                "both_inc": [
+                  39,
+                  0.3521
+                ]
+              }
+            },
+            "15": {
+              "micro_new": {
+                "auroc": 0.4757,
+                "n_pos": 19,
+                "mean_pos": 0.4582,
+                "mean_neg": 0.4707
+              },
+              "para_new": {
+                "auroc": 0.3873,
+                "n_pos": 22,
+                "mean_pos": 0.4399,
+                "mean_neg": 0.4795
+              },
+              "para_any_gold": {
+                "auroc": 0.239,
+                "n_pos": 68,
+                "mean_pos": 0.4624,
+                "mean_neg": 0.5522
+              },
+              "three_way_para": {
+                "r2_hit": [
+                  22,
+                  0.4399
+                ],
+                "s1_all": [
+                  7,
+                  0.5547
+                ],
+                "both_inc": [
+                  43,
+                  0.4672
+                ]
+              }
+            },
+            "19": {
+              "micro_new": {
+                "auroc": 0.5942,
+                "n_pos": 15,
+                "mean_pos": 0.157,
+                "mean_neg": 0.1419
+              },
+              "para_new": {
+                "auroc": 0.3123,
+                "n_pos": 17,
+                "mean_pos": 0.1132,
+                "mean_neg": 0.1549
+              },
+              "para_any_gold": {
+                "auroc": 0.5143,
+                "n_pos": 70,
+                "mean_pos": 0.1455,
+                "mean_neg": 0.129
+              },
+              "three_way_para": {
+                "r2_hit": [
+                  17,
+                  0.1132
+                ],
+                "s1_all": [
+                  14,
+                  0.1493
+                ],
+                "both_inc": [
+                  41,
+                  0.1568
+                ]
+              }
+            },
+            "23": {
+              "micro_new": {
+                "auroc": 0.5462,
+                "n_pos": 19,
+                "mean_pos": 0.3604,
+                "mean_neg": 0.3421
+              },
+              "para_new": {
+                "auroc": 0.456,
+                "n_pos": 27,
+                "mean_pos": 0.3319,
+                "mean_neg": 0.356
+              },
+              "para_any_gold": {
+                "auroc": 0.6232,
+                "n_pos": 69,
+                "mean_pos": 0.3495,
+                "mean_neg": 0.2873
+              },
+              "three_way_para": {
+                "r2_hit": [
+                  27,
+                  0.3319
+                ],
+                "s1_all": [
+                  12,
+                  0.3317
+                ],
+                "both_inc": [
+                  33,
+                  0.3648
+                ]
+              }
+            },
+            "27": {
+              "micro_new": {
+                "auroc": 0.5961,
+                "n_pos": 11,
+                "mean_pos": 0.2355,
+                "mean_neg": 0.1927
+              },
+              "para_new": {
+                "auroc": 0.4936,
+                "n_pos": 15,
+                "mean_pos": 0.2107,
+                "mean_neg": 0.1962
+              },
+              "para_any_gold": {
+                "auroc": 0.7465,
+                "n_pos": 71,
+                "mean_pos": 0.2004,
+                "mean_neg": 0.1166
+              },
+              "three_way_para": {
+                "r2_hit": [
+                  15,
+                  0.2107
+                ],
+                "s1_all": [
+                  14,
+                  0.2059
+                ],
+                "both_inc": [
+                  43,
+                  0.193
+                ]
+              }
+            },
+            "31": {
+              "micro_new": {
+                "auroc": 0.4416,
+                "n_pos": 21,
+                "mean_pos": 0.2848,
+                "mean_neg": 0.3017
+              },
+              "para_new": {
+                "auroc": 0.4267,
+                "n_pos": 17,
+                "mean_pos": 0.2737,
+                "mean_neg": 0.3039
+              },
+              "para_any_gold": {
+                "auroc": 0.7826,
+                "n_pos": 69,
+                "mean_pos": 0.3,
+                "mean_neg": 0.2239
+              },
+              "three_way_para": {
+                "r2_hit": [
+                  17,
+                  0.2737
+                ],
+                "s1_all": [
+                  16,
+                  0.3167
+                ],
+                "both_inc": [
+                  39,
+                  0.2987
+                ]
+              }
+            }
+          },
+          "pooled": {
+            "micro_new": {
+              "pooled_auroc": 0.4528,
+              "layer_strat_auroc": 0.5315,
+              "n_pos": 161
+            },
+            "para_new": {
+              "pooled_auroc": 0.3747,
+              "layer_strat_auroc": 0.4519,
+              "n_pos": 207
+            },
+            "para_any_gold": {
+              "pooled_auroc": 0.7537,
+              "layer_strat_auroc": 0.5671,
+              "n_pos": 515
+            }
+          }
+        },
+        "generative_eval": {
+          "T2_32_32": {
+            "n": 72,
+            "em": 40.28,
+            "f1": 51.79,
+            "by_k": {
+              "k=2": {
+                "n": 24,
+                "em": 29.17,
+                "f1": 51.12
+              },
+              "k=3": {
+                "n": 24,
+                "em": 45.83,
+                "f1": 52.08
+              },
+              "k=4": {
+                "n": 24,
+                "em": 45.83,
+                "f1": 52.18
+              }
+            }
+          },
+          "T1_64": {
+            "n": 72,
+            "em": 51.39,
+            "f1": 60.56,
+            "by_k": {
+              "k=2": {
+                "n": 24,
+                "em": 37.5,
+                "f1": 56.42
+              },
+              "k=3": {
+                "n": 24,
+                "em": 66.67,
+                "f1": 68.75
+              },
+              "k=4": {
+                "n": 24,
+                "em": 50.0,
+                "f1": 56.52
+              }
+            }
+          },
+          "T2_decoupled_q1read": {
+            "n": 72,
+            "em": 50.0,
+            "f1": 59.99,
+            "by_k": {
+              "k=2": {
+                "n": 24,
+                "em": 41.67,
+                "f1": 63.62
+              },
+              "k=3": {
+                "n": 24,
+                "em": 58.33,
+                "f1": 60.42
+              },
+              "k=4": {
+                "n": 24,
+                "em": 50.0,
+                "f1": 55.93
+              }
+            }
+          },
+          "T3_32_32_32": {
+            "n": 48,
+            "em": 43.75,
+            "f1": 47.96,
+            "by_k": {
+              "k=3": {
+                "n": 24,
+                "em": 50.0,
+                "f1": 52.08
+              },
+              "k=4": {
+                "n": 24,
+                "em": 37.5,
+                "f1": 43.84
+              }
+            }
+          },
+          "T3_iso_24_20_20": {
+            "n": 48,
+            "em": 41.67,
+            "f1": 45.88,
+            "by_k": {
+              "k=3": {
+                "n": 24,
+                "em": 45.83,
+                "f1": 45.83
+              },
+              "k=4": {
+                "n": 24,
+                "em": 37.5,
+                "f1": 45.93
+              }
+            }
+          }
+        },
+        "probe6_case_studies": {
+          "EVAL_MUS_0646": {
+            "hops": 4,
+            "question": "When was the region that lies to the north of the region where Strangers No More took place and the Persian Gulf created?",
+            "gold": "1930",
+            "hop_answers": [
+              "Israel",
+              "Middle East",
+              "Kingdom of Saudi Arabia",
+              "1930"
+            ],
+            "hop_titles": [
+              "Strangers No More",
+              "Israel",
+              "Geography of Saudi Arabia",
+              "History of Saudi Arabia"
+            ],
+            "predictions": {
+              "T2_32_32": {
+                "pred": "1955",
+                "em": 0.0,
+                "f1": 0.0
+              },
+              "T1_64": {
+                "pred": "mid-18th century",
+                "em": 0.0,
+                "f1": 0.0
+              },
+              "T2_decoupled_q1read": {
+                "pred": "1930",
+                "em": 1.0,
+                "f1": 1.0
+              },
+              "T3_32_32_32": {
+                "pred": "1955",
+                "em": 0.0,
+                "f1": 0.0
+              },
+              "T3_iso_24_20_20": {
+                "pred": "1955",
+                "em": 0.0,
+                "f1": 0.0
+              }
+            },
+            "layers": {
+              "15": {
+                "mean_1_minus_omega": 0.41372,
+                "cos_q1_q2": 0.77273,
+                "s1_hits_micro": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "s2_hits_micro": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "s1_hits_para": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "s2_hits_para": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "q1_top5_s1": [
+                  {
+                    "blk": 2442,
+                    "weight": 0.016,
+                    "label": "Distractor",
+                    "text": "55 per the London and Paris Conferences of 1[[954,]] but it is also considered to have been motivated by Soviet desires"
+                  },
+                  {
+                    "blk": 1894,
+                    "weight": 0.01506,
+                    "label": "Distractor",
+                    "text": ")) is a Polish labour union that was founded on 1[[7 September 1]]980 at the Lenin Shipyard under the leadership of"
+                  },
+                  {
+                    "blk": 3711,
+                    "weight": 0.01487,
+                    "label": "Distractor",
+                    "text": " VI of Scotland had inherited the English and Irish thrones in[[ 160]]3 as James I, thereby uniting the crowns of"
+                  },
+                  {
+                    "blk": 2443,
+                    "weight": 0.01337,
+                    "label": "Distractor",
+                    "text": " London and Paris Conferences of 1954,[[ but it is also]] considered to have been motivated by Soviet desires to maintain control over"
+                  },
+                  {
+                    "blk": 2439,
+                    "weight": 0.01115,
+                    "label": "Distractor",
+                    "text": " to the integration of West Germany into NATO in 19[[55 per the]] London and Paris Conferences of 1954,"
+                  }
+                ],
+                "q2_top5_s2": [
+                  {
+                    "blk": 2435,
+                    "weight": 0.1277,
+                    "label": "Distractor",
+                    "text": " the socialist states of Central and Eastern Europe. The Warsaw Pact[[ was created in reaction]] to the integration of West Germany into NATO in 19"
+                  },
+                  {
+                    "blk": 3720,
+                    "weight": 0.10079,
+                    "label": "Distractor",
+                    "text": " personal union, although the three kingdoms remained separate states. On[[ 12 April]] 1606, a new flag to represent this"
+                  },
+                  {
+                    "blk": 2516,
+                    "weight": 0.08908,
+                    "label": "Hop3[para]",
+                    "text": " minor tribal rulers in Najd in central Arabia. From the[[ mid-18]]th century, imbued with the religious zeal of the Wah"
+                  },
+                  {
+                    "blk": 2517,
+                    "weight": 0.07118,
+                    "label": "Hop3[para]",
+                    "text": " Najd in central Arabia. From the mid-18[[th century, imb]]ued with the religious zeal of the Wahhabi Islamic movement,"
+                  },
+                  {
+                    "blk": 3725,
+                    "weight": 0.05974,
+                    "label": "Distractor",
+                    "text": "6, a new flag to represent this regal union between England[[ and Scotland was specified]] in a royal decree, according to which the flag of England"
+                  }
+                ]
+              },
+              "19": {
+                "mean_1_minus_omega": 0.12877,
+                "cos_q1_q2": 0.79624,
+                "s1_hits_micro": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "s2_hits_micro": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "s1_hits_para": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "s2_hits_para": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "q1_top5_s1": [
+                  {
+                    "blk": 2439,
+                    "weight": 0.0772,
+                    "label": "Distractor",
+                    "text": " to the integration of West Germany into NATO in 19[[55 per the]] London and Paris Conferences of 1954,"
+                  },
+                  {
+                    "blk": 3598,
+                    "weight": 0.06042,
+                    "label": "Distractor",
+                    "text": "uan dynasty\\nKublai's government after 12[[62 was a]] compromise between preserving Mongol interests in China and satisfying the demands"
+                  },
+                  {
+                    "blk": 2442,
+                    "weight": 0.05592,
+                    "label": "Distractor",
+                    "text": "55 per the London and Paris Conferences of 1[[954,]] but it is also considered to have been motivated by Soviet desires"
+                  },
+                  {
+                    "blk": 1894,
+                    "weight": 0.03581,
+                    "label": "Distractor",
+                    "text": ")) is a Polish labour union that was founded on 1[[7 September 1]]980 at the Lenin Shipyard under the leadership of"
+                  },
+                  {
+                    "blk": 3720,
+                    "weight": 0.03413,
+                    "label": "Distractor",
+                    "text": " personal union, although the three kingdoms remained separate states. On[[ 12 April]] 1606, a new flag to represent this"
+                  }
+                ],
+                "q2_top5_s2": [
+                  {
+                    "blk": 3722,
+                    "weight": 0.18805,
+                    "label": "Distractor",
+                    "text": " separate states. On 12 April 160[[6, a new]] flag to represent this regal union between England and Scotland was specified"
+                  },
+                  {
+                    "blk": 3721,
+                    "weight": 0.09432,
+                    "label": "Distractor",
+                    "text": " the three kingdoms remained separate states. On 12 April[[ 160]]6, a new flag to represent this regal union between England"
+                  },
+                  {
+                    "blk": 3719,
+                    "weight": 0.08696,
+                    "label": "Distractor",
+                    "text": " and Ireland in a personal union, although the three kingdoms remained[[ separate states. On]] 12 April 1606, a new"
+                  },
+                  {
+                    "blk": 2632,
+                    "weight": 0.07503,
+                    "label": "Distractor",
+                    "text": "2 that escalated into a campaign to unify the nearby tribes.[[ By 16]]16, he had sufficiently consolidated Jianzhou so as to"
+                  },
+                  {
+                    "blk": 3727,
+                    "weight": 0.05436,
+                    "label": "Distractor",
+                    "text": " regal union between England and Scotland was specified in a royal decree[[, according to which]] the flag of England (a red cross on a white background"
+                  }
+                ]
+              },
+              "23": {
+                "mean_1_minus_omega": 0.54912,
+                "cos_q1_q2": 0.87668,
+                "s1_hits_micro": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "s2_hits_micro": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "s1_hits_para": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "s2_hits_para": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "q1_top5_s1": [
+                  {
+                    "blk": 3399,
+                    "weight": 0.16795,
+                    "label": "Distractor",
+                    "text": " which major agricultural and urban settlements are located. Until the [[20th century]], when major highways and railroads were constructed through the mountains"
+                  },
+                  {
+                    "blk": 2516,
+                    "weight": 0.15527,
+                    "label": "Hop3[para]",
+                    "text": " minor tribal rulers in Najd in central Arabia. From the[[ mid-18]]th century, imbued with the religious zeal of the Wah"
+                  },
+                  {
+                    "blk": 2442,
+                    "weight": 0.08463,
+                    "label": "Distractor",
+                    "text": "55 per the London and Paris Conferences of 1[[954,]] but it is also considered to have been motivated by Soviet desires"
+                  },
+                  {
+                    "blk": 2439,
+                    "weight": 0.07326,
+                    "label": "Distractor",
+                    "text": " to the integration of West Germany into NATO in 19[[55 per the]] London and Paris Conferences of 1954,"
+                  },
+                  {
+                    "blk": 1979,
+                    "weight": 0.06445,
+                    "label": "Distractor",
+                    "text": " Birth of a Nation (2016 film)\\n[[In November 2]]014, development was underway, and Armie Hammer"
+                  }
+                ],
+                "q2_top5_s2": [
+                  {
+                    "blk": 2420,
+                    "weight": 0.20473,
+                    "label": "Distractor",
+                    "text": " Friendship, Cooperation and Mutual Assistance, was a collective defence treaty[[ signed in Warsaw,]] Poland among the Soviet Union and seven Soviet satellite states of Central"
+                  },
+                  {
+                    "blk": 2435,
+                    "weight": 0.12333,
+                    "label": "Distractor",
+                    "text": " the socialist states of Central and Eastern Europe. The Warsaw Pact[[ was created in reaction]] to the integration of West Germany into NATO in 19"
+                  },
+                  {
+                    "blk": 2440,
+                    "weight": 0.10833,
+                    "label": "Distractor",
+                    "text": " West Germany into NATO in 1955 per the[[ London and Paris Con]]ferences of 1954, but it is also"
+                  },
+                  {
+                    "blk": 3706,
+                    "weight": 0.08736,
+                    "label": "Distractor",
+                    "text": "\\nThe origins of the earlier flag of Great Britain date back[[ to 16]]06. James VI of Scotland had inherited the English and"
+                  },
+                  {
+                    "blk": 3720,
+                    "weight": 0.07679,
+                    "label": "Distractor",
+                    "text": " personal union, although the three kingdoms remained separate states. On[[ 12 April]] 1606, a new flag to represent this"
+                  }
+                ]
+              }
+            }
+          },
+          "EVAL_MUS_0384": {
+            "hops": 4,
+            "question": "What county is the city that shares a border with the state capital of the state where Zubly Cemetery is located in?",
+            "gold": "Richland County",
+            "hop_answers": [
+              "South Carolina",
+              "Columbia",
+              "Forest Acres",
+              "Richland County"
+            ],
+            "hop_titles": [
+              "Zubly Cemetery",
+              "Charleston, South Carolina",
+              "WWNQ",
+              "Forest Acres, South Carolina"
+            ],
+            "predictions": {
+              "T2_32_32": {
+                "pred": "Richland County",
+                "em": 1.0,
+                "f1": 1.0
+              },
+              "T1_64": {
+                "pred": "Richland County",
+                "em": 1.0,
+                "f1": 1.0
+              },
+              "T2_decoupled_q1read": {
+                "pred": "Richland County",
+                "em": 1.0,
+                "f1": 1.0
+              },
+              "T3_32_32_32": {
+                "pred": "Richland County",
+                "em": 1.0,
+                "f1": 1.0
+              },
+              "T3_iso_24_20_20": {
+                "pred": "Greene County",
+                "em": 0.0,
+                "f1": 0.5
+              }
+            },
+            "layers": {
+              "15": {
+                "mean_1_minus_omega": 0.37335,
+                "cos_q1_q2": 0.79582,
+                "s1_hits_micro": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "s2_hits_micro": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "s1_hits_para": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "s2_hits_para": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "q1_top5_s1": [
+                  {
+                    "blk": 2366,
+                    "weight": 0.04352,
+                    "label": "Distractor",
+                    "text": " population is New York City. Forty - eight states and the[[ capital's federal district]] are contiguous and located in North America between Canada and Mexico."
+                  },
+                  {
+                    "blk": 2452,
+                    "weight": 0.02027,
+                    "label": "Distractor",
+                    "text": " is an unincorporated community in Springdale Township,[[ Washington County, Arkansas]], United States. Per the coordinates it is located south of"
+                  },
+                  {
+                    "blk": 2547,
+                    "weight": 0.01651,
+                    "label": "Distractor",
+                    "text": " in many battles throughout the war in the New York, New[[ Jersey and Southern theaters]], eventually ending his career as a Brigadier General.\\n\\n"
+                  },
+                  {
+                    "blk": 1679,
+                    "weight": 0.01236,
+                    "label": "Distractor",
+                    "text": " of the state, and the Mississippi River forms the state's[[ western border. Tennessee]]'s capital and second largest city is Nashville, which has a"
+                  },
+                  {
+                    "blk": 2368,
+                    "weight": 0.00905,
+                    "label": "Distractor",
+                    "text": " eight states and the capital's federal district are contiguous and located[[ in North America between]] Canada and Mexico. The state of Alaska is in the northwest"
+                  }
+                ],
+                "q2_top5_s2": [
+                  {
+                    "blk": 1977,
+                    "weight": 0.14762,
+                    "label": "Hop3[micro]",
+                    "text": ".\\n\\nForest Acres, South Carolina\\nForest Acres is a[[ city in Richland]] County, South Carolina, United States. The population was "
+                  },
+                  {
+                    "blk": 1987,
+                    "weight": 0.11381,
+                    "label": "Hop3[para]",
+                    "text": "0 census. It is part of the Columbia, South Carolina[[, Metropolitan Statistical Area]].\\n\\nPope Clement VII\\nPope Clement VII (;"
+                  },
+                  {
+                    "blk": 1978,
+                    "weight": 0.09543,
+                    "label": "Hop3[micro]",
+                    "text": ", South Carolina\\nForest Acres is a city in Richland[[ County, South Carolina]], United States. The population was 10,3"
+                  },
+                  {
+                    "blk": 3079,
+                    "weight": 0.06655,
+                    "label": "Distractor",
+                    "text": " been since 1800. Each U.S.[[ state has its own]] capital city, as do many of its Insular areas."
+                  },
+                  {
+                    "blk": 2365,
+                    "weight": 0.06477,
+                    "label": "Distractor",
+                    "text": " the largest city by population is New York City. Forty -[[ eight states and the]] capital's federal district are contiguous and located in North America between"
+                  }
+                ]
+              },
+              "19": {
+                "mean_1_minus_omega": 0.19542,
+                "cos_q1_q2": 0.80667,
+                "s1_hits_micro": [
+                  0,
+                  1,
+                  0,
+                  1
+                ],
+                "s2_hits_micro": [
+                  1,
+                  0,
+                  1,
+                  1
+                ],
+                "s1_hits_para": [
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "s2_hits_para": [
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "q1_top5_s1": [
+                  {
+                    "blk": 1977,
+                    "weight": 0.2509,
+                    "label": "Hop3[micro]",
+                    "text": ".\\n\\nForest Acres, South Carolina\\nForest Acres is a[[ city in Richland]] County, South Carolina, United States. The population was "
+                  },
+                  {
+                    "blk": 1978,
+                    "weight": 0.07762,
+                    "label": "Hop3[micro]",
+                    "text": ", South Carolina\\nForest Acres is a city in Richland[[ County, South Carolina]], United States. The population was 10,3"
+                  },
+                  {
+                    "blk": 661,
+                    "weight": 0.06129,
+                    "label": "Hop0[para]",
+                    "text": ", South Carolina, which is a small community in Aiken[[ County, South Carolina]] was established around 1790 by Swiss settlers of"
+                  },
+                  {
+                    "blk": 1771,
+                    "weight": 0.03499,
+                    "label": "Hop2[para]",
+                    "text": " a radio station licensed to Forest Acres, South Carolina, serving[[ the Columbia, South]] Carolina market. Owned by Midlands Media Group LLC, the station"
+                  },
+                  {
+                    "blk": 660,
+                    "weight": 0.03402,
+                    "label": "Hop0[para]",
+                    "text": " near Beech Island, South Carolina, which is a small[[ community in Aiken]] County, South Carolina was established around 1790"
+                  }
+                ],
+                "q2_top5_s2": [
+                  {
+                    "blk": 1985,
+                    "weight": 0.274,
+                    "label": "Hop3[para]",
+                    "text": "61 at the 2010 census. It[[ is part of the]] Columbia, South Carolina, Metropolitan Statistical Area.\\n\\nPope"
+                  },
+                  {
+                    "blk": 1770,
+                    "weight": 0.10396,
+                    "label": "Hop2[micro]",
+                    "text": "\\nWWNQ is a radio station licensed to Forest Acres,[[ South Carolina, serving]] the Columbia, South Carolina market. Owned by Midlands Media Group"
+                  },
+                  {
+                    "blk": 1987,
+                    "weight": 0.08136,
+                    "label": "Hop3[para]",
+                    "text": "0 census. It is part of the Columbia, South Carolina[[, Metropolitan Statistical Area]].\\n\\nPope Clement VII\\nPope Clement VII (;"
+                  },
+                  {
+                    "blk": 1976,
+                    "weight": 0.07593,
+                    "label": "Hop3[micro]",
+                    "text": " of women's psychology.\\n\\nForest Acres, South Carolina\\n[[Forest Acres is a]] city in Richland County, South Carolina, United States."
+                  },
+                  {
+                    "blk": 1771,
+                    "weight": 0.07492,
+                    "label": "Hop2[para]",
+                    "text": " a radio station licensed to Forest Acres, South Carolina, serving[[ the Columbia, South]] Carolina market. Owned by Midlands Media Group LLC, the station"
+                  }
+                ]
+              },
+              "23": {
+                "mean_1_minus_omega": 0.31956,
+                "cos_q1_q2": 0.78361,
+                "s1_hits_micro": [
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "s2_hits_micro": [
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                "s1_hits_para": [
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "s2_hits_para": [
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                "q1_top5_s1": [
+                  {
+                    "blk": 1977,
+                    "weight": 0.30541,
+                    "label": "Hop3[micro]",
+                    "text": ".\\n\\nForest Acres, South Carolina\\nForest Acres is a[[ city in Richland]] County, South Carolina, United States. The population was "
+                  },
+                  {
+                    "blk": 1771,
+                    "weight": 0.08272,
+                    "label": "Hop2[para]",
+                    "text": " a radio station licensed to Forest Acres, South Carolina, serving[[ the Columbia, South]] Carolina market. Owned by Midlands Media Group LLC, the station"
+                  },
+                  {
+                    "blk": 1986,
+                    "weight": 0.07578,
+                    "label": "Hop3[para]",
+                    "text": " 2010 census. It is part of the[[ Columbia, South Carolina]], Metropolitan Statistical Area.\\n\\nPope Clement VII\\nP"
+                  },
+                  {
+                    "blk": 3156,
+                    "weight": 0.05224,
+                    "label": "Distractor",
+                    "text": " Cemetery is a United States National Cemetery located in the city of[[ Springfield, in Greene]] County, Missouri. Administered by the United States Department"
+                  },
+                  {
+                    "blk": 1978,
+                    "weight": 0.0364,
+                    "label": "Hop3[micro]",
+                    "text": ", South Carolina\\nForest Acres is a city in Richland[[ County, South Carolina]], United States. The population was 10,3"
+                  }
+                ],
+                "q2_top5_s2": [
+                  {
+                    "blk": 1772,
+                    "weight": 0.14419,
+                    "label": "Hop2[para]",
+                    "text": " to Forest Acres, South Carolina, serving the Columbia, South[[ Carolina market. Owned]] by Midlands Media Group LLC, the station broadcasts a country music"
+                  },
+                  {
+                    "blk": 1985,
+                    "weight": 0.13553,
+                    "label": "Hop3[para]",
+                    "text": "61 at the 2010 census. It[[ is part of the]] Columbia, South Carolina, Metropolitan Statistical Area.\\n\\nPope"
+                  },
+                  {
+                    "blk": 1979,
+                    "weight": 0.11685,
+                    "label": "Hop3[micro]",
+                    "text": "Forest Acres is a city in Richland County, South Carolina[[, United States.]] The population was 10,361 at the"
+                  },
+                  {
+                    "blk": 1978,
+                    "weight": 0.10485,
+                    "label": "Hop3[micro]",
+                    "text": ", South Carolina\\nForest Acres is a city in Richland[[ County, South Carolina]], United States. The population was 10,3"
+                  },
+                  {
+                    "blk": 1988,
+                    "weight": 0.05926,
+                    "label": "Hop3[para]",
+                    "text": " is part of the Columbia, South Carolina, Metropolitan Statistical Area[[.\\n\\nPope]] Clement VII\\nPope Clement VII (; ) (26"
+                  }
+                ]
+              }
+            }
+          },
+          "EVAL_MUS_0649": {
+            "hops": 3,
+            "question": "When did Nissan, the Acura Legend maker and the Scion Fuse manufacturer open US assembly plants?",
+            "gold": "1981",
+            "hop_answers": [
+              "Honda",
+              "Toyota",
+              "1981"
+            ],
+            "hop_titles": [
+              "Acura Legend",
+              "Scion Fuse",
+              "1973 oil crisis"
+            ],
+            "predictions": {
+              "T2_32_32": {
+                "pred": "the early 1980s",
+                "em": 0.0,
+                "f1": 0.0
+              },
+              "T1_64": {
+                "pred": "the early 1980s",
+                "em": 0.0,
+                "f1": 0.0
+              },
+              "T2_decoupled_q1read": {
+                "pred": "the early 1980s",
+                "em": 0.0,
+                "f1": 0.0
+              },
+              "T3_32_32_32": {
+                "pred": "the early 1980s",
+                "em": 0.0,
+                "f1": 0.0
+              },
+              "T3_iso_24_20_20": {
+                "pred": "the early 1980s",
+                "em": 0.0,
+                "f1": 0.0
+              }
+            },
+            "layers": {
+              "15": {
+                "mean_1_minus_omega": 0.57143,
+                "cos_q1_q2": 0.8184,
+                "s1_hits_micro": [
+                  0,
+                  0,
+                  0
+                ],
+                "s2_hits_micro": [
+                  0,
+                  0,
+                  1
+                ],
+                "s1_hits_para": [
+                  0,
+                  0,
+                  1
+                ],
+                "s2_hits_para": [
+                  0,
+                  0,
+                  1
+                ],
+                "q1_top5_s1": [
+                  {
+                    "blk": 160,
+                    "weight": 0.10591,
+                    "label": "Distractor",
+                    "text": " drive luxury car. The J30 went into production on[[ April 7,]] 1992 as a 1993"
+                  },
+                  {
+                    "blk": 2448,
+                    "weight": 0.06267,
+                    "label": "Distractor",
+                    "text": " Co. and Honda Motor Co. began building plants in the[[ US by the early]] 1980s.\\n\\nStone Street Historic District"
+                  },
+                  {
+                    "blk": 2450,
+                    "weight": 0.03685,
+                    "label": "Distractor",
+                    "text": " building plants in the US by the early 198[[0s.\\n\\n]]Stone Street Historic District (New Hamburg, New York)\\n"
+                  },
+                  {
+                    "blk": 1592,
+                    "weight": 0.03274,
+                    "label": "Distractor",
+                    "text": " Japanese automaker Nissan. It made its debut in October [[2007]] for the 2008 model year. The current"
+                  },
+                  {
+                    "blk": 1258,
+                    "weight": 0.03039,
+                    "label": "Hop2[para]",
+                    "text": "initi, respectively) to distinguish themselves from their mass-market brands[[.\\n\\nSons]] of Shiva\\nSons of Shiva is a "
+                  }
+                ],
+                "q2_top5_s2": [
+                  {
+                    "blk": 2449,
+                    "weight": 0.18218,
+                    "label": "Distractor",
+                    "text": " Motor Co. began building plants in the US by the early[[ 198]]0s.\\n\\nStone Street Historic District (New Hamburg,"
+                  },
+                  {
+                    "blk": 2445,
+                    "weight": 0.11593,
+                    "label": "Distractor",
+                    "text": " trucks. In response to the tariff, Toyota, Nissan Motor[[ Co. and Honda]] Motor Co. began building plants in the US by the early"
+                  },
+                  {
+                    "blk": 1252,
+                    "weight": 0.11033,
+                    "label": "Hop2[para]",
+                    "text": "981 voluntary export restraints, opened US assembly plants[[ and established their luxury]] divisions (Acura, Lexus and Infiniti, respectively)"
+                  },
+                  {
+                    "blk": 2446,
+                    "weight": 0.08637,
+                    "label": "Distractor",
+                    "text": " to the tariff, Toyota, Nissan Motor Co. and Honda[[ Motor Co. began]] building plants in the US by the early 198"
+                  },
+                  {
+                    "blk": 2450,
+                    "weight": 0.0637,
+                    "label": "Distractor",
+                    "text": " building plants in the US by the early 198[[0s.\\n\\n]]Stone Street Historic District (New Hamburg, New York)\\n"
+                  }
+                ]
+              },
+              "19": {
+                "mean_1_minus_omega": 0.08407,
+                "cos_q1_q2": 0.82178,
+                "s1_hits_micro": [
+                  0,
+                  0,
+                  1
+                ],
+                "s2_hits_micro": [
+                  0,
+                  0,
+                  0
+                ],
+                "s1_hits_para": [
+                  0,
+                  0,
+                  1
+                ],
+                "s2_hits_para": [
+                  0,
+                  0,
+                  1
+                ],
+                "q1_top5_s1": [
+                  {
+                    "blk": 2448,
+                    "weight": 0.22776,
+                    "label": "Distractor",
+                    "text": " Co. and Honda Motor Co. began building plants in the[[ US by the early]] 1980s.\\n\\nStone Street Historic District"
+                  },
+                  {
+                    "blk": 2450,
+                    "weight": 0.20044,
+                    "label": "Distractor",
+                    "text": " building plants in the US by the early 198[[0s.\\n\\n]]Stone Street Historic District (New Hamburg, New York)\\n"
+                  },
+                  {
+                    "blk": 2449,
+                    "weight": 0.06549,
+                    "label": "Distractor",
+                    "text": " Motor Co. began building plants in the US by the early[[ 198]]0s.\\n\\nStone Street Historic District (New Hamburg,"
+                  },
+                  {
+                    "blk": 1252,
+                    "weight": 0.05766,
+                    "label": "Hop2[para]",
+                    "text": "981 voluntary export restraints, opened US assembly plants[[ and established their luxury]] divisions (Acura, Lexus and Infiniti, respectively)"
+                  },
+                  {
+                    "blk": 1251,
+                    "weight": 0.04327,
+                    "label": "Hop2[para]",
+                    "text": " by the 1981 voluntary export restraints,[[ opened US assembly plants]] and established their luxury divisions (Acura, Lexus and Inf"
+                  }
+                ],
+                "q2_top5_s2": [
+                  {
+                    "blk": 2447,
+                    "weight": 0.28577,
+                    "label": "Distractor",
+                    "text": " Toyota, Nissan Motor Co. and Honda Motor Co. began[[ building plants in the]] US by the early 1980s.\\n\\n"
+                  },
+                  {
+                    "blk": 2446,
+                    "weight": 0.10684,
+                    "label": "Distractor",
+                    "text": " to the tariff, Toyota, Nissan Motor Co. and Honda[[ Motor Co. began]] building plants in the US by the early 198"
+                  },
+                  {
+                    "blk": 1243,
+                    "weight": 0.06884,
+                    "label": "Hop2[para]",
+                    "text": " power windows and central locking without increasing the price of the vehicle[[. A decade after]] the 1973 oil crisis, Honda, Toyota"
+                  },
+                  {
+                    "blk": 1251,
+                    "weight": 0.06149,
+                    "label": "Hop2[para]",
+                    "text": " by the 1981 voluntary export restraints,[[ opened US assembly plants]] and established their luxury divisions (Acura, Lexus and Inf"
+                  },
+                  {
+                    "blk": 1258,
+                    "weight": 0.05822,
+                    "label": "Hop2[para]",
+                    "text": "initi, respectively) to distinguish themselves from their mass-market brands[[.\\n\\nSons]] of Shiva\\nSons of Shiva is a "
+                  }
+                ]
+              },
+              "23": {
+                "mean_1_minus_omega": 0.37757,
+                "cos_q1_q2": 0.88924,
+                "s1_hits_micro": [
+                  0,
+                  0,
+                  1
+                ],
+                "s2_hits_micro": [
+                  0,
+                  0,
+                  1
+                ],
+                "s1_hits_para": [
+                  0,
+                  0,
+                  1
+                ],
+                "s2_hits_para": [
+                  0,
+                  0,
+                  1
+                ],
+                "q1_top5_s1": [
+                  {
+                    "blk": 2448,
+                    "weight": 0.58532,
+                    "label": "Distractor",
+                    "text": " Co. and Honda Motor Co. began building plants in the[[ US by the early]] 1980s.\\n\\nStone Street Historic District"
+                  },
+                  {
+                    "blk": 2450,
+                    "weight": 0.1299,
+                    "label": "Distractor",
+                    "text": " building plants in the US by the early 198[[0s.\\n\\n]]Stone Street Historic District (New Hamburg, New York)\\n"
+                  },
+                  {
+                    "blk": 2449,
+                    "weight": 0.05214,
+                    "label": "Distractor",
+                    "text": " Motor Co. began building plants in the US by the early[[ 198]]0s.\\n\\nStone Street Historic District (New Hamburg,"
+                  },
+                  {
+                    "blk": 1251,
+                    "weight": 0.0231,
+                    "label": "Hop2[para]",
+                    "text": " by the 1981 voluntary export restraints,[[ opened US assembly plants]] and established their luxury divisions (Acura, Lexus and Inf"
+                  },
+                  {
+                    "blk": 1252,
+                    "weight": 0.02294,
+                    "label": "Hop2[para]",
+                    "text": "981 voluntary export restraints, opened US assembly plants[[ and established their luxury]] divisions (Acura, Lexus and Infiniti, respectively)"
+                  }
+                ],
+                "q2_top5_s2": [
+                  {
+                    "blk": 2447,
+                    "weight": 0.26888,
+                    "label": "Distractor",
+                    "text": " Toyota, Nissan Motor Co. and Honda Motor Co. began[[ building plants in the]] US by the early 1980s.\\n\\n"
+                  },
+                  {
+                    "blk": 1252,
+                    "weight": 0.17706,
+                    "label": "Hop2[para]",
+                    "text": "981 voluntary export restraints, opened US assembly plants[[ and established their luxury]] divisions (Acura, Lexus and Infiniti, respectively)"
+                  },
+                  {
+                    "blk": 1258,
+                    "weight": 0.09437,
+                    "label": "Hop2[para]",
+                    "text": "initi, respectively) to distinguish themselves from their mass-market brands[[.\\n\\nSons]] of Shiva\\nSons of Shiva is a "
+                  },
+                  {
+                    "blk": 2442,
+                    "weight": 0.08385,
+                    "label": "Distractor",
+                    "text": "64 placed a 25% tax on imported light[[ trucks. In response]] to the tariff, Toyota, Nissan Motor Co. and Honda"
+                  },
+                  {
+                    "blk": 1246,
+                    "weight": 0.08023,
+                    "label": "Hop2[para]",
+                    "text": ". A decade after the 1973 oil crisis[[, Honda, Toyota]] and Nissan, affected by the 1981 voluntary"
+                  }
+                ]
+              }
+            }
+          },
+          "EVAL_MUS_0001": {
+            "hops": 2,
+            "question": "What is the largest national park in the country where hunters are estimated to spend fifty to one hundred times that of the average ecotourist?",
+            "gold": "Ruaha National Park",
+            "hop_answers": [
+              "Tanzania",
+              "Ruaha National Park"
+            ],
+            "hop_titles": [
+              "Hunting",
+              "Ruaha National Park"
+            ],
+            "predictions": {
+              "T2_32_32": {
+                "pred": "Ruaha National Park",
+                "em": 1.0,
+                "f1": 1.0
+              },
+              "T1_64": {
+                "pred": "Ruaha National Park",
+                "em": 1.0,
+                "f1": 1.0
+              },
+              "T2_decoupled_q1read": {
+                "pred": "Ruaha National Park",
+                "em": 1.0,
+                "f1": 1.0
+              }
+            },
+            "layers": {
+              "15": {
+                "mean_1_minus_omega": 0.6676,
+                "cos_q1_q2": 0.78075,
+                "s1_hits_micro": [
+                  0,
+                  1
+                ],
+                "s2_hits_micro": [
+                  0,
+                  1
+                ],
+                "s1_hits_para": [
+                  0,
+                  1
+                ],
+                "s2_hits_para": [
+                  0,
+                  1
+                ],
+                "q1_top5_s1": [
+                  {
+                    "blk": 2810,
+                    "weight": 0.14895,
+                    "label": "Distractor",
+                    "text": " (four). The largest national park is Wrangell --[[ St. Elias in]] Alaska: at over 8 million acres (32,"
+                  },
+                  {
+                    "blk": 2811,
+                    "weight": 0.09017,
+                    "label": "Distractor",
+                    "text": " largest national park is Wrangell -- St. Elias in[[ Alaska: at over]] 8 million acres (32,375 km"
+                  },
+                  {
+                    "blk": 2809,
+                    "weight": 0.06983,
+                    "label": "Distractor",
+                    "text": "five), and Colorado (four). The largest national park is[[ Wrangell --]] St. Elias in Alaska: at over 8 million acres"
+                  },
+                  {
+                    "blk": 2914,
+                    "weight": 0.02707,
+                    "label": "Distractor",
+                    "text": " lies north of the Arctic Circle) and the second largest at[[ 8,4]]72,506 acres (3,42"
+                  },
+                  {
+                    "blk": 2913,
+                    "weight": 0.025,
+                    "label": "Distractor",
+                    "text": " entirety of the park lies north of the Arctic Circle) and[[ the second largest at]] 8,472,506 acres ("
+                  }
+                ],
+                "q2_top5_s2": [
+                  {
+                    "blk": 2815,
+                    "weight": 0.16011,
+                    "label": "Distractor",
+                    "text": " 8 million acres (32,375 km[[), it is larger]] than each of the nine smallest states. The next three largest"
+                  },
+                  {
+                    "blk": 2812,
+                    "weight": 0.13645,
+                    "label": "Distractor",
+                    "text": " Wrangell -- St. Elias in Alaska: at over[[ 8 million acres]] (32,375 km), it is larger"
+                  },
+                  {
+                    "blk": 2804,
+                    "weight": 0.13279,
+                    "label": "Distractor",
+                    "text": " United States Virgin Islands. California has the most (nine),[[ followed by Alaska (]]eight), Utah (five), and Colorado (four). The"
+                  },
+                  {
+                    "blk": 2808,
+                    "weight": 0.09163,
+                    "label": "Distractor",
+                    "text": "eight), Utah (five), and Colorado (four). The[[ largest national park is]] Wrangell -- St. Elias in Alaska: at over"
+                  },
+                  {
+                    "blk": 2914,
+                    "weight": 0.07435,
+                    "label": "Distractor",
+                    "text": " lies north of the Arctic Circle) and the second largest at[[ 8,4]]72,506 acres (3,42"
+                  }
+                ]
+              },
+              "19": {
+                "mean_1_minus_omega": 0.3804,
+                "cos_q1_q2": 0.8461,
+                "s1_hits_micro": [
+                  0,
+                  1
+                ],
+                "s2_hits_micro": [
+                  0,
+                  1
+                ],
+                "s1_hits_para": [
+                  0,
+                  1
+                ],
+                "s2_hits_para": [
+                  0,
+                  1
+                ],
+                "q1_top5_s1": [
+                  {
+                    "blk": 2810,
+                    "weight": 0.1427,
+                    "label": "Distractor",
+                    "text": " (four). The largest national park is Wrangell --[[ St. Elias in]] Alaska: at over 8 million acres (32,"
+                  },
+                  {
+                    "blk": 1550,
+                    "weight": 0.11378,
+                    "label": "Hop1[para]",
+                    "text": "\\nRuaha National Park is the largest national park in Tanzania[[. The addition of]] the Usangu Game Reserve and other important wetlands to the"
+                  },
+                  {
+                    "blk": 1564,
+                    "weight": 0.11377,
+                    "label": "Hop1[para]",
+                    "text": " mi), making it the largest park in Tanzania and East Africa[[.\\n\\nStephen Curry]]\\nStephen Curry Curry in 2016 No."
+                  },
+                  {
+                    "blk": 2809,
+                    "weight": 0.08049,
+                    "label": "Distractor",
+                    "text": "five), and Colorado (four). The largest national park is[[ Wrangell --]] St. Elias in Alaska: at over 8 million acres"
+                  },
+                  {
+                    "blk": 621,
+                    "weight": 0.08019,
+                    "label": "Distractor",
+                    "text": "ward of this escarpment.\\n\\nKatavi National Park[[\\nKatavi National]] Park is a Tanzanian national park created in 19"
+                  }
+                ],
+                "q2_top5_s2": [
+                  {
+                    "blk": 2811,
+                    "weight": 0.16875,
+                    "label": "Distractor",
+                    "text": " largest national park is Wrangell -- St. Elias in[[ Alaska: at over]] 8 million acres (32,375 km"
+                  },
+                  {
+                    "blk": 2815,
+                    "weight": 0.15062,
+                    "label": "Distractor",
+                    "text": " 8 million acres (32,375 km[[), it is larger]] than each of the nine smallest states. The next three largest"
+                  },
+                  {
+                    "blk": 2809,
+                    "weight": 0.08042,
+                    "label": "Distractor",
+                    "text": "five), and Colorado (four). The largest national park is[[ Wrangell --]] St. Elias in Alaska: at over 8 million acres"
+                  },
+                  {
+                    "blk": 1561,
+                    "weight": 0.05823,
+                    "label": "Hop1[para]",
+                    "text": "226 square kilometres (7,809 sq[[ mi), making it]] the largest park in Tanzania and East Africa.\\n\\nStephen Curry"
+                  },
+                  {
+                    "blk": 2812,
+                    "weight": 0.0576,
+                    "label": "Distractor",
+                    "text": " Wrangell -- St. Elias in Alaska: at over[[ 8 million acres]] (32,375 km), it is larger"
+                  }
+                ]
+              },
+              "23": {
+                "mean_1_minus_omega": 0.57476,
+                "cos_q1_q2": 0.89589,
+                "s1_hits_micro": [
+                  0,
+                  1
+                ],
+                "s2_hits_micro": [
+                  0,
+                  1
+                ],
+                "s1_hits_para": [
+                  0,
+                  1
+                ],
+                "s2_hits_para": [
+                  1,
+                  1
+                ],
+                "q1_top5_s1": [
+                  {
+                    "blk": 2809,
+                    "weight": 0.1717,
+                    "label": "Distractor",
+                    "text": "five), and Colorado (four). The largest national park is[[ Wrangell --]] St. Elias in Alaska: at over 8 million acres"
+                  },
+                  {
+                    "blk": 1564,
+                    "weight": 0.13622,
+                    "label": "Hop1[para]",
+                    "text": " mi), making it the largest park in Tanzania and East Africa[[.\\n\\nStephen Curry]]\\nStephen Curry Curry in 2016 No."
+                  },
+                  {
+                    "blk": 1550,
+                    "weight": 0.11102,
+                    "label": "Hop1[para]",
+                    "text": "\\nRuaha National Park is the largest national park in Tanzania[[. The addition of]] the Usangu Game Reserve and other important wetlands to the"
+                  },
+                  {
+                    "blk": 1547,
+                    "weight": 0.08532,
+                    "label": "Hop1[micro]",
+                    "text": ", 2018.\\n\\nRuaha National Park[[\\nRuaha National]] Park is the largest national park in Tanzania. The addition of"
+                  },
+                  {
+                    "blk": 2810,
+                    "weight": 0.04079,
+                    "label": "Distractor",
+                    "text": " (four). The largest national park is Wrangell --[[ St. Elias in]] Alaska: at over 8 million acres (32,"
+                  }
+                ],
+                "q2_top5_s2": [
+                  {
+                    "blk": 2808,
+                    "weight": 0.16605,
+                    "label": "Distractor",
+                    "text": "eight), Utah (five), and Colorado (four). The[[ largest national park is]] Wrangell -- St. Elias in Alaska: at over"
+                  },
+                  {
+                    "blk": 2811,
+                    "weight": 0.14421,
+                    "label": "Distractor",
+                    "text": " largest national park is Wrangell -- St. Elias in[[ Alaska: at over]] 8 million acres (32,375 km"
+                  },
+                  {
+                    "blk": 621,
+                    "weight": 0.1177,
+                    "label": "Distractor",
+                    "text": "ward of this escarpment.\\n\\nKatavi National Park[[\\nKatavi National]] Park is a Tanzanian national park created in 19"
+                  },
+                  {
+                    "blk": 1557,
+                    "weight": 0.09099,
+                    "label": "Hop1[para]",
+                    "text": " park in 2008 increased its size to about[[ 20,]]226 square kilometres (7,809 sq"
+                  },
+                  {
+                    "blk": 1548,
+                    "weight": 0.09027,
+                    "label": "Hop1[micro]",
+                    "text": "18.\\n\\nRuaha National Park\\nRuaha National[[ Park is the largest]] national park in Tanzania. The addition of the Usangu Game"
+                  }
+                ]
+              }
+            }
+          },
+          "EVAL_MUS_0233": {
+            "hops": 4,
+            "question": "How were people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the natural boundary between Thailand and Nahe mine's country?",
+            "gold": "The dynasty regrouped and defeated the Portuguese",
+            "hop_answers": [
+              "Laos",
+              "Myanmar",
+              "the Portuguese",
+              "The dynasty regrouped and defeated the Portuguese"
+            ],
+            "hop_titles": [
+              "Nahe mine",
+              "Geography of Myanmar",
+              "Ottoman Empire",
+              "drain."
+            ],
+            "predictions": {
+              "T2_32_32": {
+                "pred": "Ottomans",
+                "em": 0.0,
+                "f1": 0.0
+              },
+              "T1_64": {
+                "pred": "By the 19th century",
+                "em": 0.0,
+                "f1": 0.0
+              },
+              "T2_decoupled_q1read": {
+                "pred": "By the time the Ottoman Empire came to an end in 1922, half of the urban population of Turkey was descended from Muslim refugees from Russia.",
+                "em": 0.0,
+                "f1": 0.0
+              },
+              "T3_32_32_32": {
+                "pred": "By the 19th century, a large proportion of Muslim peoples from the Balkans emigrated to present-day Turkey.",
+                "em": 0.0,
+                "f1": 0.0
+              },
+              "T3_iso_24_20_20": {
+                "pred": "Ottomans",
+                "em": 0.0,
+                "f1": 0.0
+              }
+            },
+            "layers": {
+              "15": {
+                "mean_1_minus_omega": 0.29335,
+                "cos_q1_q2": 0.90589,
+                "s1_hits_micro": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "s2_hits_micro": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "s1_hits_para": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "s2_hits_para": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "q1_top5_s1": [
+                  {
+                    "blk": 341,
+                    "weight": 0.03867,
+                    "label": "Distractor",
+                    "text": " The insurgents apparently scouted the police HQ for some time before[[ attacking during peak hours]] when more than 200 people were inside the building"
+                  },
+                  {
+                    "blk": 345,
+                    "weight": 0.02115,
+                    "label": "Distractor",
+                    "text": " when more than 200 people were inside the building[[.\\n\\nPartition of]] India\\nThe Partition of India was the division of British India"
+                  },
+                  {
+                    "blk": 586,
+                    "weight": 0.01963,
+                    "label": "Distractor",
+                    "text": " Muslim peoples from the Balkans emigrated to present-day Turkey[[. These people are]] called Muhacir. By the time the Ottoman Empire came"
+                  },
+                  {
+                    "blk": 338,
+                    "weight": 0.01277,
+                    "label": "Distractor",
+                    "text": " Bin Laden on 2 May 2011.[[ The insurgents apparently sc]]outed the police HQ for some time before attacking during peak hours"
+                  },
+                  {
+                    "blk": 565,
+                    "weight": 0.01251,
+                    "label": "Distractor",
+                    "text": " least 3.8 million of whom were from Russia.[[ Some migrations left ind]]elible marks such as political tension between parts of the empire"
+                  }
+                ],
+                "q2_top5_s2": [
+                  {
+                    "blk": 584,
+                    "weight": 0.11027,
+                    "label": "Distractor",
+                    "text": "9th century, a large proportion of Muslim peoples from the[[ Balkans emigrated]] to present-day Turkey. These people are called Muhacir"
+                  },
+                  {
+                    "blk": 1500,
+                    "weight": 0.10426,
+                    "label": "Hop2[para]",
+                    "text": " routes by Western European states allowed them to avoid the Ottoman trade[[ monopoly. The Portuguese]] discovery of the Cape of Good Hope in 148"
+                  },
+                  {
+                    "blk": 571,
+                    "weight": 0.0693,
+                    "label": "Distractor",
+                    "text": " parts of the empire (e.g. Turkey and Bulgaria)[[ whereas centrifugal effects]] were noticed in other territories, simpler demographics emerging from diverse populations"
+                  },
+                  {
+                    "blk": 340,
+                    "weight": 0.0692,
+                    "label": "Distractor",
+                    "text": "011. The insurgents apparently scouted the police HQ[[ for some time before]] attacking during peak hours when more than 200 people"
+                  },
+                  {
+                    "blk": 575,
+                    "weight": 0.05126,
+                    "label": "Distractor",
+                    "text": " were noticed in other territories, simpler demographics emerging from diverse populations[[. Economies were]] also impacted with the loss of artisans, merchants, manufacturers and"
+                  }
+                ]
+              },
+              "19": {
+                "mean_1_minus_omega": 0.0468,
+                "cos_q1_q2": 0.87236,
+                "s1_hits_micro": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "s2_hits_micro": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "s1_hits_para": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "s2_hits_para": [
+                  0,
+                  1,
+                  1,
+                  0
+                ],
+                "q1_top5_s1": [
+                  {
+                    "blk": 1513,
+                    "weight": 0.1939,
+                    "label": "Hop2[micro]",
+                    "text": " The Somali Muslim Ajuran Empire, allied with the Ottom[[ans, defied]] the Portuguese economic monopoly in the Indian Ocean by employing a new"
+                  },
+                  {
+                    "blk": 1514,
+                    "weight": 0.0978,
+                    "label": "Hop2[micro]",
+                    "text": "uran Empire, allied with the Ottomans, defied[[ the Portuguese economic monopoly]] in the Indian Ocean by employing a new coinage which followed"
+                  },
+                  {
+                    "blk": 1512,
+                    "weight": 0.08472,
+                    "label": "Hop2[para]",
+                    "text": "6th century. The Somali Muslim Ajuran Empire, allied[[ with the Ottom]]ans, defied the Portuguese economic monopoly in the Indian Ocean"
+                  },
+                  {
+                    "blk": 1509,
+                    "weight": 0.06376,
+                    "label": "Hop2[para]",
+                    "text": "uguese naval wars in the Indian Ocean throughout the 1[[6th century.]] The Somali Muslim Ajuran Empire, allied with the Ottom"
+                  },
+                  {
+                    "blk": 548,
+                    "weight": 0.04119,
+                    "label": "Distractor",
+                    "text": " Austria-Habsburg annexation of the Crimean and Balk[[an regions respectively saw]] large influxes of Muslim refugees – 200,"
+                  }
+                ],
+                "q2_top5_s2": [
+                  {
+                    "blk": 1516,
+                    "weight": 0.11303,
+                    "label": "Hop2[para]",
+                    "text": "ans, defied the Portuguese economic monopoly in the Indian Ocean[[ by employing a new]] coinage which followed the Ottoman pattern, thus proclaiming an"
+                  },
+                  {
+                    "blk": 1506,
+                    "weight": 0.10765,
+                    "label": "Hop2[para]",
+                    "text": " 1488 initiated a series of Ottoman-Port[[uguese naval wars]] in the Indian Ocean throughout the 16th century."
+                  },
+                  {
+                    "blk": 338,
+                    "weight": 0.09922,
+                    "label": "Distractor",
+                    "text": " Bin Laden on 2 May 2011.[[ The insurgents apparently sc]]outed the police HQ for some time before attacking during peak hours"
+                  },
+                  {
+                    "blk": 555,
+                    "weight": 0.07472,
+                    "label": "Distractor",
+                    "text": "000 Crimean Tartars fleeing to Dobruja[[. Between 1]]783 and 1913, approximately "
+                  },
+                  {
+                    "blk": 1511,
+                    "weight": 0.07128,
+                    "label": "Hop2[para]",
+                    "text": " throughout the 16th century. The Somali Muslim Aj[[uran Empire, allied]] with the Ottomans, defied the Portuguese economic monopoly"
+                  }
+                ]
+              },
+              "23": {
+                "mean_1_minus_omega": 0.24079,
+                "cos_q1_q2": 0.92105,
+                "s1_hits_micro": [
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                "s2_hits_micro": [
+                  0,
+                  0,
+                  1,
+                  1
+                ],
+                "s1_hits_para": [
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                "s2_hits_para": [
+                  0,
+                  1,
+                  1,
+                  1
+                ],
+                "q1_top5_s1": [
+                  {
+                    "blk": 1500,
+                    "weight": 0.11553,
+                    "label": "Hop2[para]",
+                    "text": " routes by Western European states allowed them to avoid the Ottoman trade[[ monopoly. The Portuguese]] discovery of the Cape of Good Hope in 148"
+                  },
+                  {
+                    "blk": 1499,
+                    "weight": 0.10165,
+                    "label": "Hop2[para]",
+                    "text": " of new maritime trade routes by Western European states allowed them to[[ avoid the Ottoman trade]] monopoly. The Portuguese discovery of the Cape of Good Hope in"
+                  },
+                  {
+                    "blk": 1514,
+                    "weight": 0.09124,
+                    "label": "Hop2[micro]",
+                    "text": "uran Empire, allied with the Ottomans, defied[[ the Portuguese economic monopoly]] in the Indian Ocean by employing a new coinage which followed"
+                  },
+                  {
+                    "blk": 1497,
+                    "weight": 0.09056,
+                    "label": "Hop2[para]",
+                    "text": "\\n\\nOttoman Empire\\nThe discovery of new maritime trade[[ routes by Western European]] states allowed them to avoid the Ottoman trade monopoly. The Portuguese"
+                  },
+                  {
+                    "blk": 1509,
+                    "weight": 0.08685,
+                    "label": "Hop2[para]",
+                    "text": "uguese naval wars in the Indian Ocean throughout the 1[[6th century.]] The Somali Muslim Ajuran Empire, allied with the Ottom"
+                  }
+                ],
+                "q2_top5_s2": [
+                  {
+                    "blk": 1503,
+                    "weight": 0.14701,
+                    "label": "Hop2[para]",
+                    "text": " monopoly. The Portuguese discovery of the Cape of Good Hope in[[ 148]]8 initiated a series of Ottoman-Portuguese naval wars"
+                  },
+                  {
+                    "blk": 944,
+                    "weight": 0.10583,
+                    "label": "Hop1[para]",
+                    "text": " Plates, to the southeast of the Himalayas. To its[[ west is the Bay]] of Bengal and to its south is the Andaman Sea."
+                  },
+                  {
+                    "blk": 1513,
+                    "weight": 0.09558,
+                    "label": "Hop2[micro]",
+                    "text": " The Somali Muslim Ajuran Empire, allied with the Ottom[[ans, defied]] the Portuguese economic monopoly in the Indian Ocean by employing a new"
+                  },
+                  {
+                    "blk": 1511,
+                    "weight": 0.08293,
+                    "label": "Hop2[para]",
+                    "text": " throughout the 16th century. The Somali Muslim Aj[[uran Empire, allied]] with the Ottomans, defied the Portuguese economic monopoly"
+                  },
+                  {
+                    "blk": 1504,
+                    "weight": 0.07274,
+                    "label": "Hop2[para]",
+                    "text": " discovery of the Cape of Good Hope in 148[[8 initiated a series]] of Ottoman-Portuguese naval wars in the Indian Ocean"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "wall_time_sec": 550.0,
+        "checkpoint": "runs/m2_natural_v2_suite/M2-d_rem_B64_seed42/ckpt_step_180"
+      }
+    }
+  }
+}

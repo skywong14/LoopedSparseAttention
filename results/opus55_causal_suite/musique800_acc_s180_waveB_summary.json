@@ -1,0 +1,328 @@
+{
+  "command": "analyze_suite.py --dir musique800_acc_s180_waveB --metric f1 --pairs T1_0:T1_16,ORACLE_112:T1_112,DEC_48_16:DEC_48_16_SHUF,T1_16:T1_112",
+  "cwd": "<REPO_ROOT>",
+  "git_commit": "unknown",
+  "code_sha256": "44a3ab35066054096da7f14213cf9fc1f96b0f860df5d917bbc7884faeb448e1",
+  "conda_env": "loopattn",
+  "python_executable": "<CONDA_ENV>/bin/python",
+  "package_versions": {
+    "torch": "2.7.1+cu128",
+    "transformers": "5.9.0",
+    "triton": "3.3.1",
+    "fla": "0.5.0",
+    "flash_attn": "2.8.3",
+    "lm_eval": "0.4.13",
+    "scipy": "1.17.1",
+    "numpy": "2.4.4"
+  },
+  "hostname": "<GPU_NODE>",
+  "slurm_job_id": "<SLURM_JOB_ID>",
+  "cuda_visible_devices": "3,4,5,6,7",
+  "gpu_info": [
+    {
+      "index": 0,
+      "name": "NVIDIA H200",
+      "total_memory_gib": 139.8
+    },
+    {
+      "index": 1,
+      "name": "NVIDIA H200",
+      "total_memory_gib": 139.8
+    },
+    {
+      "index": 2,
+      "name": "NVIDIA H200",
+      "total_memory_gib": 139.8
+    },
+    {
+      "index": 3,
+      "name": "NVIDIA H200",
+      "total_memory_gib": 139.8
+    },
+    {
+      "index": 4,
+      "name": "NVIDIA H200",
+      "total_memory_gib": 139.8
+    },
+    {
+      "index": 5,
+      "name": "NVIDIA H200",
+      "total_memory_gib": 139.8
+    },
+    {
+      "index": 6,
+      "name": "NVIDIA H200",
+      "total_memory_gib": 139.8
+    },
+    {
+      "index": 7,
+      "name": "NVIDIA H200",
+      "total_memory_gib": 139.8
+    }
+  ],
+  "base_model_sha": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "seed": 42,
+  "wall_time_sec": 4975.63,
+  "metrics": {
+    "metric": "f1",
+    "per_mode": {
+      "T1_0": {
+        "n": 800,
+        "f1": 10.1,
+        "em": 2.38,
+        "k2": 11.31,
+        "k3": 8.92,
+        "k4": 8.6
+      },
+      "T1_16": {
+        "n": 800,
+        "f1": 56.73,
+        "em": 46.62,
+        "k2": 58.83,
+        "k3": 55.96,
+        "k4": 51.72
+      },
+      "T1_112": {
+        "n": 800,
+        "f1": 60.94,
+        "em": 50.88,
+        "k2": 64.58,
+        "k3": 59.72,
+        "k4": 52.07
+      },
+      "ORACLE_112": {
+        "n": 800,
+        "f1": 58.95,
+        "em": 48.5,
+        "k2": 62.82,
+        "k3": 58.09,
+        "k4": 48.72
+      },
+      "DEC_48_16": {
+        "n": 800,
+        "f1": 60.92,
+        "em": 50.88,
+        "k2": 64.07,
+        "k3": 60.61,
+        "k4": 51.85
+      },
+      "DEC_48_16_SHUF": {
+        "n": 799,
+        "f1": 60.46,
+        "em": 50.31,
+        "k2": 64.13,
+        "k3": 59.85,
+        "k4": 50.37
+      }
+    },
+    "paired_cluster_bootstrap": {
+      "T1_0 - T1_16": {
+        "delta_pp": -46.63,
+        "ci95_pp": [
+          -52.23,
+          -41.15
+        ],
+        "p_two_sided": 0.0,
+        "n": 800,
+        "clusters": 327,
+        "identical_pred_frac": 0.0312,
+        "k2": {
+          "delta_pp": -47.52,
+          "ci95_pp": [
+            -52.56,
+            -42.51
+          ],
+          "p": 0.0,
+          "n": 414
+        },
+        "k3": {
+          "delta_pp": -47.04,
+          "ci95_pp": [
+            -58.39,
+            -35.16
+          ],
+          "p": 0.0,
+          "n": 251
+        },
+        "k4": {
+          "delta_pp": -43.12,
+          "ci95_pp": [
+            -60.52,
+            -28.42
+          ],
+          "p": 0.0,
+          "n": 135
+        }
+      },
+      "ORACLE_112 - T1_112": {
+        "delta_pp": -1.99,
+        "ci95_pp": [
+          -3.41,
+          -0.65
+        ],
+        "p_two_sided": 0.002,
+        "n": 800,
+        "clusters": 327,
+        "identical_pred_frac": 0.9087,
+        "k2": {
+          "delta_pp": -1.76,
+          "ci95_pp": [
+            -3.63,
+            -0.0
+          ],
+          "p": 0.049,
+          "n": 414
+        },
+        "k3": {
+          "delta_pp": -1.63,
+          "ci95_pp": [
+            -3.44,
+            0.33
+          ],
+          "p": 0.0955,
+          "n": 251
+        },
+        "k4": {
+          "delta_pp": -3.35,
+          "ci95_pp": [
+            -9.42,
+            1.76
+          ],
+          "p": 0.2965,
+          "n": 135
+        }
+      },
+      "DEC_48_16 - DEC_48_16_SHUF": {
+        "delta_pp": 0.47,
+        "ci95_pp": [
+          -0.38,
+          1.38
+        ],
+        "p_two_sided": 0.3035,
+        "n": 799,
+        "clusters": 326,
+        "identical_pred_frac": 0.9462,
+        "k2": {
+          "delta_pp": -0.04,
+          "ci95_pp": [
+            -1.28,
+            1.14
+          ],
+          "p": 0.977,
+          "n": 413
+        },
+        "k3": {
+          "delta_pp": 0.76,
+          "ci95_pp": [
+            -0.22,
+            1.94
+          ],
+          "p": 0.172,
+          "n": 251
+        },
+        "k4": {
+          "delta_pp": 1.48,
+          "ci95_pp": [
+            0.0,
+            4.28
+          ],
+          "p": 0.7125,
+          "n": 135
+        }
+      },
+      "T1_16 - T1_112": {
+        "delta_pp": -4.21,
+        "ci95_pp": [
+          -6.5,
+          -1.77
+        ],
+        "p_two_sided": 0.0005,
+        "n": 800,
+        "clusters": 327,
+        "identical_pred_frac": 0.7275,
+        "k2": {
+          "delta_pp": -5.75,
+          "ci95_pp": [
+            -9.08,
+            -2.43
+          ],
+          "p": 0.0,
+          "n": 414
+        },
+        "k3": {
+          "delta_pp": -3.76,
+          "ci95_pp": [
+            -7.9,
+            0.31
+          ],
+          "p": 0.069,
+          "n": 251
+        },
+        "k4": {
+          "delta_pp": -0.35,
+          "ci95_pp": [
+            -5.46,
+            4.95
+          ],
+          "p": 0.9145,
+          "n": 135
+        }
+      }
+    },
+    "n_records": 4799,
+    "shard_wall_time_sec": [
+      955.67,
+      1017.14,
+      962.01,
+      1048.4,
+      992.41
+    ],
+    "mode_time_sec": [
+      {
+        "_prefill": 408.3,
+        "T1_0": 74.2,
+        "T1_16": 68.0,
+        "T1_112": 66.2,
+        "ORACLE_112": 66.4,
+        "DEC_48_16": 123.6,
+        "DEC_48_16_SHUF": 123.6
+      },
+      {
+        "_prefill": 436.7,
+        "T1_0": 69.1,
+        "T1_16": 72.5,
+        "T1_112": 73.6,
+        "ORACLE_112": 71.9,
+        "DEC_48_16": 134.0,
+        "DEC_48_16_SHUF": 134.6
+      },
+      {
+        "_prefill": 420.7,
+        "T1_0": 68.9,
+        "T1_16": 66.7,
+        "T1_112": 67.2,
+        "ORACLE_112": 69.3,
+        "DEC_48_16": 122.7,
+        "DEC_48_16_SHUF": 121.9
+      },
+      {
+        "_prefill": 420.3,
+        "T1_0": 75.7,
+        "T1_16": 76.0,
+        "T1_112": 78.6,
+        "ORACLE_112": 77.2,
+        "DEC_48_16": 144.1,
+        "DEC_48_16_SHUF": 151.4
+      },
+      {
+        "_prefill": 415.5,
+        "T1_0": 76.2,
+        "T1_16": 72.7,
+        "T1_112": 70.1,
+        "ORACLE_112": 70.4,
+        "DEC_48_16": 130.1,
+        "DEC_48_16_SHUF": 132.0
+      }
+    ]
+  }
+}

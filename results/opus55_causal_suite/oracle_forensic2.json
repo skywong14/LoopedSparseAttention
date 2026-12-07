@@ -1,0 +1,30 @@
+{
+  "ORACLE_64": {
+    "n_broken": 44,
+    "in_gold_para": 10,
+    "in_gold_window": 2,
+    "elsewhere_in_doc": 32,
+    "not_in_doc": 0
+  },
+  "ORACLE_112": {
+    "n_broken": 23,
+    "in_gold_para": 7,
+    "in_gold_window": 3,
+    "elsewhere_in_doc": 13,
+    "not_in_doc": 0
+  },
+  "NAT_32_32": {
+    "n_broken": 49,
+    "in_gold_para": 15,
+    "in_gold_window": 3,
+    "elsewhere_in_doc": 27,
+    "not_in_doc": 4
+  },
+  "DENSE": {
+    "n_broken": 54,
+    "in_gold_para": 20,
+    "in_gold_window": 9,
+    "elsewhere_in_doc": 23,
+    "not_in_doc": 2
+  }
+}
